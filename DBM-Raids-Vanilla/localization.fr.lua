@@ -238,7 +238,6 @@ L:SetOptionLocalization{
 L:SetMiscLocalization{
 	Stomach		= "Estomac",
 	FleshTent	= "Tentacule de chair",
-	Weakened 	= "est affaibli !",
 	NotValid	= "AQ40 partiellement effacé. %s bosses optionnels restent."
 }
 
@@ -259,10 +258,10 @@ L:SetTimerLocalization{
 	TimerEmerge			= "Émersion"
 }
 L:SetOptionLocalization{
-	WarnSubmerge		= "Afficher une annonce pour la submersion d'Ouro",
-	TimerSubmerge		= "Afficher un chronomètre pour la submersion d'Ouro",
-	WarnEmerge			= "Afficher une annonce pour l'émersion d'Ouro",
-	TimerEmerge			= "Afficher un chronomètre pour l'émersion d'Ouro",
+	WarnSubmerge		= "Afficher une annonce pour submersion",
+	TimerSubmerge		= "Afficher un chronomètre pour submersion",
+	WarnEmerge			= "Afficher une annonce pour émersion",
+	TimerEmerge			= "Afficher un chronomètre pour émersion",
 	SpecWarnEye			= "Afficher une annonce pour l'œil géant"
 }
 
@@ -410,12 +409,7 @@ L = DBM:GetModLocalization("Razorgore")
 L:SetGeneralLocalization{
 	name = "Tranchetripe l'Indompté"
 }
-L:SetTimerLocalization{
-	TimerAddsSpawn	= "Premiers serviteurs"
-}
-L:SetOptionLocalization{
-	TimerAddsSpawn	= "Afficher un chronomètre pour les premiers serviteurs"
-}
+
 L:SetMiscLocalization{
 	Pull = "La chambre des œufs est envahie ! Sonnez l'alarme ! Protégez les œufs à tout prix !"
 }
@@ -581,6 +575,7 @@ L:SetOptionLocalization{
 }
 L:SetMiscLocalization{
     YellP1			= "Que les jeux commencent !",
+	YellP2			= "Beau travail ! Le courage des mortels commence à faiblir ! Voyons maintenant s'ils peuvent lutter contre le véritable seigneur du pic Blackrock !",
     YellP3			= "C'est impossible ! Relevez-vous, serviteurs ! Servez une nouvelle fois votre maître !",
     YellShaman		= "Chamans, montrez-moi ce que vos totems peuvent faire !",
     YellPaladin		= "Les paladins... J'en entendu dire que vous aviez de nombreuses vies... Montrez-moi.",
@@ -622,6 +617,12 @@ L = DBM:GetModLocalization("Lucifron")
 L:SetGeneralLocalization{
 	name = "Lucifron"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Protecteur Attise-flammes : %d/2" -- NPC ID 12119
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Afficher une annonce pour les Protecteurs Attise-flammes restants"
+}
 
 ----------------
 --  Magmadar  --
@@ -640,6 +641,12 @@ L = DBM:GetModLocalization("Gehennas")
 L:SetGeneralLocalization{
 	name = "Gehennas"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Attise-flammes : %d/%d" -- NPC ID 11661
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Afficher une annonce pour les Attise-flammes restants"
+}
 
 ------------
 --  Garr  --
@@ -648,6 +655,9 @@ L = DBM:GetModLocalization("Garr-Classic")
 
 L:SetGeneralLocalization{
 	name = "Garr"
+}
+L:SetMiscLocalization{
+	Firesworn = "Lige du feu"
 }
 
 --------------
@@ -676,6 +686,12 @@ L = DBM:GetModLocalization("Sulfuron")
 L:SetGeneralLocalization{
 	name = "Messager de Sulfuron"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Prêtre Attise-flammes : %d/4" -- NPC ID 11662
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Afficher une annonce pour les Prêtres Attise-flammes restants"
+}
 
 ----------------
 --  Golemagg  --
@@ -694,6 +710,10 @@ L = DBM:GetModLocalization("Majordomo")
 L:SetGeneralLocalization{
 	name = "Chambellan Executus"
 }
+L:SetMiscLocalization{
+	FlamewakerElite		= "Elite Attise-flammes",
+	FlamewakerHealer	= "Soigneur Attise-flammes"
+}
 L:SetTimerLocalization{
 	timerShieldCD		= "Bouclier"
 }
@@ -710,18 +730,20 @@ L:SetGeneralLocalization{
 	name = "Ragnaros"
 }
 L:SetWarningLocalization{
-	WarnSubmerge		= "Submergé",
-	WarnEmerge			= "Émergé"
+	WarnSubmerge		= "Submersion",
+	WarnEmerge			= "Émersion",
+	WarnGuardDied		= "Fils des flammes : %d/8" -- NPC ID 12143
 }
 L:SetTimerLocalization{
-	TimerSubmerge		= "Submergé",
-	TimerEmerge			= "Émergé",
+	TimerSubmerge		= "Submersion",
+	TimerEmerge			= "Émersion",
 }
 L:SetOptionLocalization{
-	WarnSubmerge		= "Afficher une annonce pour submergé",
-	TimerSubmerge		= "Afficher un chronomètre pour submergé",
-	WarnEmerge			= "Afficher une annonce pour émergé",
-	TimerEmerge			= "Afficher un chronomètre pour émergé",
+	WarnSubmerge		= "Afficher une annonce pour submersion",
+	TimerSubmerge		= "Afficher un chronomètre pour submersion",
+	WarnEmerge			= "Afficher une annonce pour émersion",
+	TimerEmerge			= "Afficher un chronomètre pour émersion",
+	WarnGuardDied		= "Afficher une annonce pour les Fils des flammes restants"
 }
 L:SetMiscLocalization{
 	Submerge	= "VENEZ, MES SERVITEURS ! DÉFENDEZ VOTRE MAÎTRE !",
@@ -808,14 +830,6 @@ L:SetGeneralLocalization({
 	name = "Grande veuve Faerlina"
 })
 
-L:SetWarningLocalization({
-	WarningEmbraceExpire	= "Etreinte de la veuve se dissipe dans 5 sec"
-})
-
-L:SetOptionLocalization({
-	WarningEmbraceExpire	= "Afficher une pré-annonce lorsque $spell:28732 se dissipe"
-})
-
 L:SetMiscLocalization({
 	Pull1					= "À genoux, vermisseau !",
 	Pull2					= "Vous ne pouvez pas m'échapper !",
@@ -870,21 +884,6 @@ L = DBM:GetModLocalization("HeiganVanilla")
 
 L:SetGeneralLocalization({
 	name = "Heigan l'Impur"
-})
-
-L:SetWarningLocalization({
-	WarningTeleportNow		= "Téléportation",
-	WarningTeleportSoon		= "Téléporation dans %d sec"
-})
-
-L:SetTimerLocalization({
-	TimerTeleport			= "Téléporation"
-})
-
-L:SetOptionLocalization({
-	WarningTeleportNow		= "Afficher une annonce de la téléporation",
-	WarningTeleportSoon		= "Afficher une pré-annonce de la téléporation",
-	TimerTeleport			= "Afficher un chronomètre pour la téléporation"
 })
 
 L:SetMiscLocalization({
@@ -1010,25 +1009,21 @@ L:SetGeneralLocalization({
 
 L:SetOptionLocalization({
 	TimerWave			= "Afficher un chronomètre des vagues",
-	TimerPhase2			= "Afficher un chronomètre pour la phase 2",
 	WarningWaveSoon		= "Afficher une pré-annonce pour les vagues",
 	WarningWaveSpawned	= "Afficher une annonce quand une vague est arrivée",
 	WarningRiderDown	= "Afficher une annonce quand un Cavalier meurt",
-	WarningKnightDown	= "Afficher une annonce quand un Chevalier meurt",
-	WarningPhase2		= "Afficher une annonce pour la phase 2"
+	WarningKnightDown	= "Afficher une annonce quand un Chevalier meurt"
 })
 
 L:SetTimerLocalization({
 	TimerWave			= "Vague %d/18",
-	TimerPhase2			= "Phase 2"
 })
 
 L:SetWarningLocalization({
 	WarningWaveSoon		= "Vague %d : %s dans 3 sec",
 	WarningWaveSpawned	= "Vague %d : %s arrivée",
 	WarningRiderDown	= "Cavalier mort",
-	WarningKnightDown	= "Chevalier mort",
-	WarningPhase2		= "Phase 2"
+	WarningKnightDown	= "Chevalier mort"
 })
 
 L:SetMiscLocalization({
@@ -1111,22 +1106,10 @@ L:SetGeneralLocalization({
 	name = "Kel'Thuzad"
 })
 
-L:SetOptionLocalization({
-	TimerPhase2				= "Afficher un chronomètre pour la phase 2",
-	specwarnP2Soon 			= "Afficher une annonce spéciale 10 secondes avant le passage à la phase 2"
-})
-
 L:SetMiscLocalization({
 	YellP1 					= "Serviteurs, valets et soldats des ténèbres glaciales ! Répondez à l'appel de Kel'Thuzad !"
 })
 
-L:SetWarningLocalization({
-	specwarnP2Soon  		= "Phase 2 dans 10 secondes"
-})
-
-L:SetTimerLocalization({
-	TimerPhase2				= "Phase 2"
-})
 -----------------
 --  Naxx Trash --
 -----------------

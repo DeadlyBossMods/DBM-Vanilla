@@ -135,7 +135,6 @@ L:SetOptionLocalization{
 L:SetMiscLocalization{
 	Stomach		= "Желудок",
 	FleshTent	= "Мясистое щупальце",
-	Weakened 	= "ослаблен",
 	NotValid	= "AQ40 частично очищен. Осталось %s дополнительных боссов."
 }
 
@@ -169,7 +168,7 @@ L:SetOptionLocalization{
 L = DBM:GetModLocalization("AQ40Trash")
 
 L:SetGeneralLocalization{
-	name = "Трэш мобы Ан'Кираж 40"
+	name = "Трэш: Ан'Кираж 40"
 }
 
 L:SetTimerLocalization{
@@ -275,7 +274,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("AQ20Trash")
 
 L:SetGeneralLocalization{
-	name = "Трэш мобы Ан'Кираж 20"
+	name = "Трэш: Ан'Кираж 20"
 }
 
 L:SetTimerLocalization{
@@ -300,12 +299,7 @@ L = DBM:GetModLocalization("Razorgore")
 L:SetGeneralLocalization{
 	name = "Бритвосмерт Неукротимый"
 }
-L:SetTimerLocalization{
-	TimerAddsSpawn	= "Появление аддов"
-}
-L:SetOptionLocalization{
-	TimerAddsSpawn	= "Отсчет времени до первого появления аддов"
-}
+
 L:SetMiscLocalization{
 	Pull 	= "Нападение на инкубатор! Поднимайте тревогу! Все на защиту кладки!"
 }
@@ -390,7 +384,7 @@ L:SetMiscLocalization{
 L = DBM:GetModLocalization("BWLTrash")
 
 L:SetGeneralLocalization{
-	name = "Трэш мобы Логово Крыла Тьмы"
+	name = "Трэш: Логово Крыла Тьмы"
 }
 L:SetWarningLocalization{
 	WarnVulnerable		= "Уязвимость к %s"
@@ -470,6 +464,7 @@ L:SetOptionLocalization{
 }
 L:SetMiscLocalization{
 	YellP1		= "Ну что ж, поиграем!",
+	YellP2		= "Отлично, слуги мои! Смертные уже не столь дерзки! Посмотрим, как они справятся с истинным Повелителем Пика Черной горы!!!",
 	YellP3		= "Не может быть! Восстаньте, мои прислужники! Послужите господину еще раз!",
 	YellShaman	= "Шаманы, покажите, на что способны ваши тотемы!",
 	YellPaladin	= "Паладины… Я слышал, у вас несколько жизней. Докажите.",
@@ -526,6 +521,12 @@ L = DBM:GetModLocalization("Lucifron")
 L:SetGeneralLocalization{
 	name = "Люцифрон"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Заступник-поджигатель: %d/2" -- NPC ID 12119
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Показывать предупреждение об оставшихся заступниках-поджигателях"
+}
 
 ----------------
 --  Magmadar  --
@@ -544,6 +545,12 @@ L = DBM:GetModLocalization("Gehennas")
 L:SetGeneralLocalization{
 	name = "Гееннас"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Поджигатель: %d/%d" -- NPC ID 11661
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Показывать предупреждение об оставшихся поджигателях"
+}
 
 ------------
 --  Garr  --
@@ -552,6 +559,9 @@ L = DBM:GetModLocalization("Garr-Classic")
 
 L:SetGeneralLocalization{
 	name = "Гарр"
+}
+L:SetMiscLocalization{
+	Firesworn = "Огнекамень"
 }
 
 --------------
@@ -580,6 +590,12 @@ L = DBM:GetModLocalization("Sulfuron")
 L:SetGeneralLocalization{
 	name = "Предвестник Сульфурон"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Поджигатель-жрец: %d/4" -- NPC ID 11662
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Показывать предупреждение об оставшихся поджигателях-жрецах"
+}
 
 ----------------
 --  Golemagg  --
@@ -598,6 +614,10 @@ L = DBM:GetModLocalization("Majordomo")
 L:SetGeneralLocalization{
 	name = "Мажордом Экзекутус"
 }
+L:SetMiscLocalization{
+	FlamewakerElite		= "Поджигатель-гвардеец",
+	FlamewakerHealer	= "Поджигатель-целитель"
+}
 L:SetTimerLocalization{
 	timerShieldCD		= "Следующий щит"
 }
@@ -615,7 +635,8 @@ L:SetGeneralLocalization{
 }
 L:SetWarningLocalization{
 	WarnSubmerge		= "Погружение",
-	WarnEmerge			= "Появление"
+	WarnEmerge			= "Появление",
+	WarnGuardDied		= "Сын Пламени: %d/8" -- NPC ID 12143
 }
 L:SetTimerLocalization{
 	TimerSubmerge		= "Погружение",
@@ -627,7 +648,8 @@ L:SetOptionLocalization{
 	TimerSubmerge		= "Отсчет времени до погружения",
 	WarnEmerge			= "Показывать предупреждение о появлении",
 	TimerEmerge			= "Отсчет времени до появления",
-	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_OPTIONS.combat
+	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_OPTIONS.combat,
+	WarnGuardDied		= "Показывать предупреждение об оставшихся сынах пламени"
 }
 L:SetMiscLocalization{
 	Submerge	= "ПРИДИТЕ, СЛУГИ МОИ! ЗАЩИТИТЕ СВОЕГО ГОСПОДИНА!",
@@ -658,7 +680,7 @@ L:SetWarningLocalization{
 L = DBM:GetModLocalization("MCTrash")
 
 L:SetGeneralLocalization{
-	name = "Трэш мобы Огненные Недра"
+	name = "Трэш: Огненные Недра"
 }
 
 -------------------
@@ -816,8 +838,8 @@ L:SetGeneralLocalization({
 })
 
 L:SetMiscLocalization({
-	Pull1				= "Бегите, бегите! Я люблю горячую кровь!",
-	Pull2				= "Посмотрим, какие вы на вкус!",
+	Pull1				= "Да, беги! От этого ускоряется циркуляция крови!",
+	Pull2				= "Немного такта…",
 	Pull3				= "Выхода нет."
 })
 
@@ -828,14 +850,6 @@ L = DBM:GetModLocalization("FaerlinaVanilla")
 
 L:SetGeneralLocalization({
 	name = "Великая вдова Фарлина"
-})
-
-L:SetWarningLocalization({
-	WarningEmbraceExpire	= "Объятие Вдовы через 5 сек."
-})
-
-L:SetOptionLocalization({
-	WarningEmbraceExpire	= "Заранее предупреждать, когда $spell:28732 исчезнет"
 })
 
 L:SetMiscLocalization({
@@ -896,24 +910,9 @@ L:SetGeneralLocalization({
 	name = "Хейган Нечестивый"
 })
 
-L:SetWarningLocalization({
-	WarningTeleportNow	= "Телепортация",
-	WarningTeleportSoon	= "Телепортация через %d сек."
-})
-
-L:SetTimerLocalization({
-	TimerTeleport	= "Телепортация"
-})
-
-L:SetOptionLocalization({
-	WarningTeleportNow	= "Показывать предупреждение о телепортации",
-	WarningTeleportSoon	= "Показывать предупреждение перед следующей телепортацией",
-	TimerTeleport		= "Отсчет времени до телепортации"
-})
-
 L:SetMiscLocalization({
-	Pull1				= "Теперь вы принадлежите мне!",
-	Pull2				= "Я вижу вас…",
+	Pull1				= "Теперь ты принадлежишь мне.",
+	Pull2				= "Я вижу тебя…",
 	Pull3 				= "Пришло ваше время…"
 })
 
@@ -923,7 +922,7 @@ L:SetMiscLocalization({
 L = DBM:GetModLocalization("LoathebVanilla")
 
 L:SetGeneralLocalization({
-	name = "Лотхиб"
+	name = "Мерзот"
 })
 
 L:SetWarningLocalization({
@@ -949,8 +948,8 @@ L:SetGeneralLocalization({
 })
 
 L:SetMiscLocalization({
-	Pull1			= "Лоскутик хочет поиграть!",
-	Pull2			= "Кел'Тузад объявил Лоскутика воплощением войны!"
+	Pull1			= "Лоскутик хочет играть!",
+	Pull2			= "Кел'Тузад сделает Лоскутика своим богом войны!"
 })
 
 -----------------
@@ -985,9 +984,9 @@ L:SetMiscLocalization({
 	Feugen 		= "Фойген",
 	Yell1P1		= "На корм хозяину!",
 	Yell2P1		= "Сталагг тебя раздавит!",
-	Yell1P2 	= "Отведайте... своих... костей...",
-	Yell2P2 	= "Растерзаю!!!",
-	Yell3P2 	= "Убей...",
+	Yell1P2 	= "Отведайте… своих… костей…",
+	Yell2P2 	= "Проломить… тебя!!!",
+	Yell3P2 	= "Убей…",
 	EmoteDies 	= "%s умирает.",
 	--EmoteRevive = "%s is jolted back to life!"
 })
@@ -1013,14 +1012,14 @@ L:SetWarningLocalization({
 L = DBM:GetModLocalization("RazuviousVanilla")
 
 L:SetGeneralLocalization({
-	name = "Инструктор Разувий"
+	name = "Инструктор Разувиус"
 })
 
 L:SetMiscLocalization({
-	Pull1 		= "Покажите мне, на что способны!",
-	Pull2 		= "Обучение окончено! Покажите мне, что вы усвоили!",
-	Pull3 		= "Вспомните, чему я вас учил!",
-	Pull4 		= "Выше ногу! Или у тебя с этим проблемы?",
+	Pull1 		= "Никого не щадить!",
+	Pull2 		= "Время тренировок прошло! Покажи мне, чему ты выучился!",
+	Pull3 		= "Делай так, как я тебя учил!",
+	Pull4 		= "Добей его!.. У тебя что, с этим проблемы?",
 	Understudy	= "Ученик рыцаря смерти"
 })
 
@@ -1035,7 +1034,6 @@ L:SetGeneralLocalization({
 
 L:SetOptionLocalization({
 	TimerWave			= "Отсчет времени до следующей волны",
-	TimerPhase2			= "Отсчет времени до 2-й фазы",
 	WarningWaveSoon		= "Показывать предупреждение перед следующей волной",
 	WarningWaveSpawned	= "Показывать предупреждение для волны призыва",
 	WarningRiderDown	= "Показывать предупреждение, когда Всадник мертв",
@@ -1044,15 +1042,13 @@ L:SetOptionLocalization({
 
 L:SetTimerLocalization({
 	TimerWave	= "Волна %d/18",
-	TimerPhase2	= "2-я фаза"
 })
 
 L:SetWarningLocalization({
 	WarningWaveSoon		= "Волна %d: %s через 3 сек.",
 	WarningWaveSpawned	= "Волна %d: %s призван",
 	WarningRiderDown	= "Всадник мертв",
-	WarningKnightDown	= "Рыцарь мертв",
-	WarningPhase2		= "2-я фаза"
+	WarningKnightDown	= "Рыцарь мертв"
 })
 
 L:SetMiscLocalization({
@@ -1135,21 +1131,8 @@ L:SetGeneralLocalization({
 	name = "Кел'Тузад"
 })
 
-L:SetOptionLocalization({
-	TimerPhase2			= "Отсчет времени до 2-й фазы",
-	specwarnP2Soon		= "Показывать спецпредупреждение за 10 сек. до вступления Кел'Тузада в бой"
-})
-
 L:SetMiscLocalization({
-	YellP1			= "Соратники, слуги, солдаты холодной тьмы! Повинуйтесь зову Кел'Тузада!"
-})
-
-L:SetWarningLocalization({
-	specwarnP2Soon	= "Кел'Тузад вступает в бой через 10 сек."
-})
-
-L:SetTimerLocalization({
-	TimerPhase2	= "2-я фаза"
+	YellP1			= "Приспешники, слуги, воины холодного мрака! Повинуйтесь призыву Кел'Тузада!"
 })
 
 -----------------
@@ -1159,7 +1142,7 @@ L:SetTimerLocalization({
 L = DBM:GetModLocalization("NaxxTrash")
 
 L:SetGeneralLocalization({
-	name = "Трэш мобы"
+	name = "Трэш: Наксрамас"
 })
 
 --------------------
@@ -1396,7 +1379,7 @@ L:SetOptionLocalization({
 L = DBM:GetModLocalization("STTrashSoD")
 
 L:SetGeneralLocalization{
-	name = "Трэш мобы Затонувший храм"
+	name = "Трэш: Затонувший храм"
 }
 
 ---------------------------
@@ -1572,7 +1555,7 @@ L:SetMiscLocalization{
 
 L = DBM:GetModLocalization("SE_Trash")
 L:SetGeneralLocalization{
-	name = "Трэш мобы Анклав Алого Ордена"
+	name = "Трэш: Анклав Алого Ордена"
 }
 
 L:SetOptionLocalization{

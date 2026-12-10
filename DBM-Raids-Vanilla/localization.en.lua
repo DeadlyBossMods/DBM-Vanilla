@@ -133,7 +133,6 @@ L:SetOptionLocalization{
 L:SetMiscLocalization{
 	Stomach		= "Stomach",
 	FleshTent	= "Flesh Tentacle",--Localized so it shows on frame in users language, not senders
-	Weakened 	= "weaken",
 	NotValid	= "AQ40 partially cleared. %s optional bosses remain."
 }
 ----------------
@@ -295,12 +294,7 @@ L = DBM:GetModLocalization("Razorgore")
 L:SetGeneralLocalization{
 	name = "Razorgore the Untamed"
 }
-L:SetTimerLocalization{
-	TimerAddsSpawn	= "Adds spawning"
-}
-L:SetOptionLocalization{
-	TimerAddsSpawn	= "Show timer for first adds spawning"
-}
+
 L:SetMiscLocalization{
 	Pull 	= "Intruders have breached the hatchery! Sound the alarm! Protect the eggs at all costs!\r\n"--Yes this yell actually has a return and new line in it. as grabbed by transcriptor
 }
@@ -464,6 +458,7 @@ L:SetOptionLocalization{
 }
 L:SetMiscLocalization{
 	YellP1		= "Let the games begin!",
+	YellP2		= "Well done, my minions. The mortals' courage begins to wane! Now, let's see how they contend with the true Lord of Blackrock Spire!!!",
 	YellP3		= "Impossible! Rise my minions! Serve your master once more!",
 	YellShaman	= "Shamans, show me what your totems can do!",
 	YellPaladin	= "Paladins... I've heard you have many lives. Show me.",
@@ -520,6 +515,12 @@ L = DBM:GetModLocalization("Lucifron")
 L:SetGeneralLocalization{
 	name = "Lucifron"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Flamewaker Protector: %d/2" -- NPC ID 12119
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Announce Flamewaker Protectors remaining"
+}
 
 ----------------
 --  Magmadar  --
@@ -538,6 +539,12 @@ L = DBM:GetModLocalization("Gehennas")
 L:SetGeneralLocalization{
 	name = "Gehennas"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Flamewaker: %d/%d" -- NPC ID 11661
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Announce Flamewakers remaining"
+}
 
 ------------
 --  Garr  --
@@ -546,6 +553,9 @@ L = DBM:GetModLocalization("Garr-Classic")
 
 L:SetGeneralLocalization{
 	name = "Garr"
+}
+L:SetMiscLocalization{
+	Firesworn = "Firesworn"
 }
 
 --------------
@@ -574,6 +584,12 @@ L = DBM:GetModLocalization("Sulfuron")
 L:SetGeneralLocalization{
 	name = "Sulfuron Harbinger"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "Flamewaker Priest: %d/4" -- NPC ID 11662
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "Announce Flamewaker Priests remaining"
+}
 
 ----------------
 --  Golemagg  --
@@ -592,6 +608,10 @@ L = DBM:GetModLocalization("Majordomo")
 L:SetGeneralLocalization{
 	name = "Majordomo Executus"
 }
+L:SetMiscLocalization{
+	FlamewakerElite		= "Flamewaker Elite",
+	FlamewakerHealer	= "Flamewaker Healer"
+}
 L:SetTimerLocalization{
 	timerShieldCD		= "Next Shield"
 }
@@ -609,7 +629,8 @@ L:SetGeneralLocalization{
 }
 L:SetWarningLocalization{
 	WarnSubmerge		= "Submerge",
-	WarnEmerge			= "Emerge"
+	WarnEmerge			= "Emerge",
+	WarnGuardDied		= "Son of Flame: %d/8" -- NPC ID 12143
 }
 L:SetTimerLocalization{
 	TimerSubmerge		= "Submerge",
@@ -621,7 +642,8 @@ L:SetOptionLocalization{
 	TimerSubmerge		= "Show timer for submerge",
 	WarnEmerge			= "Show warning for emerge",
 	TimerEmerge			= "Show timer for emerge",
-	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_OPTIONS.combat
+	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_OPTIONS.combat,
+	WarnGuardDied		= "Announce Sons of Flame remaining"
 }
 L:SetMiscLocalization{
 	Submerge	= "COME FORTH, MY SERVANTS! DEFEND YOUR MASTER!",
@@ -824,14 +846,6 @@ L:SetGeneralLocalization({
 	name = "Grand Widow Faerlina"
 })
 
-L:SetWarningLocalization({
-	WarningEmbraceExpire	= "Widow's Embrace ends in 5 seconds"
-})
-
-L:SetOptionLocalization({
-	WarningEmbraceExpire	= "Show pre-warning for Widow's Embrace fade"
-})
-
 L:SetMiscLocalization({
 	Pull1					= "Kneel before me, worm!",
 	Pull2					= "You cannot hide from me!",
@@ -888,21 +902,6 @@ L = DBM:GetModLocalization("HeiganVanilla")
 
 L:SetGeneralLocalization({
 	name = "Heigan the Unclean"
-})
-
-L:SetWarningLocalization({
-	WarningTeleportNow	= "Teleported",
-	WarningTeleportSoon	= "Teleport in %d seconds"
-})
-
-L:SetTimerLocalization({
-	TimerTeleport	= "Teleport"
-})
-
-L:SetOptionLocalization({
-	WarningTeleportNow	= "Show warning for Teleport",
-	WarningTeleportSoon	= "Show pre-warning for Teleport",
-	TimerTeleport		= "Show timer for Teleport"
 })
 
 L:SetMiscLocalization({
@@ -1029,7 +1028,6 @@ L:SetGeneralLocalization({
 
 L:SetOptionLocalization({
 	TimerWave			= "Show timer for next wave",
-	TimerPhase2			= "Show timer for Phase 2",
 	WarningWaveSoon		= "Show pre-warning for wave",
 	WarningWaveSpawned	= "Show warning for wave spawned",
 	WarningRiderDown	= "Show warning when an Unrelenting Rider dies",
@@ -1038,15 +1036,13 @@ L:SetOptionLocalization({
 
 L:SetTimerLocalization({
 	TimerWave	= "Wave %d/18",
-	TimerPhase2	= "Phase 2"
 })
 
 L:SetWarningLocalization({
 	WarningWaveSoon		= "Wave %d: %s in 3 sec",
 	WarningWaveSpawned	= "Wave %d: %s spawned",
 	WarningRiderDown	= "Rider down",
-	WarningKnightDown	= "Knight down",
-	WarningPhase2		= "Phase 2"
+	WarningKnightDown	= "Knight down"
 })
 
 L:SetMiscLocalization({
@@ -1130,21 +1126,8 @@ L:SetGeneralLocalization({
 	name = "Kel'Thuzad"
 })
 
-L:SetOptionLocalization({
-	TimerPhase2			= "Show timer for Phase 2",
-	specwarnP2Soon		= "Show special warning 10 seconds before Kel'Thuzad engages"
-})
-
 L:SetMiscLocalization({
 	YellP1 			= "Minions, servants, soldiers of the cold dark! Obey the call of Kel'Thuzad!"
-})
-
-L:SetWarningLocalization({
-	specwarnP2Soon	= "Kel'Thuzad engages in 10 Seconds"
-})
-
-L:SetTimerLocalization({
-	TimerPhase2	= "Phase 2"
 })
 
 -----------------
@@ -1585,4 +1568,108 @@ L:SetMiscLocalization{
 	CentralTower = "Central Tower",
 	Prison = "Prison",
 	Cathedral = "Cathedral"
+}
+
+-----------------------------
+--  The Barrow Deeps (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Chillhowl")
+
+L:SetGeneralLocalization{
+	name = "Chillhowl"
+}
+
+L:SetOptionLocalization{
+	DodgeSnowballText = "Show a large \"Dodge Snowball!\" text when $spell:1302770 targets you (no sound: the game hides who the target is)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Dodge Snowball!"
+}
+
+L = DBM:GetModLocalization("WellofSorrow")
+
+L:SetGeneralLocalization{
+	name = "Well of Sorrow"
+}
+
+-----------------------------
+--  Hyjal Summit (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Bandalar")
+
+L:SetGeneralLocalization{
+	name = "Bandalar, Summit Guardian"
+}
+
+L = DBM:GetModLocalization("OldGloomlurker")
+
+L:SetGeneralLocalization{
+	name = "Old Gloomlurker"
+}
+
+L = DBM:GetModLocalization("TimeLostBattalion")
+
+L:SetGeneralLocalization{
+	name = "Time-Lost Battalion"
+}
+
+L = DBM:GetModLocalization("SylvestrisandStormwraith")
+
+L:SetGeneralLocalization{
+	name = "Sylvestris and Stormwraith"
+}
+
+L = DBM:GetModLocalization("PriestessoftheEclipse")
+
+L:SetGeneralLocalization{
+	name = "Priestess of the Eclipse"
+}
+
+L = DBM:GetModLocalization("RestorationofAlaro")
+
+L:SetGeneralLocalization{
+	name = "The Restoration of Ala'ro"
+}
+
+L = DBM:GetModLocalization("TrackerStillwind")
+
+L:SetGeneralLocalization{
+	name = "Tracker Stillwind"
+}
+
+L = DBM:GetModLocalization("AncientofDecay")
+
+L:SetGeneralLocalization{
+	name = "Ancient of Decay"
+}
+
+L = DBM:GetModLocalization("GharalistheAbyssal")
+
+L:SetGeneralLocalization{
+	name = "Gharalis the Abyssal"
+}
+
+L = DBM:GetModLocalization("KathristheHaunted")
+
+L:SetGeneralLocalization{
+	name = "Kathris the Haunted"
+}
+
+L = DBM:GetModLocalization("CouncilofThorns")
+
+L:SetGeneralLocalization{
+	name = "Council of Thorns"
+}
+
+L = DBM:GetModLocalization("NythustheDreambound")
+
+L:SetGeneralLocalization{
+	name = "Nythus the Dreambound"
+}
+
+L = DBM:GetModLocalization("TheWildKing")
+
+L:SetGeneralLocalization{
+	name = "The Wild King"
 }

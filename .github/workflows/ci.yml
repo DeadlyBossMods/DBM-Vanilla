@@ -13,7 +13,7 @@ on:
 jobs:
   test:
     name: Testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -41,7 +41,7 @@ jobs:
 
   deploy:
     name: Deployment
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ github.event_name != 'pull_request' }}
     needs:
       - test
@@ -53,17 +53,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
-      - name: Strip uncompressed test data
-        if: startsWith(github.ref, 'refs/tags/r')
-        shell: bash
-        run: |
-          cd "${{ github.workspace }}"
-          find DBM-Test-* -name \*.lua -not -path '*/Reports/*' -print0 | xargs -0 -n1 sed -i -z 's/--@strip-from-release@.*@end-strip-from-release@/-- Raw test log stripped from release build./'
       - name: Create Package
         uses: BigWigsMods/packager@master
         if: ${{ github.event_name != 'pull_request' }}
         with:
-          args: -n "DBM-Vanilla_SoD-{project-version}{classic}"
+          args: -n "DBM-Vanilla_Forever-{project-version}{classic}"
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

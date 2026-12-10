@@ -137,7 +137,6 @@ L:SetOptionLocalization{
 L:SetMiscLocalization{
 	Stomach		= "뱃속",
 	FleshTent	= "식인 촉수", --Localized so it shows on frame in users language, not senders
-	Weakened 	= "약해집니다!",
 	NotValid	= "안퀴40 레이드를 일부만 클리어 했습니다. 더 잡을 수 있는 보스가 %s마리 남아있습니다."
 }
 
@@ -301,12 +300,7 @@ L = DBM:GetModLocalization("Razorgore")
 L:SetGeneralLocalization{
 	name = "폭군 서슬송곳니"
 }
-L:SetTimerLocalization{
-	TimerAddsSpawn	= "쫄 등장"
-}
-L:SetOptionLocalization{
-	TimerAddsSpawn	= "첫번째 쫄 등장 타이머 바 보기"
-}
+
 L:SetMiscLocalization{
 	Pull 	= "침입자들이 들어왔다! 어떤 희생이 있더라도 알을 반드시 수호하라!"
 }
@@ -471,6 +465,7 @@ L:SetOptionLocalization{
 }
 L:SetMiscLocalization{
 	YellP1		= "흐흐흐흐... 게임을 시작하자!",
+	YellP2		= "잘했다! 적들의 사기가 떨어지고 있다! 검은바위 첨탑의 군주에게 도전한 대가를 치르게 해주자!",
 	YellP3		= "말도 안 돼! 일어나라! 다시 한 번 너희 주인을 섬겨라!",
 	YellShaman	= "주술사, 네 놈의 토템이 얼마나 쓸모 있는지 한번 보자!",
 	YellPaladin	= "성기사여... 네 목숨은 여러 개라고 하던데 어디 한번 보여 다오.",
@@ -524,6 +519,12 @@ L = DBM:GetModLocalization("Lucifron")
 L:SetGeneralLocalization{
 	name = "루시프론"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "불꽃꼬리일족 수호병: %d/2" -- NPC ID 12119
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "불꽃꼬리일족 수호병 남은 수 알림"
+}
 
 ----------------
 --  Magmadar  --
@@ -542,6 +543,12 @@ L = DBM:GetModLocalization("Gehennas")
 L:SetGeneralLocalization{
 	name = "게헨나스"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "불꽃꼬리일족 전사: %d/%d" -- NPC ID 11661
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "불꽃꼬리일족 전사 남은 수 알림"
+}
 
 ------------
 --  Garr  --
@@ -550,6 +557,9 @@ L = DBM:GetModLocalization("Garr-Classic")
 
 L:SetGeneralLocalization{
 	name = "가르"
+}
+L:SetMiscLocalization{
+	Firesworn = "불꽃의 추종자"
 }
 
 --------------
@@ -578,6 +588,12 @@ L = DBM:GetModLocalization("Sulfuron")
 L:SetGeneralLocalization{
 	name = "설퍼론 사자"
 }
+L:SetWarningLocalization({
+	WarnGuardDied = "불꽃꼬리일족 사제: %d/4" -- NPC ID 11662
+})
+L:SetOptionLocalization{
+	WarnGuardDied = "불꽃꼬리일족 사제 남은 수 알림"
+}
 
 ----------------
 --  Golemagg  --
@@ -596,6 +612,10 @@ L = DBM:GetModLocalization("Majordomo")
 L:SetGeneralLocalization{
 	name = "청지기 이그젝큐투스"
 }
+L:SetMiscLocalization{
+	FlamewakerElite		= "불꽃꼬리일족 정예병",
+	FlamewakerHealer	= "불꽃꼬리일족 치유사"
+}
 L:SetTimerLocalization{
 	timerShieldCD		= "다음 보호막"
 }
@@ -613,7 +633,8 @@ L:SetGeneralLocalization{
 }
 L:SetWarningLocalization{
 	WarnSubmerge		= "잠수",
-	WarnEmerge			= "등장"
+	WarnEmerge			= "등장",
+	WarnGuardDied		= "화염의 피조물: %d/8" -- NPC ID 12143
 }
 L:SetTimerLocalization{
 	TimerSubmerge		= "잠수",
@@ -623,7 +644,8 @@ L:SetOptionLocalization{
 	WarnSubmerge		= "잠수 알림 보기",
 	TimerSubmerge		= "잠수 타이머 바 보기",
 	WarnEmerge			= "등장 알림 보기",
-	TimerEmerge			= "등장 타이머 바 보기"
+	TimerEmerge			= "등장 타이머 바 보기",
+	WarnGuardDied		= "화염의 피조물 남은 수 알림"
 }
 L:SetMiscLocalization{
 	Submerge	= "나의 종들아! 어서 나와 주인을 돕거라!",
@@ -826,14 +848,6 @@ L:SetGeneralLocalization({
 	name = "귀부인 펠리나"
 })
 
-L:SetWarningLocalization({
-	WarningEmbraceExpire	= "5초 후 귀부인의 은총 종료"
-})
-
-L:SetOptionLocalization({
-	WarningEmbraceExpire	= "귀부인의 은총 종료 사전 경고 보기"
-})
-
 L:SetMiscLocalization({
 	Pull1					= "내 앞에 무릎을 꿇어라, 벌레들아!",
 	Pull2					= "나에게서 도망칠 수는 없다!",
@@ -890,21 +904,6 @@ L = DBM:GetModLocalization("HeiganVanilla")
 
 L:SetGeneralLocalization({
 	name = "부정의 헤이건"
-})
-
-L:SetWarningLocalization({
-	WarningTeleportNow	= "순간이동",
-	WarningTeleportSoon	= "%d초 후 순간이동"
-})
-
-L:SetTimerLocalization({
-	TimerTeleport		= "순간이동"
-})
-
-L:SetOptionLocalization({
-	WarningTeleportNow		= "순간이동 알림 보기",
-	WarningTeleportSoon		= "순간이동 사전 경고 보기",
-	TimerTeleport			= "순간이동 타이머 바 보기"
 })
 
 L:SetMiscLocalization({
@@ -1026,12 +1025,11 @@ L:SetMiscLocalization({
 L = DBM:GetModLocalization("GothikVanilla")
 
 L:SetGeneralLocalization({
-	name = "영혼 착취자 고딕"
+	name = "영혼의 착취자 고딕"
 })
 
 L:SetOptionLocalization({
 	TimerWave			= "다음 병력 타이머 바 보기",
-	TimerPhase2			= "2단계 타이머 바 보기",
 	WarningWaveSoon		= "병력 사전 경고 보기",
 	WarningWaveSpawned	= "병력 등장시 알림 보기",
 	WarningRiderDown	= "무자비한 죽음의 기병을 잡으면 알림 보기",
@@ -1040,15 +1038,13 @@ L:SetOptionLocalization({
 
 L:SetTimerLocalization({
 	TimerWave	= "병력: %d/18",
-	TimerPhase2	= "2단계"
 })
 
 L:SetWarningLocalization({
 	WarningWaveSoon		= "%d번 병력: %s 3초 전",
 	WarningWaveSpawned	= "%d번 병력: %s",
 	WarningRiderDown	= "기병 잡음",
-	WarningKnightDown	= "기사 잡음",
-	WarningPhase2		= "2단계"
+	WarningKnightDown	= "기사 잡음"
 })
 
 L:SetMiscLocalization({
@@ -1128,21 +1124,8 @@ L:SetGeneralLocalization({
 	name = "켈투자드"
 })
 
-L:SetOptionLocalization({
-	TimerPhase2			= "2단계 타이머 바 보기",
-	specwarnP2Soon		= "켈투자드 전투 개시 10초 전에 특수 알림 보기"
-})
-
 L:SetMiscLocalization({
 	YellP1 = "어둠의 문지기와 하수인, 그리고 병사들이여, 나 켈투자드가 부르니 명을 받들라!"
-})
-
-L:SetWarningLocalization({
-	specwarnP2Soon		= "10초 후 켈투자드 전투 개시"
-})
-
-L:SetTimerLocalization({
-	TimerPhase2			= "2단계"
 })
 
 -----------------

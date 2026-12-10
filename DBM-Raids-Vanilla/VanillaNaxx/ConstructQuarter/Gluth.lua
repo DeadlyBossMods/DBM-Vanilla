@@ -8,73 +8,85 @@ else
 end
 
 mod:SetRevision("@file-date-integer@")
-mod:DisableHardcodedOptions()
+if DBM:IsForever() then
+	mod:EnableGenericTrash()
+end
 mod:SetCreatureID(15932)
 mod:SetEncounterID(1108)
 mod:SetModelID(16064)
 mod:SetZone(533)
 
 mod:RegisterCombat("combat")
+if DBM:IsRestricted() then
+	--do stuff
+	--mod:AddAuraSoundOption(372820, true, 372820, 1, 2, "watchfeet", 8, 0)
+else
 
-mod:RegisterEventsInCombat(
-	"SPELL_CAST_SUCCESS 29685 28371",
-	"SPELL_AURA_APPLIED 28371",
-	"SPELL_AURA_REMOVED 28371",
-	"SPELL_DAMAGE 28375"
-)
+	mod:RegisterEventsInCombat(
+		"SPELL_CAST_SUCCESS 29685 28371",
+		"SPELL_AURA_APPLIED 26662 28371",
+		"SPELL_AURA_REMOVED 28371",
+		"SPELL_DAMAGE 28375"
+	)
 
---TODO, is it really nessesarly to use SPELL_DAMAGE here?
-local warnFrenzy		= mod:NewSpellAnnounce(28371, 3, nil, "Tank|RemoveEnrage|Healer", 2)
-local warnRoar			= mod:NewSpellAnnounce(29685, 2)
-local warnDecimate		= mod:NewSpellAnnounce(28374, 3, "136075") -- Retail uses this icon for Decimate
+	--TODO, is it really nessesarly to use SPELL_DAMAGE here?
+	local warnEnrage		= mod:NewSpellAnnounce(26662, 4)
+	local warnFrenzy		= mod:NewSpellAnnounce(28371, 3, nil, "Tank|RemoveEnrage|Healer", 2)
+	local warnDecimate		= mod:NewCountAnnounce(28374, 3, "136075") -- Retail uses this icon for Decimate
+	local warnRoar			= mod:NewSpellAnnounce(29685, 2)
 
-local specwarnFrenzy	= mod:NewSpecialWarningDispel(28371, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
+	local specwarnFrenzy	= mod:NewSpecialWarningDispel(28371, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
 
-local timerFrenzy		= mod:NewBuffActiveTimer(8, 28371, nil, "Tank|RemoveEnrage|Healer", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
-local timerFrenzyCD		= mod:NewVarTimer("v8.1-11.4", 28371, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
-local timerRoarCD		= mod:NewVarTimer("v17.8-24.2", 29685, nil, nil, nil, 2)
-local timerEnrage		= mod:NewBerserkTimer(420)
+	local timerFrenzy		= mod:NewBuffActiveTimer(8, 28371, nil, "Tank|RemoveEnrage|Healer", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
+	local timerFrenzyCD		= mod:NewVarTimer("v8.1-11.4", 28371, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
+	local timerRoarCD		= mod:NewVarTimer("v17.8-22.7", 29685, nil, nil, nil, 2)
 
-function mod:OnCombatStart()
-	timerFrenzyCD:Start("v9.6-11.3")
-	timerRoarCD:Start()
-	timerEnrage:Start(420)
-end
+	mod.vb.decimateCount = 0
 
-function mod:SPELL_CAST_SUCCESS(args)
-	if args:IsSpell(29685) then
-		warnRoar:Show()
-		timerRoarCD:Start()
-	elseif args:IsSpell(28371) then
-		timerFrenzyCD:Start()
+	function mod:OnCombatStart()
+		self.vb.decimateCount = 0
+		timerFrenzyCD:Start("v9.6-11.3")
+		timerRoarCD:Start("v17.8-24.3")
 	end
-end
 
-function mod:SPELL_AURA_APPLIED(args)
-	if args:IsSpell(28371) and args:IsDestTypeHostile() then
-		if self.Options.SpecWarn19451dispel then
-			specwarnFrenzy:Show(args.destName)
-			specwarnFrenzy:Play("enrage")
-		else
-			warnFrenzy:Show()
+	function mod:SPELL_CAST_SUCCESS(args)
+		if args:IsSpell(29685) then
+			warnRoar:Show()
+			timerRoarCD:Start()
+		elseif args:IsSpell(28371) then
+			timerFrenzyCD:Start()
 		end
-		timerFrenzy:Start()
 	end
-end
 
-function mod:SPELL_AURA_REMOVED(args)
-	if args:IsSpell(28371) and args:IsDestTypeHostile()  then
-		timerFrenzy:Stop()
+	function mod:SPELL_AURA_APPLIED(args)
+		if args:IsSpell(28371) and args:IsDestTypeHostile() then
+			if self.Options.SpecWarn19451dispel then
+				specwarnFrenzy:Show(args.destName)
+				specwarnFrenzy:Play("enrage")
+			else
+				warnFrenzy:Show()
+			end
+			timerFrenzy:Start()
+		elseif args:IsSpell(26662) then
+			warnEnrage:Show()
+		end
 	end
-end
 
-do
-	local Decimate = DBM:GetSpellName(28375)--Classic Note
-	function mod:SPELL_DAMAGE(_, _, _, _, _, _, _, _, spellId, spellName)
-		if (spellId == 28375 or spellName == Decimate) and self:AntiSpam(20) then
-			warnDecimate:Show()
-			--timerDecimate:Start()
-			--warnDecimateSoon:Schedule(96)
+	function mod:SPELL_AURA_REMOVED(args)
+		if args:IsSpell(28371) and args:IsDestTypeHostile() then
+			timerFrenzy:Stop()
+		end
+	end
+
+	do
+		local Decimate = DBM:GetSpellName(28375)--Classic Note
+		function mod:SPELL_DAMAGE(_, _, _, _, _, _, _, _, spellId, spellName)
+			if (spellId == 28375 or spellName == Decimate) and self:AntiSpam(20) then
+				self.vb.decimateCount = self.vb.decimateCount + 1
+				warnDecimate:Show(self.vb.decimateCount)
+				--timerDecimate:Start()
+				--warnDecimateSoon:Schedule(96)
+			end
 		end
 	end
 end
