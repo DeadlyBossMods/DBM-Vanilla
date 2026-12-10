@@ -1,4 +1,4 @@
-local mod	= DBM:NewMod("Chillhowl", "DBM-Raids-Vanilla", 8)
+local mod	= DBM:NewMod("Chillhowl", "DBM-Raids-Forever", 1)
 local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("@file-date-integer@")

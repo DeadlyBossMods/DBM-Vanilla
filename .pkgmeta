@@ -7,4 +7,5 @@ required-dependencies:
 
 move-folders:
     DBM-Raids-Vanilla/DBM-Raids-Vanilla: DBM-Raids-Vanilla
+    DBM-Raids-Vanilla/DBM-Raids-Forever: DBM-Raids-Forever
     DBM-Raids-Vanilla/DBM-Azeroth: DBM-Azeroth

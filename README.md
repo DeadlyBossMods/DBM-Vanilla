@@ -4,7 +4,7 @@
 <p>Vanilla WoW and Forever mods for <a href="https://www.curseforge.com/wow/addons/deadly-boss-mods">Deadly Boss Mods</a></p>
 <h2 id="w-features"><strong>Features</strong></h2>
 <ul>
-<li>Boss mods for all Vanilla raids (including those added in Season of Discovery and Forever)</li>
+<li>Boss mods for all Vanilla and raids (including those added in Season of Discovery and Forever)</li>
 <li>Supports both Retail and Classic</li>
 </ul>
 <h2><strong>Looking for Dungeons?</strong></h2>

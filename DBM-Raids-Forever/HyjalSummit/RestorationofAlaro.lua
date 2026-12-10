@@ -1,4 +1,4 @@
-local mod	= DBM:NewMod("RestorationofAlaro", "DBM-Raids-Vanilla", 9)
+local mod	= DBM:NewMod("RestorationofAlaro", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
 mod:SetEncounterID(3342)
