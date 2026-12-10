@@ -1620,7 +1620,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("RestorationofAlaro")
 
 L:SetGeneralLocalization{
-	name = "The Restoration of Ala'ro"
+	name = "알라로의 회복"
 }
 
 L = DBM:GetModLocalization("TrackerStillwind")
@@ -1650,7 +1650,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("CouncilofThorns")
 
 L:SetGeneralLocalization{
-	name = "가시의 의회"
+	name = "가시 의회"
 }
 
 L = DBM:GetModLocalization("NythustheDreambound")
