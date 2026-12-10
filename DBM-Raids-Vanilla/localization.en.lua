@@ -1578,3 +1578,9 @@ L = DBM:GetModLocalization("Chillhowl")
 L:SetGeneralLocalization{
 	name = "Chillhowl"
 }
+
+L = DBM:GetModLocalization("WellofSorrow")
+
+L:SetGeneralLocalization{
+	name = "Well of Sorrow"
+}
