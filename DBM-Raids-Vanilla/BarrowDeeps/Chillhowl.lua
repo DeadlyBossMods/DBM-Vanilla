@@ -26,7 +26,7 @@ mod.vb.squallCount = 0
 --until the cast ends 1.5 after the start (Rime Slam and Furious Smash end after 1.0). The cast's spell ID and the victim's
 --name are secret, so the toss is recognized by its length and the victim is the target captured during the cast,
 --which is only displayed, never compared.
-local castStart, tossTargetName, tossTargetClass, tossTargetIsMe
+local castStart, tossTargetName, tossTargetIsMe
 
 -- "Dodge Snowball!": always shown on a toss, but only visible when the (secret) target is the player.
 -- The game decides through SetAlphaFromBoolean; the mod never learns who was targeted. Silent, since sound can't depend on a secret.
@@ -63,7 +63,7 @@ function mod:OnLimitedCombatStart(delay)
 	self.vb.squallCount = 0
 	timerFrigidSquallCD:Start("v32.9-43.9", 1)
 	timerSnowlderTossCD:Start(15.4 - delay)
-	castStart, tossTargetName, tossTargetClass, tossTargetIsMe = nil, nil, nil, nil
+	castStart, tossTargetName, tossTargetIsMe = nil, nil, nil
 	self:RegisterShortTermEvents(true, "UNIT_SPELLCAST_CHANNEL_START_UNFILTERED", "UNIT_SPELLCAST_START_UNFILTERED",
 		"UNIT_SPELLCAST_SUCCEEDED_UNFILTERED", "UNIT_TARGET_UNFILTERED")
 end
@@ -72,14 +72,14 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	if not isBoss(uId) then return end
 	-- The same cast arrives on several tokens (nameplate, target, targettarget) and sometimes restarts once
 	if not castStart or GetTime() - castStart > 1.2 then
-		castStart, tossTargetName, tossTargetClass, tossTargetIsMe = GetTime(), nil, nil, nil
+		castStart, tossTargetName, tossTargetIsMe = GetTime(), nil, nil
 	end
 end
 
 function mod:UNIT_TARGET_UNFILTERED(uId)
 	if not isBoss(uId) then return end
 	if castStart and GetTime() - castStart < 1.4 and UnitExists(uId .. "target") then
-		tossTargetName, tossTargetClass = UnitName(uId .. "target"), select(2, UnitClass(uId .. "target"))
+		tossTargetName = UnitName(uId .. "target")
 		tossTargetIsMe = isPlayer(uId .. "target")
 	end
 end
