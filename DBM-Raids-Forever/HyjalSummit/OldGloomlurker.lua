@@ -1,8 +1,45 @@
 local mod	= DBM:NewMod("OldGloomlurker", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
+mod:SetCreatureID(250070)
 mod:SetEncounterID(3338)
---mod:SetCreatureID(0)--Creature ID needed
 mod:SetZone(2981)
 
 mod:RegisterCombat("combat")
+
+--Beseech the Mists (3 s cast) summons a Mist-Forgotten Horror (257495) that pulses Writhing Agony on the raid until it dies; a separate group handles it.
+--Its cast start isn't a reliable trigger (a Horror's cast looks the same to addons), so it runs on time from the pull: 30.3, then 43.1-43.7 apart (2 pulls).
+--Gruesome Wail (raid damage) and Mournful Blow (tank) are instant and invisible to addons. Blow is regular (35.2, then 35.1-36.3 apart) and runs on time;
+--Wail is 15.8-36.4 apart, only the first is timed.
+local specWarnBeseechTheMists	= mod:NewSpecialWarningPreWarn(1315307, nil, 3, nil, nil, 1, 2, nil, nil, "mobsoon")--at the cast start, the Horror spawns 3.0 s later
+
+local timerBeseechTheMistsCD	= mod:NewCDCountTimer(43.6, 1315307, nil, nil, nil, 1)--ends when the Horror spawns, 3 s after the cast start
+local timerMournfulBlowCD		= mod:NewCDCountTimer(35.2, 1306438, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
+local timerGruesomeWailCD		= mod:NewVarTimer("v15.8-19.4", 1271848, nil, "Healer", nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
+
+mod.vb.beseechCount = 0
+mod.vb.blowCount = 0
+
+local function beseechTheMists(self)
+	self.vb.beseechCount = self.vb.beseechCount + 1
+	specWarnBeseechTheMists:Show()
+	specWarnBeseechTheMists:Play("mobsoon")
+	timerBeseechTheMistsCD:Start(43.6 + 3, self.vb.beseechCount + 1)
+	self:Schedule(43.6, beseechTheMists, self)
+end
+
+local function mournfulBlow(self)
+	self.vb.blowCount = self.vb.blowCount + 1
+	timerMournfulBlowCD:Start(35.2, self.vb.blowCount + 1)
+	self:Schedule(35.2, mournfulBlow, self)
+end
+
+function mod:OnLimitedCombatStart(delay)
+	self.vb.beseechCount = 0
+	self.vb.blowCount = 0
+	timerGruesomeWailCD:Start("v15.8-19.4")
+	timerMournfulBlowCD:Start(35.2 - delay, 1)
+	self:Schedule(35.2 - delay, mournfulBlow, self)
+	timerBeseechTheMistsCD:Start(30.3 + 3 - delay, 1)
+	self:Schedule(30.3 - delay, beseechTheMists, self)
+end
