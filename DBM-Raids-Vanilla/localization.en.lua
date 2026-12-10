@@ -1592,3 +1592,84 @@ L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "Well of Sorrow"
 }
+
+-----------------------------
+--  Hyjal Summit (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Bandalar")
+
+L:SetGeneralLocalization{
+	name = "Bandalar, Summit Guardian"
+}
+
+L = DBM:GetModLocalization("OldGloomlurker")
+
+L:SetGeneralLocalization{
+	name = "Old Gloomlurker"
+}
+
+L = DBM:GetModLocalization("TimeLostBattalion")
+
+L:SetGeneralLocalization{
+	name = "Time-Lost Battalion"
+}
+
+L = DBM:GetModLocalization("SylvestrisandStormwraith")
+
+L:SetGeneralLocalization{
+	name = "Sylvestris and Stormwraith"
+}
+
+L = DBM:GetModLocalization("PriestessoftheEclipse")
+
+L:SetGeneralLocalization{
+	name = "Priestess of the Eclipse"
+}
+
+L = DBM:GetModLocalization("RestorationofAlaro")
+
+L:SetGeneralLocalization{
+	name = "The Restoration of Ala'ro"
+}
+
+L = DBM:GetModLocalization("TrackerStillwind")
+
+L:SetGeneralLocalization{
+	name = "Tracker Stillwind"
+}
+
+L = DBM:GetModLocalization("AncientofDecay")
+
+L:SetGeneralLocalization{
+	name = "Ancient of Decay"
+}
+
+L = DBM:GetModLocalization("GharalistheAbyssal")
+
+L:SetGeneralLocalization{
+	name = "Gharalis the Abyssal"
+}
+
+L = DBM:GetModLocalization("KathristheHaunted")
+
+L:SetGeneralLocalization{
+	name = "Kathris the Haunted"
+}
+
+L = DBM:GetModLocalization("CouncilofThorns")
+
+L:SetGeneralLocalization{
+	name = "Council of Thorns"
+}
+
+L = DBM:GetModLocalization("NythustheDreambound")
+
+L:SetGeneralLocalization{
+	name = "Nythus the Dreambound"
+}
+
+L = DBM:GetModLocalization("TheWildKing")
+
+L:SetGeneralLocalization{
+	name = "The Wild King"
+}

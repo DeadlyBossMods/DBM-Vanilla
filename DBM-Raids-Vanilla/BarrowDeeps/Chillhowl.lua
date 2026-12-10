@@ -97,13 +97,7 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 		showDodgeText(isMe)
 	end
 	if name == nil then return end
-	if className ~= nil then
-		local classColor = C_ClassColor.GetClassColor(className)
-		if classColor then
-			name = classColor:WrapTextInColorCode(name)
-		end
-	end
-	warnSnowlderToss:Show(name)
+	warnSnowlderToss:SecretShowByUnit(uId .. "target")
 end
 
 function mod:OnCombatEnd()
