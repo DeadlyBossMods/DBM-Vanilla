@@ -1569,3 +1569,12 @@ L:SetMiscLocalization{
 	Prison = "Prison",
 	Cathedral = "Cathedral"
 }
+
+-----------------------------
+--  The Barrow Deeps (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Chillhowl")
+
+L:SetGeneralLocalization{
+	name = "Chillhowl"
+}
