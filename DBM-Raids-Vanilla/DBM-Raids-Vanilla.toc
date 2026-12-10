@@ -139,6 +139,7 @@ MC\MoltenCore.lua [AllowLoadGameType vanilla]
 VanillaOnyxia\Onyxia.lua [ExcludeLoadGameType standard, wrath, cata, mists]
 
 BarrowDeeps\Chillhowl.lua [ExcludeLoadGameType standard, vanilla, tbc, wrath, cata, mists]
+BarrowDeeps\WellofSorrow.lua [ExcludeLoadGameType standard, vanilla, tbc, wrath, cata, mists]
 
 VanillaSoD_Gnomeregan\Grubbis.lua [AllowLoadGameType vanilla]
 VanillaSoD_Gnomeregan\ViscousFallout.lua [AllowLoadGameType vanilla]
