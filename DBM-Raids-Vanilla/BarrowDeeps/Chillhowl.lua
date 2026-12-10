@@ -89,9 +89,9 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 	local castTime = GetTime() - castStart
 	castStart = nil
 	if castTime < 1.3 or castTime > 2 or not self:AntiSpam(3, 2) then return end
-	local name, className, isMe = tossTargetName, tossTargetClass, tossTargetIsMe
+	local name, isMe = tossTargetName, tossTargetIsMe
 	if name == nil then
-		name, className, isMe = UnitName(uId .. "target"), select(2, UnitClass(uId .. "target")), isPlayer(uId .. "target")
+		name, isMe = UnitName(uId .. "target"), isPlayer(uId .. "target")
 	end
 	if isMe ~= nil and self.Options.DodgeSnowballText then
 		showDodgeText(isMe)
