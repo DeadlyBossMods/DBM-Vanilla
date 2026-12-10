@@ -1579,6 +1579,14 @@ L:SetGeneralLocalization{
 	name = "Chillhowl"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "Show a large \"Dodge Snowball!\" text when $spell:1302770 targets you (no sound: the game hides who the target is)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Dodge Snowball!"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 
 L:SetGeneralLocalization{
