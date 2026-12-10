@@ -22,7 +22,7 @@
 ## X-DBM-Mod-Category: Classic
 ## X-DBM-StatTypes: normal
 ## X-DBM-Mod-SubCategoriesID: 533, 531, 509, 309, 469, 409, 249, 109, 90, 48, 2856 [AllowLoadGameType vanilla]
-## X-DBM-Mod-SubCategoriesID: 533, 531, 509, 309, 469, 409, 249 [ExcludeLoadGameType standard, vanilla, wrath, cata, mists]
+## X-DBM-Mod-SubCategoriesID: 533, 531, 509, 309, 469, 409, 249, 3052 [ExcludeLoadGameType standard, vanilla, wrath, cata, mists]
 ## X-DBM-Mod-SubCategoriesID: 531, 509, 309, 469, 409 [AllowLoadGameType wrath]
 ## X-DBM-Mod-SubCategoriesID: 531, 509, 469, 409, 309 [AllowLoadGameType cata, mists]
 ## X-DBM-Mod-SubCategoriesID: 531, 509, 469, 409, 230 [AllowLoadGameType standard]
@@ -38,7 +38,7 @@
 ## X-DBM-Mod-name-zhTW: 團隊副本（經典舊世）
 ## X-DBM-Mod-Sort: 1101
 ## X-DBM-Mod-MapID: 533, 531, 509, 309, 469, 409, 249, 109, 90, 48, 2835, 2856 [AllowLoadGameType vanilla]
-## X-DBM-Mod-MapID: 533, 531, 509, 309, 469, 409, 249 [ExcludeLoadGameType standard, vanilla, wrath, cata, mists]
+## X-DBM-Mod-MapID: 533, 531, 509, 309, 469, 409, 249, 3052 [ExcludeLoadGameType standard, vanilla, wrath, cata, mists]
 ## X-DBM-Mod-MapID: 531, 509, 309, 469, 409 [AllowLoadGameType wrath, cata, mists]
 ## X-DBM-Mod-MapID: 531, 509, 469, 409, 2792 [AllowLoadGameType standard]
 ## X-DBM-Mod-MinCoreRevision: 20260522000000
@@ -137,6 +137,8 @@ MC\Ragnaros.lua
 MC\MoltenCore.lua [AllowLoadGameType vanilla]
 
 VanillaOnyxia\Onyxia.lua [ExcludeLoadGameType standard, wrath, cata, mists]
+
+BarrowDeeps\Chillhowl.lua [ExcludeLoadGameType standard, vanilla, tbc, wrath, cata, mists]
 
 VanillaSoD_Gnomeregan\Grubbis.lua [AllowLoadGameType vanilla]
 VanillaSoD_Gnomeregan\ViscousFallout.lua [AllowLoadGameType vanilla]
