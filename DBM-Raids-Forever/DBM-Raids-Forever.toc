@@ -2,60 +2,21 @@
 ## ExcludeLoadGameType: standard, classic
 ## Category: DBM
 ## Title:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Raids (Forever)|r
-## Title-deDE:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Schlachtzüge (Forever)|r
-## Title-esES:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Bandas (Forever)|r
-## Title-esMX:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Bandas (Forever)|r
-## Title-frFR:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Raids (Forever)|r
-## Title-ptBR:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010Raides (Forever)|r
-## Title-koKR:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010공격대 (포에버)|r
-## Title-ruRU:|cffffe00a<|r|cffff7d0aDBM Мод|r|cffffe00a>|r |cffff6010Рейды (Forever)|r
-## Title-zhCN:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010团队副本（无限）|r
-## Title-zhTW:|cffffe00a<|r|cffff7d0aDBM Mod|r|cffffe00a>|r |cffff6010團隊副本（永恆）|r
 ## Author: MysticalOS
 ## LoadOnDemand: 1
 ## RequiredDeps: DBM-Core
-## SavedVariables: DBMRaidsForever_AllSavedVars
-## SavedVariablesPerCharacter: DBMRaidsForever_SavedStats
-## IconTexture: Interface\AddOns\DBM-Core\textures\dbm_airhorn
 ## X-DBM-Mod: 1
 ## X-DBM-Mod-Type: RAID
 ## X-DBM-Mod-Category: Forever
-## X-DBM-StatTypes: normal
 ## X-DBM-Mod-SubCategoriesID: 3052, 2981
 ## X-DBM-Mod-Name: Raids (Forever)
-## X-DBM-Mod-Name-deDE: Schlachtzüge (Forever)
-## X-DBM-Mod-Name-esES: Bandas (Forever)
-## X-DBM-Mod-Name-esMX: Bandas (Forever)
-## X-DBM-Mod-Name-frFR: Raids (Forever)
-## X-DBM-Mod-Name-ptBR: Raides (Forever)
-## X-DBM-Mod-Name-koKR: 공격대 (포에버)
-## X-DBM-Mod-Name-ruRU: Рейды (Forever)
-## X-DBM-Mod-Name-zhCN: 团队副本（无限）
-## X-DBM-Mod-Name-zhTW: 團隊副本（永恆）
 ## X-DBM-Mod-Sort: 1101
 ## X-DBM-Mod-MapID: 3052, 2981
-## X-DBM-Mod-MinCoreRevision: 20260522000000
-## X-DBM-Mod-MinExpansion: 0
-## X-Curse-Project-ID: 16442
-## X-Wago-ID: 7x61xpN1
-## Version: @project-version@
 
-localization.en.lua
-localization.kr.lua [AllowLoadTextLocale koKR]
-
-BarrowDeeps\Chillhowl.lua
-BarrowDeeps\WellofSorrow.lua
-
-HyjalSummit\Bandalar.lua
-HyjalSummit\OldGloomlurker.lua
-HyjalSummit\TimeLostBattalion.lua
-HyjalSummit\SylvestrisandStormwraith.lua
-HyjalSummit\PriestessoftheEclipse.lua
-HyjalSummit\RestorationofAlaro.lua
-HyjalSummit\TrackerStillwind.lua
-HyjalSummit\AncientofDecay.lua
-HyjalSummit\GharalistheAbyssal.lua
-HyjalSummit\KathristheHaunted.lua
-HyjalSummit\CouncilofThorns.lua
-HyjalSummit\NythustheDreambound.lua
-HyjalSummit\TheWildKing.lua
+localization.de.lua [AllowLoadTextLocale deDE]
+localization.es.lua [AllowLoadTextLocale esES]
+localization.mx.lua [AllowLoadTextLocale esMX]
+localization.fr.lua [AllowLoadTextLocale frFR]
+localization.br.lua [AllowLoadTextLocale ptBR]
+localization.ru.lua [AllowLoadTextLocale ruRU]
+localization.tw.lua [AllowLoadTextLocale zhTW]
