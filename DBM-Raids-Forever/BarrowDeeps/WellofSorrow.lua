@@ -1,4 +1,4 @@
-local mod	= DBM:NewMod("WellofSorrow", "DBM-Raids-Vanilla", 8)
+local mod	= DBM:NewMod("WellofSorrow", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
 mod:SetCreatureID(259866)

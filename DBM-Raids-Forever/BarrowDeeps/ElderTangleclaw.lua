@@ -1,8 +1,8 @@
-local mod	= DBM:NewMod("TheWildKing", "DBM-Raids-Vanilla", 9)
+local mod	= DBM:NewMod("ElderTangleclaw", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
-mod:SetEncounterID(3349)
+mod:SetEncounterID(3486)
 --mod:SetCreatureID(0)--Creature ID needed
-mod:SetZone(2981)
+mod:SetZone(3052)
 
 mod:RegisterCombat("combat")

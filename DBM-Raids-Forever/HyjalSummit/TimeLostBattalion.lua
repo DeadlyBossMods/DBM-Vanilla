@@ -1,4 +1,4 @@
-local mod	= DBM:NewMod("TimeLostBattalion", "DBM-Raids-Vanilla", 9)
+local mod	= DBM:NewMod("TimeLostBattalion", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
 mod:SetEncounterID(3339)
