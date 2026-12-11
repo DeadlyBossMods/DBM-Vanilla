@@ -44,6 +44,9 @@ localization.en.lua
 localization.kr.lua [AllowLoadTextLocale koKR]
 
 BarrowDeeps\Chillhowl.lua
+BarrowDeeps\KhaliththeDreadspinner.lua
+BarrowDeeps\Amethrax.lua
+BarrowDeeps\ElderTangleclaw.lua
 BarrowDeeps\WellofSorrow.lua
 
 HyjalSummit\Bandalar.lua

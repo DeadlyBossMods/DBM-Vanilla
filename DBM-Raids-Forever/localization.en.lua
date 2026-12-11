@@ -17,6 +17,24 @@ L:SetMiscLocalization{
 	DodgeSnowball = "Dodge Snowball!"
 }
 
+L = DBM:GetModLocalization("KhaliththeDreadspinner")
+
+L:SetGeneralLocalization{
+	name = "Khalith the Dreadspinner"
+}
+
+L = DBM:GetModLocalization("Amethrax")
+
+L:SetGeneralLocalization{
+	name = "Amethrax"
+}
+
+L = DBM:GetModLocalization("ElderTangleclaw")
+
+L:SetGeneralLocalization{
+	name = "Elder Tangleclaw"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 
 L:SetGeneralLocalization{
