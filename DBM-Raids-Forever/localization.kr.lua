@@ -21,19 +21,19 @@ L:SetMiscLocalization{
 L = DBM:GetModLocalization("KhaliththeDreadspinner")
 
 L:SetGeneralLocalization{
-	name = "Khalith the Dreadspinner"
+	name = "공포직공 칼리스"
 }
 
 L = DBM:GetModLocalization("Amethrax")
 
 L:SetGeneralLocalization{
-	name = "Amethrax"
+	name = "아메스랙스"
 }
 
 L = DBM:GetModLocalization("ElderTangleclaw")
 
 L:SetGeneralLocalization{
-	name = "Elder Tangleclaw"
+	name = "장로 얽힌발톱"
 }
 
 L = DBM:GetModLocalization("WellofSorrow")
@@ -78,7 +78,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("RestorationofAlaro")
 
 L:SetGeneralLocalization{
-	name = "The Restoration of Ala'ro"
+	name = "알라로의 회복"
 }
 
 L = DBM:GetModLocalization("TrackerStillwind")
@@ -108,7 +108,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("CouncilofThorns")
 
 L:SetGeneralLocalization{
-	name = "가시의 의회"
+	name = "가시 의회"
 }
 
 L = DBM:GetModLocalization("NythustheDreambound")
