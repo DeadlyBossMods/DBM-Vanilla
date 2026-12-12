@@ -18,6 +18,10 @@ local timerPutrefaction			= mod:NewBuffActiveTimer(9, 1258974, nil, nil, nil, 2)
 
 mod.vb.putrefactionCount = 0
 
+mod:AddAuraSoundOption(1258971, "RemoveDisease", 1258971, 1, 1, "dispelnow", 2, 0)--Mycosis (hard hitting dot, more important dispelthan Foul Disease)
+mod:AddAuraSoundOption(1258572, "Tank", 1258572, 1, 3, "tauntboss", 2, 1, nil, nil, "cotank")--Rotting Breath (starting at 2 stacks) start at 1 instead?
+--https://www.wowhead.com/forever/spell=1258753/spore-scarred debuff need notable aura sound?
+
 function mod:OnLimitedCombatStart(delay)
 	self.vb.putrefactionCount = 0
 	timerPutrefactionCD:Start("v24.6-28.3", 1)

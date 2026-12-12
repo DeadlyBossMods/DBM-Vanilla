@@ -15,10 +15,13 @@ mod:RegisterCombat("combat")
 --revive is timed. Vicious Bite (tank) is instant and invisible to addons.
 --Reeking Miasma: instant cast, then a 5-8 s debuff on 3 players that pulses ~340 on them and everyone near them every 1.5 s. The cast is
 --invisible (first at 14.0-15.7, then 16.9-22.8 apart, so only the first is timed); the debuff gets an aura sound.
-mod:AddAuraSoundOption(1298627, true, 1298627, 1, 1, "targetyou", 2, 0)
 local timerRottingSpitCD		= mod:NewVarCountTimer("v12.8-16.4", 1263726, nil, nil, nil, 3)--from the end of the previous 3 s cast
 local timerBoilingScreamCD		= mod:NewVarTimer("v11.8-12.1", 1263086, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 local timerReekingMiasmaCD		= mod:NewVarTimer("v14.0-15.7", 1298627, nil, nil, nil, 3)
+
+mod:AddAuraSoundOption(1298627, true, 1298627, 1, 1, "scatter", 2, 0)--Reeking Miasma on you
+mod:AddAuraSoundOption(1287735, true, 1287735, 1, 1, "stunyou", 19, 0)--Piercing Wail
+mod:AddAuraSoundOption(1263129, true, 1263129, 1, 1, "dotyou", 2, 0)--Vicious Bite tank debuff
 
 mod.vb.spitCount = 0
 mod.vb.bansheeOut = false

@@ -14,8 +14,8 @@ mod:SetZone(249)
 
 mod:RegisterCombat("combat_yell", L.YellP1)
 if DBM:IsRestricted() then
+	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
 	mod:SetModelID(8570)
-	--TODO, since fireball is all she casts when airborn, we may still be able to do secret target announce messages using UNIT_SPELLCAST_START
 else
 
 	--[[

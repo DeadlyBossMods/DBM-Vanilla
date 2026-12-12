@@ -20,6 +20,7 @@ local timerGruesomeWailCD		= mod:NewVarTimer("v15.8-19.4", 1271848, nil, "Healer
 mod.vb.beseechCount = 0
 mod.vb.blowCount = 0
 
+---@param self DBMMod
 local function beseechTheMists(self)
 	self.vb.beseechCount = self.vb.beseechCount + 1
 	specWarnBeseechTheMists:Show()
@@ -28,6 +29,7 @@ local function beseechTheMists(self)
 	self:Schedule(43.6, beseechTheMists, self)
 end
 
+---@param self DBMMod
 local function mournfulBlow(self)
 	self.vb.blowCount = self.vb.blowCount + 1
 	timerMournfulBlowCD:Start(35.2, self.vb.blowCount + 1)

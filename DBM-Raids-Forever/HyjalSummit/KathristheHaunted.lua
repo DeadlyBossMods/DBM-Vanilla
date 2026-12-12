@@ -14,10 +14,13 @@ mod:RegisterCombat("combat")
 --and casts it at 30.7-32.8%, 19.6-22.8% and 10.0-10.7%. Her health is secret, so there's no timer for the next one.
 --Spell IDs are secret and every Kathris cast looks the same at its start, but they end differently: Shrouding Bolt and Shriek stop within
 --2.02 s, Haunt turns into a channel after 1.5 s, Soul Tether after 3.0 s. A cast still running 2.3 s in without a channel is Soul Tether.
-mod:AddAuraSoundOption({1269555, 1286298, 1286299}, true, 1269555, 1, 1, "targetyou", 2, 0)
-
 local timerSoulsSpawn			= mod:NewAddsTimer(5.7, 1269555, nil, nil, nil, 1, nil, nil, nil, 1, 3)
 local timerSoulTether			= mod:NewCastTimer(30.7, 1270498, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON)--the channel ends 33.0 s after the cast start
+
+mod:AddAuraSoundOption({1269555, 1286298, 1286299}, true, 1269555, 1, 1, "targetyou", 2, 0)--Soul Rip
+mod:AddAuraSoundOption(1294620, true, 1294620, 1, 1, "fearyou", 19, 0)--Aura of Fear
+--https://www.wowhead.com/forever/spell=1289435/tortured-mind aura?
+--https://www.wowhead.com/forever/spell=1289433/shadow-vent a gtfo aura?
 
 local castStart
 

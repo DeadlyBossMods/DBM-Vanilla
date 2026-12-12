@@ -6,3 +6,6 @@ mod:SetEncounterID(3343)
 mod:SetZone(2981)
 
 mod:RegisterCombat("combat")
+
+mod:AddAuraSoundOption(1288908, true, 1288908, 1, 1, "debuffyou", 17, 0)--Pierce Armor on player
+mod:AddAuraSoundOption(1288908, "Tank", 1288908, 1, 1, "tauntboss", 2, 0, nil, nil, "cotank", "cotank")--Pierce Armor on cotank

@@ -18,6 +18,7 @@ local specWarnSummonTears		= mod:NewSpecialWarningSwitchCount(1293400, "-Healer"
 local timerPowerOverwhelmingCD	= mod:NewCDCountTimer(30.3, 1311134)
 local timerMercilessFloodCD		= mod:NewCDCountTimer(24.3, 1293569, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 local timerSummonTearsCD		= mod:NewCDCountTimer(40, 1293400, nil, nil, nil, 1)
+local timerBerserk				= mod:NewBerserkTimer(240)
 
 mod:AddAuraSoundOption(1293537, nil, 1311134, 1, 1, "debuffyou", 17, 0)--Power Overwhelming debuff on you
 
@@ -65,4 +66,5 @@ function mod:OnLimitedCombatStart(delay)
 	self:Schedule(floodTimes[1] - delay, mercilessFlood, self)
 	timerSummonTearsCD:Start(30 - delay, 1)
 	self:Schedule(30 - delay, summonTears, self)
+	timerBerserk:Start(240 - delay)
 end

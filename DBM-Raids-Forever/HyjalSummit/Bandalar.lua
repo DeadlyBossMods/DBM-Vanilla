@@ -13,19 +13,23 @@ mod:RegisterCombat("combat")
 local warnRoots					= mod:NewCountAnnounce(1250381, 3)
 local specWarnForceOfNature		= mod:NewSpecialWarningSwitchCount(1250316, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
 local specWarnHeavensWrath		= mod:NewSpecialWarningCount(1250387, nil, nil, nil, 2, 2, nil, nil, "scatter")
-mod:AddAuraSoundOption(1250387, true, 1250387, 1, 1, "runout", 2, 0)
 
 local timerForceOfNatureCD		= mod:NewCDCountTimer(60.7, 1250316, nil, nil, nil, 1)
 local timerRootsCD				= mod:NewCDCountTimer(25.6, 1250381, nil, nil, nil, 3)
 local timerHeavensWrathCD		= mod:NewCDCountTimer(29.2, 1250387, nil, nil, nil, 3)
 local timerWildSlashCD			= mod:NewCDTimer(14.3, 1250494, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 
+mod:AddAuraSoundOption(1250387, true, 1250387, 1, 1, "runout", 2, 0)--Heaven's Wrath
+mod:AddAuraSoundOption(1250381, true, 1250381, 1, 1, "debuffyou", 17, 0)--Roots
+
 mod.vb.natureCount = 0
 
+---@param self DBMMod
 local function roots(self, count)
 	warnRoots:Show(count)
 end
 
+---@param self DBMMod
 local function heavensWrath(self, count)
 	specWarnHeavensWrath:Show(count)
 	specWarnHeavensWrath:Play("scatter")
@@ -33,6 +37,7 @@ end
 
 local forceOfNatureFallback
 
+---@param self DBMMod
 local function forceOfNature(self)
 	self.vb.natureCount = self.vb.natureCount + 1
 	local count = self.vb.natureCount
@@ -53,6 +58,7 @@ local function forceOfNature(self)
 end
 
 --Runs when the channel wasn't seen in time; the shared throttle keeps a late detection from counting twice
+---@param self DBMMod
 forceOfNatureFallback = function(self)
 	if self:AntiSpam(20, 1) then
 		forceOfNature(self)
