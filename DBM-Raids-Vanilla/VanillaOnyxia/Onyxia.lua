@@ -14,9 +14,31 @@ mod:SetZone(249)
 
 mod:RegisterCombat("combat_yell", L.YellP1)
 if DBM:IsRestricted() then
-	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
 	mod:SetModelID(8570)
+
+	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
+	local specWarnBreath			= mod:NewSpecialWarningDodgeCount(17086, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
+
 	mod:AddAuraSoundOption(22686, true, 22686, 1, 1, "fearyou", 19, 0)--Bellowing Roar
+
+	mod.vb.breathCount = 0
+
+	function mod:OnLimitedCombatStart(delay)
+		self.vb.breathCount = 0
+		self:RegisterShortTermEvents(true, "CHAT_MSG_MONSTER_EMOTE")
+	end
+
+	function mod:OnCombatEnd()
+		self:UnregisterShortTermEvents()
+	end
+
+	--can't check message itself, but it's only event on fight that triggers this emote so it's a guarenteed breath
+	--Unless they release onyxia whelp pet on forever (which also does emote)
+	function mod:CHAT_MSG_MONSTER_EMOTE()
+		self.vb.breathCount = self.vb.breathCount + 1
+		specWarnBreath:Show(self.vb.breathCount)
+		specWarnBreath:Play("breathsoon")
+	end
 else
 
 	--[[
