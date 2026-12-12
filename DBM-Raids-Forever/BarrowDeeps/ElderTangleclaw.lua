@@ -6,3 +6,5 @@ mod:SetEncounterID(3486)
 mod:SetZone(3052)
 
 mod:RegisterCombat("combat")
+
+mod:AddAuraSoundOption(1301177, nil, 1301177, 1, 1, "stunyou", 19, 0)--Crushing Waters

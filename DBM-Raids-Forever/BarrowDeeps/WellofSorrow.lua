@@ -20,6 +20,8 @@ local timerPowerOverwhelmingCD	= mod:NewCDCountTimer(30.3, 1311134)
 local timerMercilessFloodCD		= mod:NewCDCountTimer(24.3, 1293569, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 local timerSummonTearsCD		= mod:NewCDCountTimer(40, 1293400, nil, nil, nil, 1)
 
+mod:AddAuraSoundOption(1293537, nil, 1311134, 1, 1, "debuffyou", 17, 0)--Power Overwhelming debuff on you
+
 --Earliest cast start per Flood across pulls (first one 22.6-25.2, later ones within ~1.5)
 local floodTimes = {22.6, 46.9, 76.1, 105.2, 131.3}
 

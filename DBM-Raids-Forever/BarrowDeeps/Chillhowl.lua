@@ -20,6 +20,9 @@ local timerFrigidSquallCD		= mod:NewVarCountTimer("v50.5-51.1", 1302882, nil, ni
 local timerFuriousSmash			= mod:NewCastTimer(11, 1304936, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
 local timerSnowlderTossCD		= mod:NewCDTimer(18.1, 1302770, nil, nil, nil, 3)
 
+mod:AddAuraSoundOption(1311628, nil, 1311628, 1, 2, "watchfeet", 8, 0)--Blizzard GTFO
+--Tank debuff note. https://www.wowhead.com/forever/spell=1302609/bitter-cold is stacking debuff and aura api doesn't let you specify stack amount. it would alert on ALL stacks (super spammy)
+
 mod.vb.squallCount = 0
 
 --Snowlder Toss: the boss turns to the victim 0.18-0.42 after the cast start, while still casting, and stays on them

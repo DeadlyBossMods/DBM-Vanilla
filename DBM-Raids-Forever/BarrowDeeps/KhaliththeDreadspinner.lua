@@ -6,3 +6,5 @@ mod:SetEncounterID(3489)
 mod:SetZone(3052)
 
 mod:RegisterCombat("combat")
+
+mod:AddAuraSoundOption(1308207, nil, 1308207, 1, 1, "fixateyou", 19, 0)
