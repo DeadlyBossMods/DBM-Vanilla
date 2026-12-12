@@ -3,7 +3,7 @@ local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("@file-date-integer@")
 if DBM:IsForever() then
-	mod:EnableGenericTrash()
+	mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
 end
 mod:SetCreatureID(10184)
 mod:SetEncounterID(1084)
@@ -16,6 +16,7 @@ mod:RegisterCombat("combat_yell", L.YellP1)
 if DBM:IsRestricted() then
 	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
 	mod:SetModelID(8570)
+	mod:AddAuraSoundOption(22686, true, 22686, 1, 1, "fearyou", 19, 0)--Bellowing Roar
 else
 
 	--[[
