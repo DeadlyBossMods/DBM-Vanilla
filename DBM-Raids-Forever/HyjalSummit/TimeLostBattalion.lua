@@ -1,7 +1,6 @@
 local mod	= DBM:NewMod("TimeLostBattalion", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
-mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
 mod:SetEncounterID(3339)
 --mod:SetCreatureID(0)--Creature ID needed (261790 Astraea)
 mod:SetZone(2981)

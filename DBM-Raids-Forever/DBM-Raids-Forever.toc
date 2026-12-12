@@ -48,6 +48,7 @@ BarrowDeeps\KhaliththeDreadspinner.lua
 BarrowDeeps\Amethrax.lua
 BarrowDeeps\ElderTangleclaw.lua
 BarrowDeeps\WellofSorrow.lua
+BarrowDeeps\BarrowDeepsTrash.lua
 
 HyjalSummit\Bandalar.lua
 HyjalSummit\OldGloomlurker.lua
@@ -62,3 +63,4 @@ HyjalSummit\KathristheHaunted.lua
 HyjalSummit\CouncilofThorns.lua
 HyjalSummit\NythustheDreambound.lua
 HyjalSummit\TheWildKing.lua
+HyjalSummit\HyjalSummitTrash.lua

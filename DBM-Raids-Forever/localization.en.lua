@@ -41,6 +41,12 @@ L:SetGeneralLocalization{
 	name = "Well of Sorrow"
 }
 
+L = DBM:GetModLocalization("BarrowDeepsTrash")
+
+L:SetGeneralLocalization{
+	name = "Barrow Deeps Trash"
+}
+
 -----------------------------
 --  Hyjal Summit (Forever)  --
 -----------------------------
@@ -120,4 +126,10 @@ L = DBM:GetModLocalization("TheWildKing")
 
 L:SetGeneralLocalization{
 	name = "The Wild King"
+}
+
+L = DBM:GetModLocalization("HyjalSummitTrash")
+
+L:SetGeneralLocalization{
+	name = "Hyjal Summit Trash"
 }
