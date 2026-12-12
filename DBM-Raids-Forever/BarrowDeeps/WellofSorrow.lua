@@ -11,7 +11,6 @@ mod:RegisterCombat("combat")
 --Hydraulic Press (1293599, tank hit) isn't timed: 15.2-23.3 apart, so it drifts without the casts
 --Violent Swell (1293604) only starts after 4-7 deaths, not on a clock
 --Power Overwhelming: 3 random players get a stacking DoT (1293537) at cast end; a dying Corrupted Tear seems to clear it from one player
-mod:AddAuraSoundOption(1293537, true, 1311134, 1, 1, "targetyou", 2, 0)
 local warnPowerOverwhelming		= mod:NewCountAnnounce(1311134, 3)
 local specWarnMercilessFlood	= mod:NewSpecialWarningCount(1293569, nil, nil, nil, 2, 2, nil, nil, "aesoon")
 local specWarnSummonTears		= mod:NewSpecialWarningSwitchCount(1293400, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
