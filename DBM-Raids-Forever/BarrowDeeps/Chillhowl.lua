@@ -30,7 +30,7 @@ mod.vb.squallCount = 0
 --until the cast ends 1.5 after the start (Rime Slam and Furious Smash end after 1.0). The cast's spell ID and the victim's
 --name are secret, so the toss is recognized by its length and the victim is the target captured during the cast,
 --which is only displayed, never compared.
-local castStart, tossTargetName, tossTargetIsMe
+local castStart, tossTargetName, tossTargetClass, tossTargetIsMe
 
 -- "Dodge Snowball!": always shown on a toss, but only visible when the (secret) target is the player.
 -- The game decides through SetAlphaFromBoolean; the mod never learns who was targeted. Silent, since sound can't depend on a secret.
@@ -67,7 +67,7 @@ function mod:OnLimitedCombatStart(delay)
 	self.vb.squallCount = 0
 	timerFrigidSquallCD:Start("v32.9-43.9", 1)
 	timerSnowlderTossCD:Start(15.4 - delay)
-	castStart, tossTargetName, tossTargetIsMe = nil, nil, nil
+	castStart, tossTargetName, tossTargetClass, tossTargetIsMe = nil, nil, nil, nil
 	self:RegisterShortTermEvents(true, "UNIT_SPELLCAST_CHANNEL_START_UNFILTERED", "UNIT_SPELLCAST_START_UNFILTERED",
 		"UNIT_SPELLCAST_SUCCEEDED_UNFILTERED", "UNIT_TARGET_UNFILTERED")
 end
@@ -76,14 +76,14 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	if not isBoss(uId) then return end
 	-- The same cast arrives on several tokens (nameplate, target, targettarget) and sometimes restarts once
 	if not castStart or GetTime() - castStart > 1.2 then
-		castStart, tossTargetName, tossTargetIsMe = GetTime(), nil, nil
+		castStart, tossTargetName, tossTargetClass, tossTargetIsMe = GetTime(), nil, nil, nil
 	end
 end
 
 function mod:UNIT_TARGET_UNFILTERED(uId)
 	if not isBoss(uId) then return end
 	if castStart and GetTime() - castStart < 1.4 and UnitExists(uId .. "target") then
-		tossTargetName = UnitName(uId .. "target")
+		tossTargetName, tossTargetClass = UnitName(uId .. "target"), select(2, UnitClass(uId .. "target"))
 		tossTargetIsMe = isPlayer(uId .. "target")
 	end
 end
@@ -93,15 +93,21 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 	local castTime = GetTime() - castStart
 	castStart = nil
 	if castTime < 1.3 or castTime > 2 or not self:AntiSpam(3, 2) then return end
-	local name, isMe = tossTargetName, tossTargetIsMe
+	local name, className, isMe = tossTargetName, tossTargetClass, tossTargetIsMe
 	if name == nil then
-		name, isMe = UnitName(uId .. "target"), isPlayer(uId .. "target")
+		name, className, isMe = UnitName(uId .. "target"), select(2, UnitClass(uId .. "target")), isPlayer(uId .. "target")
 	end
 	if isMe ~= nil and self.Options.DodgeSnowballText then
 		showDodgeText(isMe)
 	end
 	if name == nil then return end
-	warnSnowlderToss:SecretShowByUnit(uId .. "target")
+	if className ~= nil then
+		local classColor = C_ClassColor.GetClassColor(className)
+		if classColor then
+			name = classColor:WrapTextInColorCode(name)
+		end
+	end
+	warnSnowlderToss:Show(name)
 end
 
 function mod:OnCombatEnd()
