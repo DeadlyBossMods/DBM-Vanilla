@@ -101,7 +101,7 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 		showDodgeText(isMe)
 	end
 	if name == nil then return end
-	warnSnowlderToss:SecretShowByUnit(uId .. "target")
+	warnSnowlderToss:SecretShowByUnit(uId)
 end
 
 function mod:OnCombatEnd()
