@@ -1,6 +1,7 @@
 local mod	= DBM:NewMod("WellofSorrow", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
+mod.logsNeeded = true
 mod:SetCreatureID(259866)
 mod:SetEncounterID(3483)
 mod:SetZone(3052)

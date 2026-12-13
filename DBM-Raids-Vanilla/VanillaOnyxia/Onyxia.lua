@@ -2,6 +2,7 @@ local mod	= DBM:NewMod("OnyxiaVanilla", "DBM-Raids-Vanilla", 7)
 local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("@file-date-integer@")
+mod.logsNeeded = true
 if DBM:IsForever() then
 	mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
 end
