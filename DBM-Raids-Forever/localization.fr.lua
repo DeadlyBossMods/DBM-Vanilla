@@ -21,6 +21,14 @@ L:SetGeneralLocalization{
 	name = "Froidhurle"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "Afficher un grand texte \"Esquivez la boule de neige !\" quand $spell:1302770 vous prend pour cible (pas de son : le jeu masque la cible)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Esquivez la boule de neige !"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "Puits du chagrin"

@@ -21,6 +21,14 @@ L:SetGeneralLocalization{
 	name = "寒嚎"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "当 $spell:1302770 以你为目标时显示大型\"躲开雪球！\"文字（无声音：游戏会隐藏目标是谁）"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "躲开雪球！"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "悲伤之井"

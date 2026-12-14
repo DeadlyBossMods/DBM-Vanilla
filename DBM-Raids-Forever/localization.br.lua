@@ -21,6 +21,14 @@ L:SetGeneralLocalization{
 	name = "Bradofrio"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "Mostrar um texto grande de \"Desvie da bola de neve!\" quando $spell:1302770 tiver você como alvo (sem som: o jogo oculta quem é o alvo)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Desvie da bola de neve!"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "Poço dos Lamentos"

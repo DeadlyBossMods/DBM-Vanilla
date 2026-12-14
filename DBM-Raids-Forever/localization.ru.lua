@@ -21,6 +21,14 @@ L:SetGeneralLocalization{
 	name = "Хладовой"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "Показывать крупный текст \"Уклоняйтесь от снежка!\", когда $spell:1302770 выбирает вас целью (без звука: игра скрывает имя цели)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Уклоняйтесь от снежка!"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "Купель скорби"

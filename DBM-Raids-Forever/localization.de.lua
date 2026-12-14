@@ -21,6 +21,14 @@ L:SetGeneralLocalization{
 	name = "Frostheuler"
 }
 
+L:SetOptionLocalization{
+	DodgeSnowballText = "Großen Text \"Schneeball ausweichen!\" anzeigen, wenn $spell:1302770 Dich als Ziel auswählt (kein Ton: Das Spiel verbirgt, wer das Ziel ist)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Schneeball ausweichen!"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 L:SetGeneralLocalization{
 	name = "Brunnen des Kummers"
