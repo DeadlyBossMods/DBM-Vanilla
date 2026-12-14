@@ -41,12 +41,12 @@
 ## Version: @project-version@
 
 localization.en.lua
-localization.kr.lua [AllowLoadTextLocale koKR]
 localization.de.lua [AllowLoadTextLocale deDE]
 localization.es.lua [AllowLoadTextLocale esES]
 localization.mx.lua [AllowLoadTextLocale esMX]
 localization.fr.lua [AllowLoadTextLocale frFR]
 localization.br.lua [AllowLoadTextLocale ptBR]
+localization.kr.lua [AllowLoadTextLocale koKR]
 localization.ru.lua [AllowLoadTextLocale ruRU]
 localization.cn.lua [AllowLoadTextLocale zhCN]
 localization.tw.lua [AllowLoadTextLocale zhTW]
