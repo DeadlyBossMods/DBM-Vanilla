@@ -1,22 +1,11 @@
 if GetLocale() ~= "zhCN" then return end
 local L
 
-L = DBM:GetModLocalization("Amethrax")
-L:SetGeneralLocalization{
-	name = "阿梅斯拉克斯"
-}
-
-L = DBM:GetModLocalization("ElderTangleclaw")
-L:SetGeneralLocalization{
-	name = "长者纠爪"
-}
-
-L = DBM:GetModLocalization("KhaliththeDreadspinner")
-L:SetGeneralLocalization{
-	name = "恐网者卡利斯"
-}
-
+-----------------------------
+--  The Barrow Deeps (Forever)  --
+-----------------------------
 L = DBM:GetModLocalization("Chillhowl")
+
 L:SetGeneralLocalization{
 	name = "寒嚎"
 }
@@ -29,72 +18,107 @@ L:SetMiscLocalization{
 	DodgeSnowball = "躲开雪球！"
 }
 
+L = DBM:GetModLocalization("KhaliththeDreadspinner")
+
+L:SetGeneralLocalization{
+	name = "恐网者卡利斯"
+}
+
+L = DBM:GetModLocalization("Amethrax")
+
+L:SetGeneralLocalization{
+	name = "阿梅斯拉克斯"
+}
+
+L = DBM:GetModLocalization("ElderTangleclaw")
+
+L:SetGeneralLocalization{
+	name = "长者纠爪"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
+
 L:SetGeneralLocalization{
 	name = "悲伤之井"
 }
 
+-----------------------------
+--  Hyjal Summit (Forever)  --
+-----------------------------
 L = DBM:GetModLocalization("Bandalar")
+
 L:SetGeneralLocalization{
 	name = "班达拉尔"
 }
 
 L = DBM:GetModLocalization("OldGloomlurker")
+
 L:SetGeneralLocalization{
 	name = "老暮暗潜伏者"
 }
 
 L = DBM:GetModLocalization("TimeLostBattalion")
+
 L:SetGeneralLocalization{
 	name = "迷时军团"
 }
 
 L = DBM:GetModLocalization("SylvestrisandStormwraith")
+
 L:SetGeneralLocalization{
 	name = "希尔维斯翠丝·暮歌"
 }
 
 L = DBM:GetModLocalization("PriestessoftheEclipse")
+
 L:SetGeneralLocalization{
 	name = "阿娜拉·寒风"
 }
 
 L = DBM:GetModLocalization("RestorationofAlaro")
+
 L:SetGeneralLocalization{
 	name = "长者敏德雷尔"
 }
 
 L = DBM:GetModLocalization("TrackerStillwind")
+
 L:SetGeneralLocalization{
 	name = "追踪者静风"
 }
 
 L = DBM:GetModLocalization("AncientofDecay")
+
 L:SetGeneralLocalization{
 	name = "腐朽古树"
 }
 
 L = DBM:GetModLocalization("GharalistheAbyssal")
+
 L:SetGeneralLocalization{
 	name = "深渊者加拉里斯"
 }
 
 L = DBM:GetModLocalization("KathristheHaunted")
+
 L:SetGeneralLocalization{
 	name = "鬼影缠身的卡斯里斯"
 }
 
 L = DBM:GetModLocalization("CouncilofThorns")
+
 L:SetGeneralLocalization{
 	name = "荆棘议会"
 }
 
 L = DBM:GetModLocalization("NythustheDreambound")
+
 L:SetGeneralLocalization{
 	name = "缚梦者尼苏斯"
 }
 
 L = DBM:GetModLocalization("TheWildKing")
+
 L:SetGeneralLocalization{
 	name = "荒野之王"
 }

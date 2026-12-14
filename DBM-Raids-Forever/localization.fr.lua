@@ -1,22 +1,11 @@
 if GetLocale() ~= "frFR" then return end
 local L
 
-L = DBM:GetModLocalization("Amethrax")
-L:SetGeneralLocalization{
-	name = "Améthrax"
-}
-
-L = DBM:GetModLocalization("ElderTangleclaw")
-L:SetGeneralLocalization{
-	name = "Ancien Griffe-nouée"
-}
-
-L = DBM:GetModLocalization("KhaliththeDreadspinner")
-L:SetGeneralLocalization{
-	name = "Khalith la Tisseffroi"
-}
-
+-----------------------------
+--  The Barrow Deeps (Forever)  --
+-----------------------------
 L = DBM:GetModLocalization("Chillhowl")
+
 L:SetGeneralLocalization{
 	name = "Froidhurle"
 }
@@ -29,72 +18,107 @@ L:SetMiscLocalization{
 	DodgeSnowball = "Esquivez la boule de neige !"
 }
 
+L = DBM:GetModLocalization("KhaliththeDreadspinner")
+
+L:SetGeneralLocalization{
+	name = "Khalith la Tisseffroi"
+}
+
+L = DBM:GetModLocalization("Amethrax")
+
+L:SetGeneralLocalization{
+	name = "Améthrax"
+}
+
+L = DBM:GetModLocalization("ElderTangleclaw")
+
+L:SetGeneralLocalization{
+	name = "Ancien Griffe-nouée"
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
+
 L:SetGeneralLocalization{
 	name = "Puits du chagrin"
 }
 
+-----------------------------
+--  Hyjal Summit (Forever)  --
+-----------------------------
 L = DBM:GetModLocalization("Bandalar")
+
 L:SetGeneralLocalization{
 	name = "Bandalar"
 }
 
 L = DBM:GetModLocalization("OldGloomlurker")
+
 L:SetGeneralLocalization{
 	name = "Vieux Sombrerôdeur"
 }
 
 L = DBM:GetModLocalization("TimeLostBattalion")
+
 L:SetGeneralLocalization{
 	name = "Bataillon perdu dans le temps"
 }
 
 L = DBM:GetModLocalization("SylvestrisandStormwraith")
+
 L:SetGeneralLocalization{
 	name = "Sylvestris Chandelaube"
 }
 
 L = DBM:GetModLocalization("PriestessoftheEclipse")
+
 L:SetGeneralLocalization{
 	name = "Anara Noroît"
 }
 
 L = DBM:GetModLocalization("RestorationofAlaro")
+
 L:SetGeneralLocalization{
 	name = "Ancien Minderel"
 }
 
 L = DBM:GetModLocalization("TrackerStillwind")
+
 L:SetGeneralLocalization{
 	name = "Pisteur Mortebrise"
 }
 
 L = DBM:GetModLocalization("AncientofDecay")
+
 L:SetGeneralLocalization{
 	name = "Ancien de la putréfaction"
 }
 
 L = DBM:GetModLocalization("GharalistheAbyssal")
+
 L:SetGeneralLocalization{
 	name = "Gharalis l’Abyssal"
 }
 
 L = DBM:GetModLocalization("KathristheHaunted")
+
 L:SetGeneralLocalization{
 	name = "Kathris la Hantée"
 }
 
 L = DBM:GetModLocalization("CouncilofThorns")
+
 L:SetGeneralLocalization{
 	name = "Conseil des Épines"
 }
 
 L = DBM:GetModLocalization("NythustheDreambound")
+
 L:SetGeneralLocalization{
 	name = "Nythus le Ligerêve"
 }
 
 L = DBM:GetModLocalization("TheWildKing")
+
 L:SetGeneralLocalization{
 	name = "Le roi sauvage"
 }
