@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("ElderTangleclaw", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetEncounterID(3486)
 mod:SetCreatureID(259904)
 mod:SetZone(3052)
@@ -27,7 +27,7 @@ local warnCrushingWaters		= mod:NewTargetNoFilterAnnounce(1301177, 2)
 local specWarnAllTotems			= mod:NewSpecialWarningSwitchCount(1298801, "-Healer", nil, nil, 1, 2, nil, 2484, "attacktotem")--Summon Totem has no icon
 local specWarnFireTotem			= mod:NewSpecialWarningSwitch(1298794, "Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
 local specWarnWaterTotem		= mod:NewSpecialWarningSwitch(1298797, "Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
-local specWarnWindTotem			= mod:NewSpecialWarningSwitch(1298799, "-Healer", nil, nil, 1, 2)
+local specWarnWindTotem			= mod:NewSpecialWarningSwitch(1298799, "-Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
 
 local timerSummonTotemCD		= mod:NewVarCountTimer("v42.6-52.3", 1298801, nil, nil, nil, 1, 2484)--Earthbind Totem's icon
 local timerChainLightningCD		= mod:NewVarTimer("v12.2-15.8", 1302131, nil, nil, nil, 3)

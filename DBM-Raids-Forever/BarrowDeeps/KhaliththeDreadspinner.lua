@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("KhaliththeDreadspinner", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetEncounterID(3489)
 mod:SetCreatureID(259902, 271308)--Khalith, Broodweaver Arrax
 mod:SetZone(3052)

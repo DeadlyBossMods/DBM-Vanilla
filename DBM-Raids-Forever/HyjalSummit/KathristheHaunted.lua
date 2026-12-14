@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("KathristheHaunted", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetCreatureID(250077)
 mod:SetEncounterID(3346)
 mod:SetZone(2981)

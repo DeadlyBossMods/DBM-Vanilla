@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Bandalar", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetCreatureID(249790)
 mod:SetEncounterID(3337)
 mod:SetZone(2981)
