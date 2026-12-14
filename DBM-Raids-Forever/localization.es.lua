@@ -1,0 +1,92 @@
+if GetLocale() ~= "esES" then return end
+local L
+
+L = DBM:GetModLocalization("Amethrax")
+L:SetGeneralLocalization{
+	name = "Amethrax"
+}
+
+L = DBM:GetModLocalization("ElderTangleclaw")
+L:SetGeneralLocalization{
+	name = "Anciano Garranudo"
+}
+
+L = DBM:GetModLocalization("KhaliththeDreadspinner")
+L:SetGeneralLocalization{
+	name = "Khalith la Tejepavor"
+}
+
+L = DBM:GetModLocalization("Chillhowl")
+L:SetGeneralLocalization{
+	name = "Aullido Gélido"
+}
+
+L = DBM:GetModLocalization("WellofSorrow")
+L:SetGeneralLocalization{
+	name = "Pozo de las Penas"
+}
+
+L = DBM:GetModLocalization("Bandalar")
+L:SetGeneralLocalization{
+	name = "Bandalar"
+}
+
+L = DBM:GetModLocalization("OldGloomlurker")
+L:SetGeneralLocalization{
+	name = "Viejo Acechapenumbras"
+}
+
+L = DBM:GetModLocalization("TimeLostBattalion")
+L:SetGeneralLocalization{
+	name = "Batallón Tiempo Perdido"
+}
+
+L = DBM:GetModLocalization("SylvestrisandStormwraith")
+L:SetGeneralLocalization{
+	name = "Sylvestris Cantocaso"
+}
+
+L = DBM:GetModLocalization("PriestessoftheEclipse")
+L:SetGeneralLocalization{
+	name = "Anara Viento Gélido"
+}
+
+L = DBM:GetModLocalization("RestorationofAlaro")
+L:SetGeneralLocalization{
+	name = "Anciano Minderel"
+}
+
+L = DBM:GetModLocalization("TrackerStillwind")
+L:SetGeneralLocalization{
+	name = "Rastreador Ventoleve"
+}
+
+L = DBM:GetModLocalization("AncientofDecay")
+L:SetGeneralLocalization{
+	name = "Anciano de la Descomposición"
+}
+
+L = DBM:GetModLocalization("GharalistheAbyssal")
+L:SetGeneralLocalization{
+	name = "Gharalis el Abisal"
+}
+
+L = DBM:GetModLocalization("KathristheHaunted")
+L:SetGeneralLocalization{
+	name = "Kathris el Embrujado"
+}
+
+L = DBM:GetModLocalization("CouncilofThorns")
+L:SetGeneralLocalization{
+	name = "Consejo de las Espinas"
+}
+
+L = DBM:GetModLocalization("NythustheDreambound")
+L:SetGeneralLocalization{
+	name = "Nythus el Vinculasueño"
+}
+
+L = DBM:GetModLocalization("TheWildKing")
+L:SetGeneralLocalization{
+	name = "El Rey Salvaje"
+}
