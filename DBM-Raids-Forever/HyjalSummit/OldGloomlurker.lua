@@ -1,6 +1,7 @@
 local mod	= DBM:NewMod("OldGloomlurker", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
+--mod.logsNeeded = true
 mod:SetCreatureID(250070)
 mod:SetEncounterID(3338)
 mod:SetZone(2981)

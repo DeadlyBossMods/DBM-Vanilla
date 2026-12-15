@@ -1,6 +1,7 @@
 local mod	= DBM:NewMod("AncientofDecay", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
+--mod.logsNeeded = true
 mod:SetCreatureID(250076)
 mod:SetEncounterID(3344)
 mod:SetZone(2981)

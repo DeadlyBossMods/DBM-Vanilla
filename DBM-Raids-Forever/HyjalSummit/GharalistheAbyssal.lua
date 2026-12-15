@@ -1,6 +1,7 @@
 local mod	= DBM:NewMod("GharalistheAbyssal", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
+--mod.logsNeeded = true
 mod:SetCreatureID(250075)
 mod:SetEncounterID(3345)
 mod:SetZone(2981)
