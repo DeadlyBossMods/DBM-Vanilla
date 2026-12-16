@@ -47,6 +47,10 @@ BarrowDeeps\Chillhowl.lua
 BarrowDeeps\KhaliththeDreadspinner.lua
 BarrowDeeps\Amethrax.lua
 BarrowDeeps\ElderTangleclaw.lua
+BarrowDeeps\TormentoftheSayaad.lua
+BarrowDeeps\DellynarSongwood.lua
+BarrowDeeps\SonyaDarkhallow.lua
+BarrowDeeps\Umbrinoth.lua
 BarrowDeeps\WellofSorrow.lua
 
 HyjalSummit\Bandalar.lua
