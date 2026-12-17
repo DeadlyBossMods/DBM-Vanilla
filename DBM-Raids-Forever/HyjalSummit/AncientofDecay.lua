@@ -9,12 +9,12 @@ mod:SetZone(2981)
 mod:RegisterCombat("combat")
 
 --Putrefaction (8 s channel, the boss's only one): Fungi spawn from 1 s in, 6 per second, and each casts Spore Explosion (5 s cast, ~3.3k),
---so explosions run from 6.0 s to 13.1 s after the channel starts. Time-based, not health: first at 24.6-28.3, then 49.3-53.3 apart (3 pulls).
+--so explosions run from 6.0 s to 13.1 s after the channel starts. Time-based, not health: first at 24.6-28.3, then 49.3-53.5 apart (4 pulls).
 --It's detected as a channel start on a hostile skull-level unit to resync. The boss's other abilities (Putrid Strike, Rotting Breath, Mycosis)
 --are instant and invisible to addons.
 local specWarnPutrefaction		= mod:NewSpecialWarningCount(1258974, nil, nil, nil, 2, 2, nil, nil, "watchstep")
 
-local timerPutrefactionCD		= mod:NewVarCountTimer("v49.3-53.3", 1258974, nil, nil, nil, 1)
+local timerPutrefactionCD		= mod:NewVarCountTimer("v49.3-53.5", 1258974, nil, nil, nil, 1)
 local timerPutrefaction			= mod:NewBuffActiveTimer(9, 1258974, nil, nil, nil, 2)--8.0 s channel
 
 mod.vb.putrefactionCount = 0
