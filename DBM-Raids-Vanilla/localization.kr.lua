@@ -133,13 +133,11 @@ L:SetOptionLocalization{
 	TimerGiantClawTentacle	= "다음 거대한 발톱 촉수 타이머 바 보기",
 	TimerWeakened			= "보스 약화 지속 시간 타이머 바 보기"
 }
-
 L:SetMiscLocalization{
 	Stomach		= "뱃속",
 	FleshTent	= "식인 촉수", --Localized so it shows on frame in users language, not senders
 	NotValid	= "안퀴40 레이드를 일부만 클리어 했습니다. 더 잡을 수 있는 보스가 %s마리 남아있습니다."
 }
-
 ----------------
 -- Ouro --
 ----------------
@@ -1562,4 +1560,3 @@ L:SetMiscLocalization{
 	Prison = "감옥",
 	Cathedral = "대성당"
 }
-
