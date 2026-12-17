@@ -5,4 +5,5 @@ mod:SetZone(2981)
 
 mod.isTrashMod = true
 
---mod:AddAuraSoundOption(123456, true, 123456, 1, 1, "targetyou", 2, 0)
+--Blackthorne Ranger (265272): Rain of Arrows is a ground effect without a cast bar; it pulses a short damage debuff on everyone in it
+mod:AddAuraSoundOption(1323243, true, 1323243, 1, 2, "watchfeet", 8, 0)--Rain of Arrows GTFO
