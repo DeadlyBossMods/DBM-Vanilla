@@ -20,6 +20,7 @@ local timerSoulTether			= mod:NewCastTimer(30.7, 1270498, nil, nil, nil, 2, nil,
 
 mod:AddAuraSoundOption({1269555, 1286298, 1286299}, true, 1269555, 1, 1, "targetyou", 2, 0)--Soul Rip
 mod:AddAuraSoundOption(1294620, true, 1294620, 1, 1, "fearyou", 19, 0)--Aura of Fear
+mod:AddAuraSoundOption(1289433, true, 1289433, 1, 2, "watchfeet", 8, 0)--Shadow Vent GTFO
 --https://www.wowhead.com/forever/spell=1289435/tortured-mind aura?
 --https://www.wowhead.com/forever/spell=1289433/shadow-vent a gtfo aura?
 
