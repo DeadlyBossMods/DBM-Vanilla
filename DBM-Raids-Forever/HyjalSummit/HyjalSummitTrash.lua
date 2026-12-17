@@ -5,7 +5,7 @@ mod:SetZone(2981)
 
 mod.isTrashMod = true
 
-mod:RegisterEvents(
+mod:RegisterSafeEvents(
 	"UNIT_ENTERED_VEHICLE player",
 	"UNIT_EXITED_VEHICLE player"
 )
