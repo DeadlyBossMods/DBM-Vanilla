@@ -41,12 +41,24 @@
 ## Version: @project-version@
 
 localization.en.lua
+localization.de.lua [AllowLoadTextLocale deDE]
+localization.es.lua [AllowLoadTextLocale esES]
+localization.mx.lua [AllowLoadTextLocale esMX]
+localization.fr.lua [AllowLoadTextLocale frFR]
+localization.br.lua [AllowLoadTextLocale ptBR]
 localization.kr.lua [AllowLoadTextLocale koKR]
+localization.ru.lua [AllowLoadTextLocale ruRU]
+localization.cn.lua [AllowLoadTextLocale zhCN]
+localization.tw.lua [AllowLoadTextLocale zhTW]
 
 BarrowDeeps\Chillhowl.lua
 BarrowDeeps\KhaliththeDreadspinner.lua
 BarrowDeeps\Amethrax.lua
 BarrowDeeps\ElderTangleclaw.lua
+BarrowDeeps\TormentoftheSayaad.lua
+BarrowDeeps\DellynarSongwood.lua
+BarrowDeeps\SonyaDarkhallow.lua
+BarrowDeeps\Umbrinoth.lua
 BarrowDeeps\WellofSorrow.lua
 
 HyjalSummit\Bandalar.lua

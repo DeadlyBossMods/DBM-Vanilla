@@ -1,0 +1,124 @@
+if GetLocale() ~= "deDE" then return end
+local L
+
+-----------------------------
+--  The Barrow Deeps (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Chillhowl")
+
+L:SetGeneralLocalization{
+	name = "Frostheuler"
+}
+
+L:SetOptionLocalization{
+	DodgeSnowballText = "Großen Text \"Schneeball ausweichen!\" anzeigen, wenn $spell:1302770 Dich als Ziel auswählt (kein Ton: Das Spiel verbirgt, wer das Ziel ist)"
+}
+
+L:SetMiscLocalization{
+	DodgeSnowball = "Schneeball ausweichen!"
+}
+
+L = DBM:GetModLocalization("KhaliththeDreadspinner")
+
+L:SetGeneralLocalization{
+	name = "Khalith die Schreckensspinnerin"
+}
+
+L = DBM:GetModLocalization("Amethrax")
+
+L:SetGeneralLocalization{
+	name = "Amethrax"
+}
+
+L = DBM:GetModLocalization("ElderTangleclaw")
+
+L:SetGeneralLocalization{
+	name = "Ältester Tangleclaw"
+}
+
+L = DBM:GetModLocalization("WellofSorrow")
+
+L:SetGeneralLocalization{
+	name = "Brunnen des Kummers"
+}
+
+-----------------------------
+--  Hyjal Summit (Forever)  --
+-----------------------------
+L = DBM:GetModLocalization("Bandalar")
+
+L:SetGeneralLocalization{
+	name = "Bandalar"
+}
+
+L = DBM:GetModLocalization("OldGloomlurker")
+
+L:SetGeneralLocalization{
+	name = "Alter Finsterlauerer"
+}
+
+L = DBM:GetModLocalization("TimeLostBattalion")
+
+L:SetGeneralLocalization{
+	name = "Zeitverlorenes Bataillon"
+}
+
+L = DBM:GetModLocalization("SylvestrisandStormwraith")
+
+L:SetGeneralLocalization{
+	name = "Sylvestris Dusksong"
+}
+
+L = DBM:GetModLocalization("PriestessoftheEclipse")
+
+L:SetGeneralLocalization{
+	name = "Anara Chillwind"
+}
+
+L = DBM:GetModLocalization("RestorationofAlaro")
+
+L:SetGeneralLocalization{
+	name = "Ältester Minderel"
+}
+
+L = DBM:GetModLocalization("TrackerStillwind")
+
+L:SetGeneralLocalization{
+	name = "Fährtenleser Stillwind"
+}
+
+L = DBM:GetModLocalization("AncientofDecay")
+
+L:SetGeneralLocalization{
+	name = "Urtum des Verfalls"
+}
+
+L = DBM:GetModLocalization("GharalistheAbyssal")
+
+L:SetGeneralLocalization{
+	name = "Gharalis der Abgründige"
+}
+
+L = DBM:GetModLocalization("KathristheHaunted")
+
+L:SetGeneralLocalization{
+	name = "Kathris die Verwunschene"
+}
+
+L = DBM:GetModLocalization("CouncilofThorns")
+
+L:SetGeneralLocalization{
+	name = "Rat der Dornen"
+}
+
+L = DBM:GetModLocalization("NythustheDreambound")
+
+L:SetGeneralLocalization{
+	name = "Nythus der Traumgebundene"
+}
+
+L = DBM:GetModLocalization("TheWildKing")
+
+L:SetGeneralLocalization{
+	name = "Der Wildniskönig"
+}
