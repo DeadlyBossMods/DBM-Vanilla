@@ -74,3 +74,4 @@ HyjalSummit\KathristheHaunted.lua
 HyjalSummit\CouncilofThorns.lua
 HyjalSummit\NythustheDreambound.lua
 HyjalSummit\TheWildKing.lua
+HyjalSummit\HyjalSummitTrash.lua
