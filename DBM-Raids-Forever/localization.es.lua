@@ -36,6 +36,30 @@ L:SetGeneralLocalization{
 	name = "Anciano Garranudo"
 }
 
+L = DBM:GetModLocalization("TormentoftheSayaad")
+
+L:SetGeneralLocalization{
+	name = "Torment of the Sayaad" -- CHECK
+}
+
+L = DBM:GetModLocalization("DellynarSongwood")
+
+L:SetGeneralLocalization{
+	name = "Del'lynar Melomadera"
+}
+
+L = DBM:GetModLocalization("SonyaDarkhallow")
+
+L:SetGeneralLocalization{
+	name = "Sonya Sombrasanto"
+}
+
+L = DBM:GetModLocalization("Umbrinoth")
+
+L:SetGeneralLocalization{
+	name = "Umbrinoth" -- CHECK
+}
+
 L = DBM:GetModLocalization("WellofSorrow")
 
 L:SetGeneralLocalization{
