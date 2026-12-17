@@ -51,7 +51,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("SonyaDarkhallow")
 
 L:SetGeneralLocalization{
-	name = "Sonya Darkhallow"
+	name = "소냐 다크할로우"
 }
 
 L = DBM:GetModLocalization("Umbrinoth")
