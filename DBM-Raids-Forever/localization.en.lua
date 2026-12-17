@@ -151,3 +151,11 @@ L = DBM:GetModLocalization("HyjalSummitTrash")
 L:SetGeneralLocalization{
 	name = "Hyjal Summit Trash"
 }
+
+L:SetTimerLocalization{
+	TimerFlight = "Flight"
+}
+
+L:SetOptionLocalization{
+	TimerFlight = "Show timer for the flight"
+}
