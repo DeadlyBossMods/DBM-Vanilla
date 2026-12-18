@@ -146,3 +146,17 @@ L = DBM:GetModLocalization("TheWildKing")
 L:SetGeneralLocalization{
 	name = "야생왕"
 }
+
+L = DBM:GetModLocalization("HyjalSummitTrash")
+
+L:SetGeneralLocalization{
+	name = "하이잘 정상 일반몹"
+}
+
+L:SetTimerLocalization{
+	TimerFlight = "비행"
+}
+
+L:SetOptionLocalization{
+	TimerFlight = "비행 타이머 표시"
+}
