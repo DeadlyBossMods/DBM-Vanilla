@@ -145,3 +145,17 @@ L = DBM:GetModLocalization("TheWildKing")
 L:SetGeneralLocalization{
 	name = "The Wild King"
 }
+
+L = DBM:GetModLocalization("HyjalSummitTrash")
+
+L:SetGeneralLocalization{
+	name = "Hyjal Summit Trash"
+}
+
+L:SetTimerLocalization{
+	TimerFlight = "Flight"
+}
+
+L:SetOptionLocalization{
+	TimerFlight = "Show timer for the flight"
+}
