@@ -3,9 +3,6 @@ local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("@file-date-integer@")
 mod.logsNeeded = true
-if DBM:IsForever() then
-	mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
-end
 mod:SetCreatureID(10184)
 mod:SetEncounterID(1084)
 mod:SetUsedIcons(8)
@@ -18,7 +15,9 @@ if DBM:IsRestricted() then
 	mod:SetModelID(8570)
 
 	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
+	--Deep Breath is a 5 s cast (Breath, 1297517 on Forever). Its emote follows the cast start by 0.20-0.22 s (6 of 6 breaths in 3 logs)
 	local specWarnBreath			= mod:NewSpecialWarningDodgeCount(17086, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
+	local timerBreath				= mod:NewCastTimer(4.8, 17086, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
 
 	mod:AddAuraSoundOption(22686, true, 22686, 1, 1, "fearyou", 19, 0)--Bellowing Roar
 
@@ -36,9 +35,11 @@ if DBM:IsRestricted() then
 	--can't check message itself, but it's only event on fight that triggers this emote so it's a guarenteed breath
 	--Unless they release onyxia whelp pet on forever (which also does emote)
 	function mod:CHAT_MSG_MONSTER_EMOTE()
+		if not self:AntiSpam(10, 1) then return end
 		self.vb.breathCount = self.vb.breathCount + 1
 		specWarnBreath:Show(self.vb.breathCount)
 		specWarnBreath:Play("breathsoon")
+		timerBreath:Start()
 	end
 else
 
