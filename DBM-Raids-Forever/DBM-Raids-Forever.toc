@@ -60,6 +60,7 @@ BarrowDeeps\DellynarSongwood.lua
 BarrowDeeps\SonyaDarkhallow.lua
 BarrowDeeps\Umbrinoth.lua
 BarrowDeeps\WellofSorrow.lua
+BarrowDeeps\BarrowDeepsTrash.lua
 
 HyjalSummit\Bandalar.lua
 HyjalSummit\OldGloomlurker.lua
