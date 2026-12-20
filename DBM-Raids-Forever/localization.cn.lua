@@ -48,6 +48,16 @@ L:SetGeneralLocalization{
 	name = "德利纳尔·歌木"
 }
 
+L:SetWarningLocalization{
+	SpecWarnOrbGroup1 = "奥术宝珠 (%s) - 快分担伤害，第1组",--AI translated (check me)
+	SpecWarnOrbGroup2 = "奥术宝珠 (%s) - 快分担伤害，第2组"--AI translated (check me)
+}
+
+L:SetOptionLocalization{
+	SpecWarnOrbGroup1 = "特殊警告：第1组需要分担$spell:1295752伤害时（单数宝珠：1、3、5……）",--AI translated (check me)
+	SpecWarnOrbGroup2 = "特殊警告：第2组需要分担$spell:1295752伤害时（双数宝珠：2、4、6……）"--AI translated (check me)
+}
+
 L = DBM:GetModLocalization("SonyaDarkhallow")
 
 L:SetGeneralLocalization{
@@ -64,6 +74,12 @@ L = DBM:GetModLocalization("WellofSorrow")
 
 L:SetGeneralLocalization{
 	name = "悲伤之井"
+}
+
+L = DBM:GetModLocalization("BarrowDeepsTrash")
+
+L:SetGeneralLocalization{
+	name = "深穴小怪"--AI translated (check me)
 }
 
 -----------------------------
@@ -145,4 +161,18 @@ L = DBM:GetModLocalization("TheWildKing")
 
 L:SetGeneralLocalization{
 	name = "荒野之王"
+}
+
+L = DBM:GetModLocalization("HyjalSummitTrash")
+
+L:SetGeneralLocalization{
+	name = "海加尔峰小怪"--AI translated (check me)
+}
+
+L:SetTimerLocalization{
+	TimerFlight = "飞行"--AI translated (check me)
+}
+
+L:SetOptionLocalization{
+	TimerFlight = "计时条：飞行"--AI translated (check me)
 }
