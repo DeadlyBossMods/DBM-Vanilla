@@ -47,6 +47,16 @@ L:SetGeneralLocalization{
 	name = "Del'lynar Songwood"
 }
 
+L:SetWarningLocalization{
+	SpecWarnOrbGroup1 = "Arcane Orb (%s) - soak, group 1",
+	SpecWarnOrbGroup2 = "Arcane Orb (%s) - soak, group 2"
+}
+
+L:SetOptionLocalization{
+	SpecWarnOrbGroup1 = "Show special announce to soak $spell:1295752 for group 1 (odd Orbs: 1, 3, 5, ...)",
+	SpecWarnOrbGroup2 = "Show special announce to soak $spell:1295752 for group 2 (even Orbs: 2, 4, 6, ...)"
+}
+
 L = DBM:GetModLocalization("SonyaDarkhallow")
 
 L:SetGeneralLocalization{
