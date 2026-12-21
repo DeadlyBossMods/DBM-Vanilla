@@ -39,7 +39,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("TormentoftheSayaad")
 
 L:SetGeneralLocalization{
-	name = "세이야드의 고통"
+	name = "라부스와 달리사"
 }
 
 L = DBM:GetModLocalization("DellynarSongwood")
