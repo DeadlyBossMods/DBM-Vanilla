@@ -49,13 +49,13 @@ L:SetGeneralLocalization{
 }
 
 L:SetWarningLocalization{
-	SpecWarnOrbGroup1 = "Orbe Arcano (%s) - ¡Absorbe! Grupo 1",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Orbe Arcano (%s) - ¡Absorbe! Grupo 2"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Orbe Arcano (%s) - ¡Absorbe! Grupo 1",
+	SpecWarnOrbGroup2 = "Orbe Arcano (%s) - ¡Absorbe! Grupo 2"
 }
 
 L:SetOptionLocalization{
-	SpecWarnOrbGroup1 = "Mostrar anuncio especial para absorber $spell:1295752 para el grupo 1 (orbes impares: 1, 3, 5, ...)",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Mostrar anuncio especial para absorber $spell:1295752 para el grupo 2 (orbes pares: 2, 4, 6, ...)"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Mostrar anuncio especial para absorber $spell:1295752 para el grupo 1 (orbes impares: 1, 3, 5, ...)",
+	SpecWarnOrbGroup2 = "Mostrar anuncio especial para absorber $spell:1295752 para el grupo 2 (orbes pares: 2, 4, 6, ...)"
 }
 
 L = DBM:GetModLocalization("SonyaDarkhallow")
@@ -79,7 +79,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("BarrowDeepsTrash")
 
 L:SetGeneralLocalization{
-	name = "Bichos"--AI translated (check me)
+	name = "Bichos"
 }
 
 -----------------------------
@@ -166,13 +166,13 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("HyjalSummitTrash")
 
 L:SetGeneralLocalization{
-	name = "Bichos"--AI translated (check me)
+	name = "Bichos"
 }
 
 L:SetTimerLocalization{
-	TimerFlight = "Vuelo"--AI translated (check me)
+	TimerFlight = "Vuelo"
 }
 
 L:SetOptionLocalization{
-	TimerFlight = "Mostrar temporizador para el vuelo"--AI translated (check me)
+	TimerFlight = "Mostrar temporizador para el vuelo"
 }
