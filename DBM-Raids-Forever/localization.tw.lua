@@ -67,7 +67,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("Umbrinoth")
 
 L:SetGeneralLocalization{
-	name = "Umbrinoth" -- CHECK
+	name = "奧里諾斯"
 }
 
 L = DBM:GetModLocalization("WellofSorrow")
