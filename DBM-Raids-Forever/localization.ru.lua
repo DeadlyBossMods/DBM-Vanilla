@@ -11,7 +11,7 @@ L:SetGeneralLocalization{
 }
 
 L:SetOptionLocalization{
-	DodgeSnowballText = "Показывать крупный текст \"Уклоняйтесь от снежка!\", когда $spell:1302770 выбирает вас целью (без звука: игра скрывает имя цели)"
+	DodgeSnowballText = "Показывать крупный текст \"Уклоняйтесь от снежка!\", когда $spell:1302770 выбирает Вас целью (без звука: игра скрывает имя цели)"
 }
 
 L:SetMiscLocalization{
@@ -49,13 +49,13 @@ L:SetGeneralLocalization{
 }
 
 L:SetWarningLocalization{
-	SpecWarnOrbGroup1 = "Чародейская сфера (%s) - перекройте, группа 1",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Чародейская сфера (%s) - перекройте, группа 2"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Чародейская сфера (%s) - перекройте, группа 1",
+	SpecWarnOrbGroup2 = "Чародейская сфера (%s) - перекройте, группа 2"
 }
 
 L:SetOptionLocalization{
-	SpecWarnOrbGroup1 = "Спецпредупреждение \"перекройте\" для $spell:1295752 для группы 1 (нечётные сферы: 1, 3, 5, ...)",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Спецпредупреждение \"перекройте\" для $spell:1295752 для группы 2 (чётные сферы: 2, 4, 6, ...)"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Спецпредупреждение \"перекройте\" для $spell:1295752 для группы 1 (нечётные сферы: 1, 3, 5, ...)",
+	SpecWarnOrbGroup2 = "Спецпредупреждение \"перекройте\" для $spell:1295752 для группы 2 (чётные сферы: 2, 4, 6, ...)"
 }
 
 L = DBM:GetModLocalization("SonyaDarkhallow")
@@ -79,7 +79,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("BarrowDeepsTrash")
 
 L:SetGeneralLocalization{
-	name = "Трэш: Обитель"--AI translated (check me)
+	name = "Трэш: Обитель"
 }
 
 -----------------------------
@@ -166,13 +166,13 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("HyjalSummitTrash")
 
 L:SetGeneralLocalization{
-	name = "Трэш: Вершина Хиджала"--AI translated (check me)
+	name = "Трэш: Вершина Хиджала"
 }
 
 L:SetTimerLocalization{
-	TimerFlight = "Полёт"--AI translated (check me)
+	TimerFlight = "Полёт"
 }
 
 L:SetOptionLocalization{
-	TimerFlight = "Отсчёт времени полёта"--AI translated (check me)
+	TimerFlight = "Таймер полёта"
 }
