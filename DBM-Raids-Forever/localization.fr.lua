@@ -79,7 +79,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("BarrowDeepsTrash")
 
 L:SetGeneralLocalization{
-	name = "Les profondeurs des Saisons : Ennemis communs"--AI translated (check me)
+	name = "Ennemis communs"--AI translated (check me)
 }
 
 -----------------------------
@@ -166,7 +166,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("HyjalSummitTrash")
 
 L:SetGeneralLocalization{
-	name = "Sommet d’Hyjal : Ennemis communs"--AI translated (check me)
+	name = "Ennemis communs"--AI translated (check me)
 }
 
 L:SetTimerLocalization{

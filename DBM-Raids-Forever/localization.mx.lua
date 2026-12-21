@@ -79,7 +79,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("BarrowDeepsTrash")
 
 L:SetGeneralLocalization{
-	name = "Las Cavernas del Túmulo: Bichos"--AI translated (check me)
+	name = "Bichos"--AI translated (check me)
 }
 
 -----------------------------
@@ -166,7 +166,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("HyjalSummitTrash")
 
 L:SetGeneralLocalization{
-	name = "La Cima Hyjal: Bichos"--AI translated (check me)
+	name = "Bichos"--AI translated (check me)
 }
 
 L:SetTimerLocalization{
