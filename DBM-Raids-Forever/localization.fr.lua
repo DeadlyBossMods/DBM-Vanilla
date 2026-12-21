@@ -49,13 +49,13 @@ L:SetGeneralLocalization{
 }
 
 L:SetWarningLocalization{
-	SpecWarnOrbGroup1 = "Orbe arcanique (%s) - Absorbez, groupe 1",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Orbe arcanique (%s) - Absorbez, groupe 2"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Orbe arcanique (%s) - Absorbez, groupe 1",
+	SpecWarnOrbGroup2 = "Orbe arcanique (%s) - Absorbez, groupe 2"
 }
 
 L:SetOptionLocalization{
-	SpecWarnOrbGroup1 = "Afficher une annonce spéciale pour absorber $spell:1295752 pour le groupe 1 (orbes impairs : 1, 3, 5, ...)",--AI translated (check me)
-	SpecWarnOrbGroup2 = "Afficher une annonce spéciale pour absorber $spell:1295752 pour le groupe 2 (orbes pairs : 2, 4, 6, ...)"--AI translated (check me)
+	SpecWarnOrbGroup1 = "Afficher une annonce spéciale pour absorber $spell:1295752 pour le groupe 1 (orbes impairs : 1, 3, 5, ...)",
+	SpecWarnOrbGroup2 = "Afficher une annonce spéciale pour absorber $spell:1295752 pour le groupe 2 (orbes pairs : 2, 4, 6, ...)"
 }
 
 L = DBM:GetModLocalization("SonyaDarkhallow")
@@ -79,7 +79,7 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("BarrowDeepsTrash")
 
 L:SetGeneralLocalization{
-	name = "Ennemis communs"--AI translated (check me)
+	name = "Ennemis communs"
 }
 
 -----------------------------
@@ -166,13 +166,13 @@ L:SetGeneralLocalization{
 L = DBM:GetModLocalization("HyjalSummitTrash")
 
 L:SetGeneralLocalization{
-	name = "Ennemis communs"--AI translated (check me)
+	name = "Ennemis communs"
 }
 
 L:SetTimerLocalization{
-	TimerFlight = "Vol"--AI translated (check me)
+	TimerFlight = "Vol"
 }
 
 L:SetOptionLocalization{
-	TimerFlight = "Afficher un chronomètre pour le vol"--AI translated (check me)
+	TimerFlight = "Afficher un chronomètre pour le vol"
 }
