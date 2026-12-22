@@ -25,10 +25,10 @@ L:SetMiscLocalization{
 	Kri = "Лорд Кри"
 }
 L:SetWarningLocalization({
-    WarnBugDied = "%s умирает (Осталось %d убийств)"
+    WarnBugDied = "%s умирает (осталось: %d)"
 })
 L:SetOptionLocalization{
-	WarnBugDied = "Показывать предупреждение об оставшихся жуках"
+	WarnBugDied = "Предупреждение об оставшихся жуках"
 }
 
 -------------
@@ -43,7 +43,7 @@ L:SetWarningLocalization({
     WarnGuardDied = "Королевский страж Сартуры: %d/3" -- NPC ID 15984
 })
 L:SetOptionLocalization{
-	WarnGuardDied = "Показывать предупреждение об оставшемся Королевском страже Сартуры"
+	WarnGuardDied = "Предупреждение об оставшемся Королевском страже Сартуры"
 }
 
 --------------
@@ -68,8 +68,8 @@ L:SetWarningLocalization{
 	WarnShatter	= "Разрушение: %d/2"
 }
 L:SetOptionLocalization{
-	WarnFreeze	= "Показывать предупреждение о состоянии заморозки",
-	WarnShatter	= "Показывать предупреждение о состоянии разрушения"
+	WarnFreeze	= "Предупреждение о состоянии заморозки",
+	WarnShatter	= "Предупреждение о состоянии разрушения"
 }
 L:SetMiscLocalization{
 	Slow	= "начинает замедляться",
@@ -121,16 +121,16 @@ L:SetTimerLocalization{
 	TimerWeakened			= "К'Тун ослаблен"
 }
 L:SetOptionLocalization{
-	WarnEyeTentacle			= "Показывать предупреждение для Глазных отростков",
-	WarnClawTentacle2		= "Показывать предупреждение для Когтещупальца",
-	WarnGiantEyeTentacle	= "Показывать предупреждение для Гигантского глазного отростка",
-	WarnGiantClawTentacle	= "Показывать предупреждение для Гигантского Когтещупальца",
-	SpecWarnWeakened		= "Показывать спецпредупреждение, когда босс ослабевает",
-	TimerEyeTentacle		= "Отсчет времени до следующих Глазных отростков",
-	TimerClawTentacle		= "Отсчет времени до следующего Когтещупальца",
-	TimerGiantEyeTentacle	= "Отсчет времени до следующих Гигантских Глазных отростков",
-	TimerGiantClawTentacle	= "Отсчет времени до следующего Гигантского Когтещупальца",
-	TimerWeakened			= "Отсчет времени продолжительности ослабления босса"
+	WarnEyeTentacle			= "Предупреждение для Глазных отростков",
+	WarnClawTentacle2		= "Предупреждение для Когтещупальца",
+	WarnGiantEyeTentacle	= "Предупреждение для Гигантского глазного отростка",
+	WarnGiantClawTentacle	= "Предупреждение для Гигантского Когтещупальца",
+	SpecWarnWeakened		= "Спецпредупреждение об ослаблении босса",
+	TimerEyeTentacle		= "Таймер до следующих Глазных отростков",
+	TimerClawTentacle		= "Таймер до следующего Когтещупальца",
+	TimerGiantEyeTentacle	= "Таймер до следующих Гигантских Глазных отростков",
+	TimerGiantClawTentacle	= "Таймер до следующего Гигантского Когтещупальца",
+	TimerWeakened			= "Таймер продолжительности ослабления босса"
 }
 L:SetMiscLocalization{
 	Stomach		= "Желудок",
@@ -155,11 +155,11 @@ L:SetTimerLocalization{
 	TimerEmerge			= "Появление"
 }
 L:SetOptionLocalization{
-	WarnSubmerge		= "Показывать предупреждение о закапывании",
-	TimerSubmerge		= "Отсчет времени до закапывания",
-	WarnEmerge			= "Показывать предупреждение о появлении",
-	TimerEmerge			= "Отсчет времени до появления",
-	SpecWarnEye			= "Показывать предупреждение о Гигантском глазе"
+	WarnSubmerge		= "Предупреждение о закапывании",
+	TimerSubmerge		= "Таймер до закапывания",
+	WarnEmerge			= "Предупреждение о появлении",
+	TimerEmerge			= "Таймер до появления",
+	SpecWarnEye			= "Предупреждение о Гигантском глазе"
 }
 
 ----------------
@@ -176,13 +176,13 @@ L:SetTimerLocalization{
 }
 
 L:SetWarningLocalization{
-	WarnExplosion = "Появился одиночный взрывающийся Призрак - уклоняйтесь",
-	SpecWarnExplosion = "Взрывающиеся Призраки - уклоняйтесь",
+	WarnExplosion = "Появился одиночный взрывающийся Призрак — уклоняйтесь",
+	SpecWarnExplosion = "Взрывающиеся Призраки — уклоняйтесь",
 }
 L:SetOptionLocalization{
-	WarnExplosion = "Показывать предупреждение взрывающихся Призраков ($spell:1214871)",
-	SpecWarnExplosion = "Показывать спецпредупреждение при появлении нескольких взрывающихся Призраков ($spell:1214871)",
-	TimerExplosion = "Отсчет времени до появления нескольких взрывающихся Призраков ($spell:1214871)"
+	WarnExplosion = "Предупреждение о взрывающихся Призраках ($spell:1214871)",
+	SpecWarnExplosion = "Спецпредупреждение о появлении нескольких взрывающихся Призраков ($spell:1214871)",
+	TimerExplosion = "Таймер до появления нескольких взрывающихся Призраков ($spell:1214871)"
 }
 
 ---------------
@@ -206,7 +206,7 @@ L:SetWarningLocalization{
 	WarnWave	= "Волна %s"
 }
 L:SetOptionLocalization{
-	WarnWave	= "Показывать предупреждение о следующей волне"
+	WarnWave	= "Предупреждение о следующей волне"
 }
 L:SetMiscLocalization{
 	Wave12		= "Они пришли. Постарайся не дать себя убить, ",
@@ -242,8 +242,8 @@ L:SetWarningLocalization{
 	WarnDismember	= "%s на >%s< (%s)"
 }
 L:SetOptionLocalization{
-	WarnPursue		= "Показывать предупреждение о преследуемых целях",
-	SpecWarnPursue	= "Показывать спецпредупреждение, когда преследование на Вас",
+	WarnPursue		= "Предупреждение о преследуемых целях",
+	SpecWarnPursue	= "Спецпредупреждение о преследовании на Вас",
 	WarnDismember	= DBM_CORE_L.AUTO_ANNOUNCE_OPTIONS.spell:format(96)
 }
 L:SetMiscLocalization{
@@ -282,13 +282,13 @@ L:SetTimerLocalization{
 }
 
 L:SetWarningLocalization{
-	WarnExplosion = "Появился одиночный взрывающийся Призрак - уклоняйтесь",
-	SpecWarnExplosion = "Взрывающиеся Призраки - уклоняйтесь",
+	WarnExplosion = "Появился одиночный взрывающийся Призрак — уклоняйтесь",
+	SpecWarnExplosion = "Взрывающиеся Призраки — уклоняйтесь",
 }
 L:SetOptionLocalization{
-	WarnExplosion = "Показывать предупреждение взрывающихся Призраков ($spell:1214871)",
-	SpecWarnExplosion = "Показывать спецпредупреждение при появлении нескольких взрывающихся Призраков ($spell:1214871)",
-	TimerExplosion = "Отсчет времени до появления нескольких взрывающихся Призраков ($spell:1214871)"
+	WarnExplosion = "Предупреждение о взрывающихся Призраках ($spell:1214871)",
+	SpecWarnExplosion = "Спецпредупреждение при появлении нескольких взрывающихся Призраков ($spell:1214871)",
+	TimerExplosion = "Таймер до появления нескольких взрывающихся Призраков ($spell:1214871)"
 }
 
 -----------------
@@ -369,7 +369,7 @@ L:SetTimerLocalization{
 	TimerBrandCD	= "Клеймо"
 }
 L:SetOptionLocalization{
-	TimerBrandCD	= "Отсчет времени до восстановления Клейма"
+	TimerBrandCD	= "Таймер восстановления Клейма"
 }
 
 L:SetMiscLocalization{
@@ -390,7 +390,7 @@ L:SetWarningLocalization{
 	WarnVulnerable		= "Уязвимость к %s"
 }
 L:SetOptionLocalization{
-	WarnVulnerable		= "Показывать предупреждение об уязвимости к заклинаниям"
+	WarnVulnerable		= "Предупреждение об уязвимости к заклинаниям"
 }
 L:SetMiscLocalization{
 	Fire		= "Огню",
@@ -420,12 +420,12 @@ L:SetTimerLocalization{
 	TimerAllBreaths = "Дыхательный град"
 }
 L:SetOptionLocalization{
-	WarnBreath		= "Показывать предупреждение о дыханиях Хромаггуса",
-	WarnVulnerableNew	= "Показывать предупреждение об уязвимости к заклинаниям",
-	TimerBreathCD	= "Показывать время восстановления дыханий",
-	TimerBreath		= "Показывать применение Дыхания",
-	TimerVulnCD		= "Показывать восстановление уязвимости",
-	TimerAllBreaths = "Отсчет времени до Дыхательного града"
+	WarnBreath			= "Предупреждение о дыханиях Хромаггуса",
+	WarnVulnerableNew	= "Предупреждение об уязвимости к заклинаниям",
+	TimerBreathCD		= "Таймер восстановления дыханий",
+	TimerBreath			= "Таймер применения Дыхания",
+	TimerVulnCD			= "Таймер восстановления уязвимости",
+	TimerAllBreaths 	= "Таймер до Дыхательного града"
 }
 L:SetMiscLocalization{
 	Breath1		= "Первое Дыхание",
@@ -449,7 +449,7 @@ L:SetGeneralLocalization{
 	name = "Нефариан"
 }
 L:SetWarningLocalization{
-	WarnAddsLeft		= "Осталось %d убийств",
+	WarnAddsLeft		= "Осталось: %d",
 	WarnClassCall		= "Дебафф на %s",
 	specwarnClassCall	= "Классовый зов на тебе!"
 }
@@ -457,10 +457,10 @@ L:SetTimerLocalization{
 	TimerClassCall		= "%s зов заканчивается"
 }
 L:SetOptionLocalization{
-	TimerClassCall		= "Показывать таймер классовых вызовов",
-	WarnAddsLeft		= "Объявлять количество убийств, оставшихся до начала 2-й фазы",
+	TimerClassCall		= "Таймер классовых вызовов",
+	WarnAddsLeft		= "Объявлять число убийств до начала 2-й фазы",
 	WarnClassCall		= "Объявлять классовый вызов",
-	specwarnClassCall	= "Показывать спецпредупреждение, когда Вы подвержены классовому зову"
+	specwarnClassCall	= "Спецпредупреждение, когда Вы подвержены классовому зову"
 }
 L:SetMiscLocalization{
 	YellP1		= "Ну что ж, поиграем!",
@@ -486,19 +486,19 @@ L:SetMiscLocalization{
 L = DBM:GetModLocalization("SoDBWLTrials")
 
 L:SetGeneralLocalization{
-	name = "Сезон открытий Испытания"
+	name = "Сезон открытий: Испытания"
 }
 L:SetWarningLocalization{
-	SpecWarnBothBombs		= "Синий и зеленый на >%s<",
-	SpecWarnBothBombsYou	= "Синий и зеленый на ТЕБЕ",
+	SpecWarnBothBombs		= "Синий и зелёный на >%s<",
+	SpecWarnBothBombsYou	= "Синий и м на ТЕБЕ",
 }
 L:SetTimerLocalization{
 	TimerBombs				= DBM_COMMON_L.BOMBS
 }
 L:SetOptionLocalization{
-	SpecWarnBothBombs		= "Показывать спецпредупреждение, если на одном и том же игроке находятся и синяя, и зеленая бомбы.",
-	SpecWarnBothBombsYou	= "Показывать спецпредупреждение, если на Вас как синяя, так и зеленая бомбы.",
-	TimerBombs				= "Отсчет времени до синих и зеленых бомб (Испытание драконов)"
+	SpecWarnBothBombs		= "Спецпредупреждение, если на одном игроке и синяя, и зелёная бомбы",
+	SpecWarnBothBombsYou	= "Спецпредупреждение, если на Вас и синяя, и зелёная бомбы",
+	TimerBombs				= "Таймер до синих и зелёных бомб (Испытание драконов)"
 }
 
 L:SetMiscLocalization{
@@ -525,7 +525,7 @@ L:SetWarningLocalization({
 	WarnGuardDied = "Заступник-поджигатель: %d/2" -- NPC ID 12119
 })
 L:SetOptionLocalization{
-	WarnGuardDied = "Показывать предупреждение об оставшихся заступниках-поджигателях"
+	WarnGuardDied = "Предупреждение об оставшихся заступниках-поджигателях"
 }
 
 ----------------
@@ -549,7 +549,7 @@ L:SetWarningLocalization({
 	WarnGuardDied = "Поджигатель: %d/%d" -- NPC ID 11661
 })
 L:SetOptionLocalization{
-	WarnGuardDied = "Показывать предупреждение об оставшихся поджигателях"
+	WarnGuardDied = "Предупреждение об оставшихся поджигателях"
 }
 
 ------------
@@ -594,7 +594,7 @@ L:SetWarningLocalization({
 	WarnGuardDied = "Поджигатель-жрец: %d/4" -- NPC ID 11662
 })
 L:SetOptionLocalization{
-	WarnGuardDied = "Показывать предупреждение об оставшихся поджигателях-жрецах"
+	WarnGuardDied = "Предупреждение об оставшихся поджигателях-жрецах"
 }
 
 ----------------
@@ -619,10 +619,10 @@ L:SetMiscLocalization{
 	FlamewakerHealer	= "Поджигатель-целитель"
 }
 L:SetTimerLocalization{
-	timerShieldCD		= "Следующий щит"
+	timerShieldCD		= "След. щит"
 }
 L:SetOptionLocalization{
-	timerShieldCD		= "Отсчет времени до следующего урона/отражения щита"
+	timerShieldCD		= "Таймер до следующего урона/отражения щита"
 }
 
 ----------------
@@ -644,12 +644,12 @@ L:SetTimerLocalization{
 	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_TEXTS.combat
 }
 L:SetOptionLocalization{
-	WarnSubmerge		= "Показывать предупреждение о погружении",
-	TimerSubmerge		= "Отсчет времени до погружения",
-	WarnEmerge			= "Показывать предупреждение о появлении",
-	TimerEmerge			= "Отсчет времени до появления",
+	WarnSubmerge		= "Предупреждение о погружении",
+	TimerSubmerge		= "Таймер до погружения",
+	WarnEmerge			= "Предупреждение о появлении",
+	TimerEmerge			= "Таймер до появления",
 	timerCombatStart	= DBM_CORE_L.AUTO_TIMER_OPTIONS.combat,
-	WarnGuardDied		= "Показывать предупреждение об оставшихся сынах пламени"
+	WarnGuardDied		= "Предупреждение об оставшихся Сынах Пламени"
 }
 L:SetMiscLocalization{
 	Submerge	= "ПРИДИТЕ, СЛУГИ МОИ! ЗАЩИТИТЕ СВОЕГО ГОСПОДИНА!",
@@ -666,8 +666,8 @@ L:SetGeneralLocalization{
 }
 
 L:SetOptionLocalization{
-	YellHeartCleared	= "Кричать, когда Сердце Пепла/Пепел будет удалено.",
-	WarnBossPower		= "Показывать предупреждение, когда энергия босса достигает 50%, 75%, 90% и 100%"
+	YellHeartCleared	= "Кричать, когда Сердце Пепла/Пепел будет удалено",
+	WarnBossPower		= "Предупреждение, когда энергия босса достигает 50%, 75%, 90% и 100%"
 }
 
 L:SetWarningLocalization{
@@ -720,7 +720,7 @@ L:SetGeneralLocalization{
 }
 
 L:SetWarningLocalization({
-	WarnSimulKill	= "Первый адд мертв - воскрешение через ~15 сек."
+	WarnSimulKill	= "Первый адд мёртв — воскрешение через ~15 сек."
 })
 
 L:SetTimerLocalization({
@@ -728,8 +728,8 @@ L:SetTimerLocalization({
 })
 
 L:SetOptionLocalization({
-	WarnSimulKill	= "Показывать предупреждение о смерти первого адда",
-	TimerSimulKill	= "Отсчет времени до воскрешения жреца"
+	WarnSimulKill	= "Предупреждение о смерти первого адда",
+	TimerSimulKill	= "Таймер до воскрешения жреца"
 })
 
 L:SetMiscLocalization({
@@ -816,7 +816,7 @@ L:SetTimerLocalization{
 }
 
 L:SetOptionLocalization{
-	TimerWhelps				= "Отсчет времени до появления дракончиков Ониксии",
+	TimerWhelps				= "Таймер до появления дракончиков Ониксии",
 	WarnWhelpsSoon			= "Заранее предупреждать о дракончиках Ониксии",
 	SoundWTF3				= "Воспроизвести забавные звуки из легендарного классического рейда Ониксии"
 }
@@ -825,7 +825,7 @@ L:SetMiscLocalization{
 	YellP1 = "Вот это сюрприз. Обычно, чтобы найти обед, мне приходится покидать логово.",
 	YellP2 = "Эта бессмысленная возня вгоняет меня в тоску. Я сожгу вас всех!",
 	YellP3 = "Похоже, вам требуется преподать еще один урок, смертные!",
-	SoDWarning = "Добро пожаловать в %s. DBM воспроизведет несколько забавных звуков из легендарного классического рейда во время боя. Вы можете отключить это в пользовательском интерфейсе DBM: введите /dbm и перейдите к моду Ониксия в разделе Рейды -> Классический."
+	SoDWarning = "Добро пожаловать в %s. DBM воспроизведёт несколько забавных звуков из легендарного классического рейда во время боя. Вы можете отключить это в интерфейсе DBM: введите /dbm и перейдите к моду Ониксия в разделе Рейды -> Классический."
 }
 
 -------------------
@@ -888,10 +888,10 @@ L:SetTimerLocalization({
 })
 
 L:SetOptionLocalization({
-	WarningTeleportNow	= "Показывать предупреждение о телепортации",
-	WarningTeleportSoon	= "Показывать предупреждение перед следующей телепортацией",
-	TimerTeleport		= "Отсчет времени до телепортации",
-	TimerTeleportBack	= "Отсчет времени до обратной телепортации"
+	WarningTeleportNow	= "Предупреждение о телепортации",
+	WarningTeleportSoon	= "Предупреждение перед следующей телепортацией",
+	TimerTeleport		= "Таймер до телепортации",
+	TimerTeleportBack	= "Таймер до обратной телепортации"
 })
 
 L:SetMiscLocalization({
@@ -931,8 +931,8 @@ L:SetWarningLocalization({
 })
 
 L:SetOptionLocalization({
-	WarningHealSoon		= "Заранее предупреждать перед 3-х секундным окном исцеления",
-	WarningHealNow		= "Показывать предупреждение для 3-х секундного окна исцеления",
+	WarningHealSoon		= "Заранее предупреждать перед 3-секундным окном исцеления",
+	WarningHealNow		= "Предупреждение для 3-секундного окна исцеления",
 	Sorting				= "Сортировка",
 	Alphabetical		= "В алфавитном порядке",
 	Duration			= "Продолжительность"
@@ -992,13 +992,13 @@ L:SetMiscLocalization({
 })
 
 L:SetOptionLocalization({
-	WarningChargeChanged	= "Показывать спецпредупреждение, когда Ваша полярность изменена",
-	WarningChargeNotChanged	= "Показывать спецпредупреждение, когда Ваша полярность не изменена",
-	AirowsEnabled			= "Показывать стрелки во время $spell:28089",
+	WarningChargeChanged	= "Спецпредупреждение, когда Ваша полярность изменена",
+	WarningChargeNotChanged	= "Спецпредупреждение, когда Ваша полярность не изменена",
+	AirowsEnabled			= "Стрелки во время $spell:28089",
 	Never					= "Никогда",
-	TwoCamp					= "Показывать стрелки (обычная \"2-сторонняя\" стратегия)",
-	ArrowsRightLeft			= "Показывать стрелки влево/вправо для \"4-сторонней\" стратегии (показывать стрелку влево, если полярность изменилась; стрелку вправо - если нет)",
-	ArrowsInverse			= "Обратная \"4-сторонняя\" стратегия (показывать стрелку вправо, если полярность изменилась; стрелку влево - если нет)"
+	TwoCamp					= "Стрелки (обычная \"2-сторонняя\" стратегия)",
+	ArrowsRightLeft			= "Стрелки влево/вправо для \"4-сторонней\" стратегии (влево — если полярность изменилась; вправо — если нет)",
+	ArrowsInverse			= "Обратная \"4-сторонняя\" стратегия (вправо — если полярность изменилась; влево — если нет)"
 })
 
 L:SetWarningLocalization({
@@ -1033,11 +1033,11 @@ L:SetGeneralLocalization({
 })
 
 L:SetOptionLocalization({
-	TimerWave			= "Отсчет времени до следующей волны",
-	WarningWaveSoon		= "Показывать предупреждение перед следующей волной",
-	WarningWaveSpawned	= "Показывать предупреждение для волны призыва",
-	WarningRiderDown	= "Показывать предупреждение, когда Всадник мертв",
-	WarningKnightDown	= "Показывать предупреждение, когда Рыцарь мертв"
+	TimerWave			= "Таймер до следующей волны",
+	WarningWaveSoon		= "Предупреждение перед следующей волной",
+	WarningWaveSpawned	= "Предупреждение для волны призыва",
+	WarningRiderDown	= "Предупреждение о мёртвом Всаднике",
+	WarningKnightDown	= "Предупреждение о мёртвом Рыцаре"
 })
 
 L:SetTimerLocalization({
@@ -1071,10 +1071,10 @@ L:SetGeneralLocalization({
 })
 
 L:SetOptionLocalization({
-	WarningMarkSoon				= "Показывать предупреждение перед следующими знаком",
-	SpecialWarningMarkOnPlayer	= "Показывать спецпредупреждение, когда на Вас больше 4-х знаков",
-	timerMark					= "Отсчет времени до следующего знака Всадника (со счетчиком)",
-	WarnHorsemanDied			= "Показывать предупреждение об оставшихся Всадниках"
+	WarningMarkSoon				= "Предупреждение перед следующей меткой",
+	SpecialWarningMarkOnPlayer	= "Спецпредупреждение, когда на Вас больше 4-х меток",
+	timerMark					= "Таймер до следующей метки Всадника (со счётчиком)",
+	WarnHorsemanDied			= "Предупреждение об оставшихся Всадниках"
 })
 
 L:SetTimerLocalization({
@@ -1084,7 +1084,7 @@ L:SetTimerLocalization({
 L:SetWarningLocalization({
 	WarningMarkSoon				= "Метка %d через 3 сек.",
 	SpecialWarningMarkOnPlayer	= "%s: %s",
-	WarnHorsemanDied 			= "%s умирает (Осталось %d убийств)"
+	WarnHorsemanDied 			= "%s умирает (осталось: %d)"
 })
 
 L:SetMiscLocalization({
@@ -1103,11 +1103,11 @@ L:SetGeneralLocalization({
 })
 
 L:SetOptionLocalization({
-	WarningAirPhaseSoon	= "Показывать предупреждение о приближении Воздушной фазы",
-	WarningAirPhaseNow	= "Показывать предупреждение о Воздушной фазе",
-	WarningLanded		= "Показывать предупреждение о Наземной фазе",
-	TimerAir			= "Отсчет времени до Воздушной фазы",
-	TimerLanding		= "Отсчет времени до приземления"
+	WarningAirPhaseSoon	= "Предупреждение о приближении Воздушной фазы",
+	WarningAirPhaseNow	= "Предупреждение о Воздушной фазе",
+	WarningLanded		= "Предупреждение о Наземной фазе",
+	TimerAir			= "Таймер до Воздушной фазы",
+	TimerLanding		= "Таймер до приземления"
 })
 
 L:SetWarningLocalization({
@@ -1152,14 +1152,14 @@ L:SetGeneralLocalization({
 L = DBM:GetModLocalization("SoD_NaxxHardmode")
 
 L:SetGeneralLocalization({
-	name = "Сезон открытий - сложный режим"
+	name = "Сезон открытий — сложный режим"
 })
 
 L:SetOptionLocalization({
-	AutomateEmote		= "Пытаться автоматически активировать правильную эмоцию для выполнения приказов (возможно, проблема не устранена из-за исправления Blizzard)",
-	AffixTimer			= "Показывать таймеры для аффиксов сложного режима",
-	WarnEggs			= "Показывать предупреждение для появления яиц (сложный режим «Паучий квартал»)",
-	SpecWarnOrders		= "Показывать спецпредупреждение, когда DBM не может автоматизировать выполнение приказов"
+	AutomateEmote		= "Пытаться автоматически активировать нужную эмоцию для приказов (может не сработать из-за исправления Blizzard)",
+	AffixTimer			= "Показывать таймеры аффиксов сложного режима",
+	WarnEggs			= "Предупреждение о появлении яиц (сложный режим «Паучий квартал»)",
+	SpecWarnOrders		= "Спецпредупреждение, когда DBM не может автоматизировать приказы"
 })
 
 L.MarchingOrderTranslationComplete = false -- Set this to false until *all* of the Order* below are translated to the actual string used in the game
@@ -1168,11 +1168,11 @@ L:SetMiscLocalization({
 	ConstructAffix		= "Молниевая бомба",
 	SpiderAffix			= "Взрывающееся яйцо",
 	UnsupportedLocale	= [[Добро пожаловать в усиленный Военный квартал!
-Механика сложного режима выбирает случайных игроков и требует от них проявить определенную эмоцию.
-Наша поддержка локализации Вашего клиента %s еще не завершена, DBM может пропустить эмоции.
+Механика сложного режима выбирает случайных игроков и требует от них проявить определённую эмоцию.
+Поддержка локализации Вашего клиента %s ещё не завершена, DBM может пропустить эмоции.
 Вы можете помочь! Поделитесь с нами в discord.gg/deadlybossmods точным текстом (скриншотами, видео, логами транскриптора), используемым в механике сложного режима.
 ]],
-	AutomatedEmote		= "DBM попытался автоматизировать эмоцию %s для приказов (это может не сработать из-за блокировки автоматизации Blizzard).",
+	AutomatedEmote		= "DBM попытался автоматизировать эмоцию %s для приказов (может не сработать из-за блокировки автоматизации Blizzard).",
 	AutomatedEmoteGuess	= "DBM попытался автоматизировать эмоцию %s для приказов на основе догадки. Это была правильная эмоция? Дайте нам знать в discord.gg/deadlybossmods",
 	-- List of emotes may not be complete, let me know if I missed one
 	OrderDance			= "DANCE for me!",
@@ -1253,7 +1253,7 @@ L:SetTimerLocalization{
 }
 
 L:SetOptionLocalization({
-	TimerImmune	= "Показывать таймер продолжительности невосприимчивости Гелихаста во время смены фаз"
+	TimerImmune	= "Таймер продолжительности невосприимчивости Гелихаста во время смены фаз"
 })
 
 ------------------
@@ -1270,7 +1270,7 @@ L:SetWarningLocalization({
 })
 
 L:SetOptionLocalization({
-	warnPriestRemaining	= "Показывать предупреждение о том, сколько осталось Жриц прилива из Непроглядной Пучины"
+	warnPriestRemaining	= "Предупреждение о том, сколько осталось Жриц прилива из Непроглядной Пучины"
 })
 
 ------------------
@@ -1366,7 +1366,7 @@ L:SetTimerLocalization{
 }
 
 L:SetOptionLocalization({
-	timerTankCD	= "Отсчет времени до перезарядки случайных способностей танка на 4-й фазе"
+	timerTankCD	= "Таймер до перезарядки случайных способностей танка на 4-й фазе"
 })
 
 ------------------
@@ -1410,7 +1410,7 @@ L:SetGeneralLocalization({
 })
 
 L:SetOptionLocalization({
-	SetIconsOnGhosts = "Установить иконки на боссов-призраков"
+	SetIconsOnGhosts = "Установить метки на боссов-призраков"
 })
 
 ---------------------------
@@ -1534,8 +1534,8 @@ L = DBM:GetModLocalization("LillianVoss")
 L = DBM:GetModLocalization("Beastmaster")
 
 L:SetOptionLocalization({
-	TimerMark = "Отсчет времени до следующих меток $spell:1230200 и $spell:1230242 (с подсчетом)",
-	WarnMark = "Показывать предупреждение для меток $spell:1230200 и $spell:1230242 (с подсчетом)"
+	TimerMark = "Таймер до следующих меток $spell:1230200 и $spell:1230242 (со счётчиком)",
+	WarnMark = "Предупреждение о метках $spell:1230200 и $spell:1230242 (со счётчиком)"
 })
 
 L:SetTimerLocalization({
@@ -1559,7 +1559,7 @@ L:SetGeneralLocalization{
 }
 
 L:SetOptionLocalization{
-	FlightTimer = "Отсчет времени до полетов Грифонов",
+	FlightTimer = "Таймер до полётов грифонов",
 }
 
 L:SetMiscLocalization{
