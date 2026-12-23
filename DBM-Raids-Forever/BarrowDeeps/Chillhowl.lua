@@ -36,6 +36,15 @@ local castStart, tossTargetName, tossTargetClass, tossTargetIsMe
 -- The game decides through SetAlphaFromBoolean; the mod never learns who was targeted. Silent, since sound can't depend on a secret.
 local dodgeFrame
 local function showDodgeText(isMe)
+	--Future proof code against expected changes in 1.60.2
+	if hasallsecretcaps and DBM:issecretvalue(isMe) and not hasallsecretcaps(isMe, Enum.SecretCapability.Toggle) then
+	    if dodgeFrame then
+	        dodgeFrame:Hide()
+	        mod:Unschedule(dodgeFrame.Hide)
+	    end
+	    DBM:Debug("Chillhowl: Dodge Snowball text unavailable; target lacks Toggle", 2)
+	    return
+	end
 	if not dodgeFrame then
 		dodgeFrame = CreateFrame("Frame", nil, UIParent)
 		dodgeFrame:SetSize(600, 80)

@@ -21,6 +21,7 @@
 		"RAID",
 		"READY",
 		"UnitDebuff",
-		"LOCALIZED_CLASS_NAMES_MALE"
+		"LOCALIZED_CLASS_NAMES_MALE",
+		"hasallsecretcaps"
 	]
 }
