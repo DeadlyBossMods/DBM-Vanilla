@@ -15,9 +15,19 @@ if DBM:IsRestricted() then
 	mod:SetModelID(8570)
 
 	--NOTES. Onyxia is -1, warders are 61 and whelps are 56-57. Valid disambigutation for UNIT_SPELLCAST events
+	--Level 61 elites are the warders and the Onyxian Lair Guards (267197) of the fight. These target cast events stay registered in the
+	--zone outside combat, for the trash. Guards cast Ignite Weapon (1298437) and Blast Nova (1298428), both with secret spell IDs.
+	--Combat logs: Ignite Weapon takes 1.984-2.019 s (61 casts), Blast Nova 4.988-5.021 s (28 casts), so a cast still running after 2.1 s is Blast Nova.
+	mod:RegisterSafeEvents(
+		"UNIT_SPELLCAST_START target",
+		"UNIT_SPELLCAST_CHANNEL_START target"
+	)
 	--Deep Breath is a 5 s cast (Breath, 1297517 on Forever). Its emote follows the cast start by 0.20-0.22 s (6 of 6 breaths in 3 logs)
 	local specWarnBreath			= mod:NewSpecialWarningDodgeCount(17086, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
 	local timerBreath				= mod:NewCastTimer(4.8, 17086, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
+	local specWarnBlastNova			= mod:NewSpecialWarningSpell(1298428, "Melee", nil, nil, 2, 2, nil, nil, "runout")
+
+	mod:AddBoolOption("WarnTargetCasts", true, "announce")
 
 	mod:AddAuraSoundOption(22686, true, 22686, 1, 1, "fearyou", 19, 0)--Bellowing Roar
 
@@ -30,6 +40,39 @@ if DBM:IsRestricted() then
 
 	function mod:OnCombatEnd()
 		self:UnregisterShortTermEvents()
+	end
+
+	local UnitLevel, UnitClassification, UnitIsEnemy, UnitCastingInfo = UnitLevel, UnitClassification, UnitIsEnemy, UnitCastingInfo
+
+	local function isElite61()
+		return UnitLevel("target") == 61 and UnitClassification("target") == "elite" and UnitIsEnemy("player", "target")
+	end
+
+	--castBarID is public; it also tells whether the target is still the same unit
+	local function checkBlastNova(castBarID)
+		if select(10, UnitCastingInfo("target")) == castBarID then
+			specWarnBlastNova:Show()
+			specWarnBlastNova:Play("runout")
+		end
+	end
+
+	function mod:UNIT_SPELLCAST_START(_, _, spellID)
+		if not isElite61() then return end
+		if self.Options.WarnTargetCasts then
+			DBM:AddSecretGenericWarning("target", spellID, nil, true, false)
+		end
+		if self.Options[specWarnBlastNova.option] then
+			local castBarID = select(10, UnitCastingInfo("target"))
+			if not self:issecretvalue(castBarID) and castBarID then
+				self:Schedule(2.1, checkBlastNova, castBarID)
+			end
+		end
+	end
+
+	function mod:UNIT_SPELLCAST_CHANNEL_START(_, _, spellID)
+		if self.Options.WarnTargetCasts and isElite61() then
+			DBM:AddSecretGenericWarning("target", spellID, nil, true, false)
+		end
 	end
 
 	--can't check message itself, but it's only event on fight that triggers this emote so it's a guarenteed breath

@@ -796,7 +796,8 @@ L:SetTimerLocalization{
 L:SetOptionLocalization{
 	TimerWhelps				= "Afficher un chronomètre pour l'arrivée des Jeunes dragonnets onyxien",
 	WarnWhelpsSoon			= "Afficher une annonce avant l'arrivée des Jeunes dragonnets onyxien",
-	SoundWTF3				= "Joue des sons amusants du légendaire raid classique d'Onyxia"
+	SoundWTF3				= "Joue des sons amusants du légendaire raid classique d'Onyxia",
+	WarnTargetCasts			= "Afficher une annonce quand les gardes du Repaire d'Onyxia lancent un sort (votre cible uniquement)"--AI translated (check me)
 }
 
 L:SetMiscLocalization{

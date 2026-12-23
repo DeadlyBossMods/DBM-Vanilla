@@ -794,7 +794,8 @@ L:SetTimerLocalization{
 L:SetOptionLocalization{
 	TimerWhelps				= "Mostrar temporizador para las próximas Crías de Onyxia",
 	WarnWhelpsSoon			= "Mostrar anuncio anticipado para las próximas Crías de Onyxia",
-	SoundWTF3				= "Reproducir sonidos graciosos de cierta banda legendaria"
+	SoundWTF3				= "Reproducir sonidos graciosos de cierta banda legendaria",
+	WarnTargetCasts			= "Mostrar anuncio cuando los guardias de la Guarida de Onyxia lancen un hechizo (solo tu objetivo)"--AI translated (check me)
 }
 
 L:SetMiscLocalization{
