@@ -11,12 +11,13 @@ mod:RegisterCombat("combat")
 --60.7 s cycle (2 pulls): Force of Nature (channel, 7 Treants) at 20.3, Entangling Roots +25.6, Heaven's Wrath +29.2 (3 players, 6 s debuff,
 --then hits them and anyone near them). Force of Nature is the boss's only channel, so it's detected as a channel start on a hostile
 --skull-level unit to resync; without that unit, the cycle keeps running on time.
---Spell IDs and auras are secret, but his cast bars differ in length: Wild Slash 1.0 s, Heaven's Wrath 2.0 s, Entangling Roots 3.0 s
---(magic, on 5 players). A finished cast is recognized by its length: Wild Slash times the next one (18.2-21.9 start to start), Roots
---tells magic dispellers to dispel. Who has which debuff can't be seen, so only the aura sounds (played by the client) are personal.
+--Spell IDs and auras are secret, but his cast bars differ in length: Wild Slash 1.0 s, Heaven's Wrath 2.0 s (1.98-2.02), Entangling
+--Roots 3.0 s (magic, on 5 players). A finished cast is recognized by its length: Wild Slash times the next one (18.2-21.9 start to
+--start), Roots tells magic dispellers to dispel, Heaven's Wrath gets a silent warning. Who has which debuff can't be seen, so only
+--the aura sounds (played by the client) are personal.
 local warnRoots					= mod:NewCountAnnounce(1250381, 3)
+local warnHeavensWrath			= mod:NewCountAnnounce(1250387, 3, nil, nil, nil, nil, nil, true)
 local specWarnForceOfNature		= mod:NewSpecialWarningSwitchCount(1250316, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
-local specWarnHeavensWrath		= mod:NewSpecialWarningCount(1250387, nil, nil, 2, 2)
 local specWarnRootsDispel		= mod:NewSpecialWarningDispel(1250381, "RemoveMagic", nil, nil, 1, 2, nil, nil, "helpdispel")
 
 local timerForceOfNatureCD		= mod:NewCDCountTimer(60.7, 1250316, nil, nil, nil, 1)
@@ -24,11 +25,8 @@ local timerRootsCD				= mod:NewCDCountTimer(25.6, 1250381, nil, nil, nil, 3)
 local timerHeavensWrathCD		= mod:NewCDCountTimer(29.2, 1250387, nil, nil, nil, 3)
 local timerWildSlashCD			= mod:NewVarTimer("v17.2-20.9", 1250494, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 
-mod:AddAuraSoundOption(1250387, true, 1250387, 1, 1, "runout", 2, 0)--Heaven's Wrath
+mod:AddAuraSoundOption(1250387, true, 1250387, 1, 1, "bombyou", 12, 0)--Heaven's Wrath
 mod:AddAuraSoundOption(1250381, true, 1250381, 1, 1, "debuffyou", 17, 0)--Roots
---Heaven's Wrath is a silent warning by default: only the debuffed players hear "run out", from the aura sound
-mod.DefaultOptions[specWarnHeavensWrath.option .. "SWSound"] = "None"
-mod.Options[specWarnHeavensWrath.option .. "SWSound"] = "None"
 
 mod.vb.natureCount = 0
 local castStart
@@ -42,11 +40,6 @@ local function roots(self, count)
 	warnRoots:Show(count)
 end
 
----@param self DBMMod
-local function heavensWrath(self, count)
-	specWarnHeavensWrath:Show(count)
-end
-
 local forceOfNatureFallback
 
 ---@param self DBMMod
@@ -56,7 +49,6 @@ local function forceOfNature(self)
 	specWarnForceOfNature:Show(count)
 	specWarnForceOfNature:Play("killmob")
 	self:Unschedule(roots)
-	self:Unschedule(heavensWrath)
 	self:Unschedule(forceOfNatureFallback)
 	timerRootsCD:Stop()
 	timerHeavensWrathCD:Stop()
@@ -65,7 +57,6 @@ local function forceOfNature(self)
 	timerHeavensWrathCD:Start(29.2, count)
 	timerForceOfNatureCD:Start(60.7, count + 1)
 	self:Schedule(25.6, roots, self, count)
-	self:Schedule(29.2, heavensWrath, self, count)
 	self:Schedule(61.5, forceOfNatureFallback, self)
 end
 
@@ -121,6 +112,8 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 	if castTime > 2.5 and castTime < 3.5 and self:AntiSpam(5, 2) then--Entangling Roots
 		specWarnRootsDispel:Show(DBM_COMMON_L.ALLIES)
 		specWarnRootsDispel:Play("helpdispel")
+	elseif castTime > 1.5 and castTime < 2.5 and self:AntiSpam(5, 4) then--Heaven's Wrath
+		warnHeavensWrath:Show(self.vb.natureCount)
 	elseif castTime > 0.5 and castTime < 1.5 and self:AntiSpam(5, 3) then--Wild Slash
 		timerWildSlashCD:Start()
 	end
