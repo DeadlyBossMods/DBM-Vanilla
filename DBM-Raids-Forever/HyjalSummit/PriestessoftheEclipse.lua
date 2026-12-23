@@ -17,7 +17,8 @@ mod:RegisterCombat("combat")
 --dispelled (21 of 21 marks, 4 of 4 fires in the kill, 4.7-8 s after landing); a dispelled Fire explodes (Lunar/Umbral
 --Expulsion) around its target: 20 players hit when cleansed in the group 2 s in, 1 when the tank had left. A lunar mark leaves
 --Collapsing Star where it ends. So: the targets run out (aura sounds, they only play for them), magic dispellers then dispel.
---Starfall: 2.5 s cast, stars hit everyone within ~8 yd of her 3.0 s after the cast ends.
+--Starfall: 2.5 s cast, then 3.0 s after it ends stars land on random players' spots and hit everyone within 3 yd (spell data),
+--so: spread. Stacked, one Starfall hit 14-15 players (a wipe); spread out, 0-5 (3 pulls).
 --Spell IDs and cast times are secret; how a cast starts tells them apart:
 -- - Fire: the only casts with a cast target (UnitSpellTargetName isn't nil; the name is secret, whether there is one isn't)
 -- - Mark: no cast target, and she drops her target 0.1-0.4 s in
@@ -27,7 +28,7 @@ mod:RegisterCombat("combat")
 --   the last Starfall is ignored
 --Timers start to start (1 kill, plus a 44 s pull): Lunar Fire 31.6-32.4, Lunar Mark 21.8-24.2, Starfall 18.2-19.5,
 --Umbral Fire and Umbral Mark 31.6 (one interval each). Lunar Venting (16 hits at 188.7) isn't visible and its trigger unknown.
-local specWarnStarfall			= mod:NewSpecialWarningMoveAway(1286114, nil, nil, nil, 2, 2)
+local specWarnStarfall			= mod:NewSpecialWarningMoveAway(1286114, nil, nil, nil, 2, 2, nil, nil, "scatter")
 local specWarnLunarFireDispel	= mod:NewSpecialWarningDispel(1270650, "RemoveMagic", nil, nil, 1, 2)
 local specWarnUmbralFireDispel	= mod:NewSpecialWarningDispel(1270651, "RemoveMagic", nil, nil, 1, 2)
 local specWarnLunarMarkDispel	= mod:NewSpecialWarningDispel(1271351, "RemoveMagic", nil, nil, 1, 2)
@@ -112,7 +113,7 @@ local function checkCast(self, started)
 		castKind = "starfall"
 		lastStarfall = GetTime()
 		specWarnStarfall:Show()
-		specWarnStarfall:Play("runout")
+		specWarnStarfall:Play("scatter")
 		timerStarfall:Start(5.5 - elapsed)
 		startVar(timerStarfallCD, 18.2, 19.5, elapsed)
 	end
