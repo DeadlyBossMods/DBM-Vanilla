@@ -150,6 +150,10 @@ L:SetGeneralLocalization{
 	name = "Council of Thorns"
 }
 
+L:SetMiscLocalization{
+	Baelin = "Baelin Ashleaf"
+}
+
 L = DBM:GetModLocalization("NythustheDreambound")
 
 L:SetGeneralLocalization{
