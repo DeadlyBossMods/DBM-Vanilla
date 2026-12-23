@@ -812,7 +812,8 @@ L:SetTimerLocalization{
 L:SetOptionLocalization{
 	TimerWhelps				= "Show timer for Onyxian Whelps",
 	WarnWhelpsSoon			= "Show pre-warning for Onyxian Whelps",
-	SoundWTF3				= "Play some funny sounds from a legendary classic Onyxia raid"
+	SoundWTF3				= "Play some funny sounds from a legendary classic Onyxia raid",
+	WarnTargetCasts			= "Show warning when Onyxian Lair Guards cast a spell (your target only)"
 }
 
 L:SetMiscLocalization{

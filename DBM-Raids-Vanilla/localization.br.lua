@@ -798,7 +798,8 @@ L:SetTimerLocalization{
 L:SetOptionLocalization{
 	TimerWhelps				= "Exibir cronômetro para os próximos Dragonetes Onyxiano",
 	WarnWhelpsSoon			= "Exibir anúncio antecipado para os próximos Dragonetes Onyxiano",
-	SoundWTF3				= "Reproduzir sons engraçados de um lendário raide clássico de Onyxia"
+	SoundWTF3				= "Reproduzir sons engraçados de um lendário raide clássico de Onyxia",
+	WarnTargetCasts			= "Exibir anúncio quando os guardas do Covil da Onyxia lançarem um feitiço (apenas seu alvo)"--AI translated (check me)
 }
 
 L:SetMiscLocalization{

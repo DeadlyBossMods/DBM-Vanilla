@@ -818,7 +818,8 @@ L:SetTimerLocalization{
 L:SetOptionLocalization{
 	TimerWhelps			= "为奥妮克希亚雏龙显示计时条",
 	WarnWhelpsSoon		= "为奥妮克希亚雏龙显示预警",
-	SoundWTF3			= "为经典传奇式奥妮克希亚副本播放一些有趣的音效"
+	SoundWTF3			= "为经典传奇式奥妮克希亚副本播放一些有趣的音效",
+	WarnTargetCasts		= "当奥妮克希亚的巢穴守卫施法时显示警报（仅你的目标）"--AI translated (check me)
 }
 
 L:SetMiscLocalization{
