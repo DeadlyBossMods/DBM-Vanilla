@@ -15,8 +15,10 @@ mod:RegisterSafeEvents(
 local flights = {
 	[260756] = "v40.1-41.7",--gossip 138832 (6 rides)
 	[260729] = "v60.7-61.2",--gossip 138822, hippogryph "Please return me to the surface." (5 rides)
+	[260757] = "v30.7-30.8",--gossip 138833 (1 ride, 30.75 s)
 }
 local timerFlight		= mod:NewTimer("v40.1-41.7", "TimerFlight", "136106", nil, nil, 6)
+timerFlight.startLarge = true
 local currentVehicle
 
 --Blackthorne Ranger (265272): Rain of Arrows is a ground effect without a cast bar; it pulses a short damage debuff on everyone in it
