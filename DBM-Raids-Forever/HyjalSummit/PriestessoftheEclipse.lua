@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("PriestessoftheEclipse", "DBM-Raids-Forever", 2)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
 mod:SetEncounterID(3341)
 --mod:SetCreatureID(0)--Creature ID needed

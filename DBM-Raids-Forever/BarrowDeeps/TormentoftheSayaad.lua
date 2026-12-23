@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("TormentoftheSayaad", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetEncounterID(3485)
 mod:SetCreatureID(259905, 259906)--Ravus, Darlissa (shared health pool)
 mod:SetZone(3052)

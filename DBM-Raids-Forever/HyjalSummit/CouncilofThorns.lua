@@ -2,7 +2,7 @@ local mod	= DBM:NewMod("CouncilofThorns", "DBM-Raids-Forever", 2)
 local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:EnableGenericTrash()--REMOVE when hardcoded disambiguation added
 mod:SetEncounterID(3347)
 --mod:SetCreatureID(0)--Creature ID needed

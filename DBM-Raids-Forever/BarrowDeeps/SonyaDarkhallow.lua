@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("SonyaDarkhallow", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
-mod.logsNeeded = true
+--mod.logsNeeded = true
 mod:SetEncounterID(3490)
 mod:SetCreatureID(259912)
 mod:SetZone(3052)
