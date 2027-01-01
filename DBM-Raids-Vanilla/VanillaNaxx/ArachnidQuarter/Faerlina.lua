@@ -29,13 +29,15 @@ else
 		"UNIT_DIED"
 	)
 
-	local warnEmbraceActive		= mod:NewSpellAnnounce(28732, 1)
-	local warnEmbraceExpire		= mod:NewFadesSoonAnnounce(28732, 2)
-	local warnEmbraceExpired	= mod:NewFadesAnnounce(28732, 3)
-	local warnEnrage			= mod:NewSpellAnnounce(28131, 4)
+	--Regular Warnings
+	local warnEmbraceActive		= mod:Warning({type = "spell", spellId = 28732, color = 0, legacyOption = "announce28732spell"})
+	local warnEmbraceExpire		= mod:Warning({type = "fadesoon", spellId = 28732, color = 1, legacyOption = "announce28732fadesoon"})
+	local warnEmbraceExpired	= mod:Warning({type = "fades", spellId = 28732, color = 2, legacyOption = "announce28732fades"})
+	local warnEnrage			= mod:Warning({type = "spell", spellId = 28131, color = 3, legacyOption = "announce28131spell"})
 
-	local specWarnEnrage		= mod:NewSpecialWarningDefensive(28131, nil, nil, nil, 3, 2, nil, nil, "defensive")
-	local specWarnGTFO			= mod:NewSpecialWarningGTFO(28794, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnEnrageDefensive		= mod:Warning({type = "defensive", spellId = 28131, color = 3, special = true, voiceVersion = 2, voice = "defensive", legacyOption = "SpecWarn28131defensive"})
+	local warnGTFO			= mod:Warning({type = "gtfo", spellId = 28794, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn28794gtfo"})
 
 	local timerEmbrace			= mod:NewBuffActiveTimer(30, 28732)
 	local timerEnrageCD			= mod:NewVarTimer("v56-76", 28131, nil, "RemoveEnrage", nil, 6, nil, DBM_COMMON_L.ENRAGE_ICON)-- 56-76
@@ -51,8 +53,8 @@ else
 		if args:IsSpell(28798) and args:IsDestTypeHostile() then -- Frenzy
 			self.vb.enraged = true
 			if self:IsTanking("player", nil, nil, nil, args.destGUID) then--Basically, HAS to be bosses current target
-				specWarnEnrage:Show()
-				specWarnEnrage:Play("defensive")
+				warnEnrageDefensive:Show()
+				warnEnrageDefensive:Play("defensive")
 			else
 				warnEnrage:Show()
 			end
@@ -67,8 +69,8 @@ else
 			warnEmbraceExpire:Schedule(25)
 			self.vb.enraged = false
 		elseif args:IsSpell(28794) and args:IsPlayer() then--Rain of Fire
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 

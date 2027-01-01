@@ -29,13 +29,13 @@ else
 	mod:RegisterEventsInCombat(
 		"SPELL_CAST_SUCCESS 20553 19798 461463"
 	)
-	local specWarnFallingRocks, yellFallingRocks, timerFallingRocks
+	local warnFallingRocks, yellFallingRocks, timerFallingRocks
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
 		timerFallingRocks		= mod:NewCDTimer(25, 461463)
-		specWarnFallingRocks	= mod:NewSpecialWarningDodge(461463, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+		warnFallingRocks		= mod:Warning({type = "dodge", spellId = 461463, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn461463dodge"})
 		yellFallingRocks		= mod:NewIconRepeatYell(461463)
 	end
-	local warnQuake				= mod:NewSpellAnnounce(19798, 2, nil, "Melee")
+	local warnQuake				= mod:Warning({type = "spell", spellId = 19798, color = 1, optionDefault = "Melee", legacyOption = "announce19798spell"})
 
 	--[=[
 	Falling Rocks looks like it has the target on CAST_SUCCESS, but only exactly at that moment, it switches immediately after that event
@@ -55,8 +55,8 @@ else
 		if args:IsSpell(19798) then
 			warnQuake:Show()
 		elseif args:IsSpell(461463) then
-			specWarnFallingRocks:Show()
-			specWarnFallingRocks:Play("watchstep")
+			warnFallingRocks:Show()
+			warnFallingRocks:Play("watchstep")
 			timerFallingRocks:Start()
 			local name, _, bossUid = self:GetBossTarget(228435) -- The event somehow doesn't have a source
 			if name == UnitName("player") and not self:IsTanking("player", bossUid) then -- Exclude tank cause I'm not sure if this logic is even correct

@@ -12,11 +12,11 @@ mod:RegisterCombat("combat")
 --Frigid Squall (10s channel, pulls players over the ice): first at 32.9-43.9 (after the opening rotation, spell queue delays it), then every 50.5-51.1 (7 pulls).
 --It's the boss's only channel, so it's detected as a channel start on a hostile skull-level unit (nameplate, target, focus...) to resync.
 --Furious Smash cast starts at the end of the channel and hits 11.0 after Squall starts; Snowlder Toss starts 18.1-21.3 after Squall
-local warnSnowlderToss			= mod:NewTargetNoFilterAnnounce(1302770, 3)
+local warnSnowlderToss			= mod:Warning({type = "target", spellId = 1302770, color = 2, noFilter = true, legacyOption = "announce1302770target"})
 
 mod:AddBoolOption("DodgeSnowballText", true)
 
-local specWarnFrigidSquall		= mod:NewSpecialWarningRunCount(1302882, nil, nil, nil, 4, 2, nil, nil, "justrun")
+local warnFrigidSquall		= mod:Warning({type = "runcount", spellId = 1302882, color = 4, special = true, voiceVersion = 2, voice = "justrun", legacyOption = "SpecWarn1302882runcount"})
 local timerFrigidSquallCD		= mod:NewVarCountTimer("v50.5-51.1", 1302882, nil, nil, nil, 2)
 local timerFuriousSmash			= mod:NewCastTimer(11, 1304936, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
 local timerSnowlderTossCD		= mod:NewCDTimer(18.1, 1302770, nil, nil, nil, 3)
@@ -127,8 +127,8 @@ end
 function mod:UNIT_SPELLCAST_CHANNEL_START_UNFILTERED(uId)
 	if not isBoss(uId) or not self:AntiSpam(20, 1) then return end
 	self.vb.squallCount = self.vb.squallCount + 1
-	specWarnFrigidSquall:Show(self.vb.squallCount)
-	specWarnFrigidSquall:Play("justrun")
+	warnFrigidSquall:Show(self.vb.squallCount)
+	warnFrigidSquall:Play("justrun")
 	timerFrigidSquallCD:Stop()
 	timerFrigidSquallCD:Start(nil, self.vb.squallCount + 1)
 	timerFuriousSmash:Start()

@@ -29,12 +29,14 @@ else
 	)
 
 	--TODO, see if CLASSIC data set has a spellID for pursuit before it can use generic alerts and voice pack suppot
-	local WarnDismember				= mod:NewStackAnnounce(96, 3, nil, "Tank", 2)
-	local warnPursue				= mod:NewAnnounce("WarnPursue", 3, 62374)
+	--Regular Warnings
+	local WarnDismember				= mod:Warning({type = "stack", spellId = 96, color = 2, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce96stack2"})
+	local warnPursue				= mod:Warning({type = "text", text = "WarnPursue", color = 2, icon = 62374})
 
-	local specWarnDismember			= mod:NewSpecialWarningStack(96, "Tank", 5, nil, nil, 1, 6, nil, nil, "stackhigh")
-	local specWarnDismemberTaunt	= mod:NewSpecialWarningTaunt(96, "Tank", nil, nil, 1, 2, nil, nil, "tauntboss")
-	local specWarnPursue			= mod:NewSpecialWarning("SpecWarnPursue", nil, nil, nil, 4, 2, nil, nil, nil, nil, "justrun")
+	--Special Warnings
+	local warnDismember			= mod:Warning({type = "stackyou", spellId = 96, color = 1, special = true, optionDefault = "Tank", stacks = 5, voiceVersion = 6, voice = "stackhigh", legacyOption = "SpecWarn96stack"})
+	local warnDismemberTaunt	= mod:Warning({type = "taunt", spellId = 96, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn96taunt"})
+	local warnPursueSpecial			= mod:Warning({type = "text", text = "SpecWarnPursue", color = 4, special = true, voiceVersion = 2, voice = "justrun"})
 
 	local timerDismember			= mod:NewTargetTimer(10, 96, nil, "Tank", 2, 5, nil, DBM_COMMON_L.TANK_ICON)
 
@@ -58,11 +60,11 @@ else
 			timerDismember:Start(args.destName)
 			if amount >= 5 then
 				if args:IsPlayer() then
-					specWarnDismember:Show(amount)
-					specWarnDismember:Play("stackhigh")
+					warnDismember:Show(amount)
+					warnDismember:Play("stackhigh")
 				elseif not DBM:UnitDebuff("player", args.spellName) and not UnitIsDeadOrGhost("player") then
-					specWarnDismemberTaunt:Show(args.destName)
-					specWarnDismemberTaunt:Play("tauntboss")
+					warnDismemberTaunt:Show(args.destName)
+					warnDismemberTaunt:Play("tauntboss")
 				else
 					WarnDismember:Show(args.destName, amount)
 				end
@@ -85,8 +87,8 @@ else
 		if target then
 			target = DBM:GetUnitFullName(target)
 			if target == UnitName("player") then
-				specWarnPursue:Show()
-				specWarnPursue:Play("justrun")
+				warnPursueSpecial:Show()
+				warnPursueSpecial:Play("justrun")
 			else
 				warnPursue:Show(target)
 			end

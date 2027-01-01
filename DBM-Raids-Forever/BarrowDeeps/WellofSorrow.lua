@@ -17,9 +17,11 @@ mod:RegisterCombat("combat")
 --It's found afterwards in the raid's health updates: the frame within its window (22.5-33.5 after the last one) with the most raid members
 --updating, including frost damage (UNIT_COMBAT school 16). Heals and DoT ticks update fewer at once. Found 16 of 17 Floods in 3 pulls;
 --the miss (3.7 s off) was with 7 players dead. The events are registered only while a window is open.
-local warnPowerOverwhelming		= mod:NewCountAnnounce(1311134, 3)
-local warnMercilessFlood		= mod:NewSoonCountAnnounce(1293569, 2)--at the earliest cast start
-local specWarnSummonTears		= mod:NewSpecialWarningSwitchCount(1293400, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
+--Regular Warnings
+local warnPowerOverwhelming		= mod:Warning({type = "count", spellId = 1311134, color = 2, legacyOption = "announce1311134count"})
+local warnMercilessFlood		= mod:Warning({type = "sooncount", spellId = 1293569, color = 1, legacyOption = "announce1293569sooncount"})--at the earliest cast start
+--Special Warnings
+local warnSummonTears		= mod:Warning({type = "switchcount", spellId = 1293400, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn1293400switchcount"})
 
 local timerPowerOverwhelmingCD	= mod:NewCDCountTimer(30.3, 1311134)
 local timerMercilessFloodCD		= mod:NewVarCountTimer("v23.0-31.7", 1293569, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)--to the hit, 2.0 s after the cast start
@@ -77,8 +79,8 @@ end
 local function summonTears(self)
 	tearsTime = GetTime()
 	self.vb.tearsCount = self.vb.tearsCount + 1
-	specWarnSummonTears:Show(self.vb.tearsCount)
-	specWarnSummonTears:Play("killmob")
+	warnSummonTears:Show(self.vb.tearsCount)
+	warnSummonTears:Play("killmob")
 	timerSummonTearsCD:Start(40, self.vb.tearsCount + 1)
 	self:Schedule(40, summonTears, self)
 end

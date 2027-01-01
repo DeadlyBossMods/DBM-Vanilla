@@ -41,12 +41,14 @@ else
 	local timerWindsCD       = mod:NewCDTimer(27, 466774)
 	local timerWindsActive   = mod:NewBuffActiveTimer(7.5, 466774) -- yes, that's cast time + active, but don't want too many timers
 
-	local warnWinds          = mod:NewCastAnnounce(466774, nil, nil, nil, false, 2)
-	local warnAdd            = mod:NewAnnounce("AddIncoming", 3, 25681) -- Icon: Summon Mana Fiend
+	--Regular Warnings
+	local warnWinds          = mod:Warning({type = "cast", spellId = 466774, color = 2, optionDefault = false, optionVersion = 2, legacyOption = "announce466774cast2"})
+	local warnAdd            = mod:Warning({type = "text", text = "AddIncoming", color = 2, icon = 25681}) -- Icon: Summon Mana Fiend
 
-	local specWarnGTFO       = mod:NewSpecialWarningGTFO(470866, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-	local specWarnHeal       = mod:NewSpecialWarningInterrupt(11642, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnLightning  = mod:NewSpecialWarningYou(465700, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnGTFO       = mod:Warning({type = "gtfo", spellId = 470866, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn470866gtfo"})
+	local warnHeal       = mod:Warning({type = "interrupt", spellId = 11642, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn11642interrupt"})
+	local warnLightning  = mod:Warning({type = "you", spellId = 465700, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn465700you"})
 
 	local yellLightning      = mod:NewYell(465700)
 	local yellLightningFades = mod:NewShortFadesYell(465700)
@@ -63,8 +65,8 @@ else
 
 	function mod:ChainLightningTarget(target)
 		if target == UnitName("player") then
-			specWarnLightning:Show()
-			specWarnLightning:Play("runout")
+			warnLightning:Show()
+			warnLightning:Play("runout")
 			yellLightning:Show()
 			-- Not using Countdown() because it doesn't schedule anything < 1
 			yellLightningFades:Schedule(1.9, 1)
@@ -86,8 +88,8 @@ else
 				warnAdd:Show()
 			end
 		elseif args:IsSpell(11642) and args:GetSrcCreatureID() == 232694 then
-			specWarnHeal:Show(args.sourceName)
-			specWarnHeal:Play("kickcast")
+			warnHeal:Show(args.sourceName)
+			warnHeal:Play("kickcast")
 		elseif args:IsSpell(465700) then
 			-- Target is still the tank on CAST_START unclear when exactly he switches, but stays on Chaing Lightning target until cast finishes
 			self:ScheduleMethod(0.1, "BossTargetScanner", args.sourceGUID, "ChainLightningTarget", 0.1, 2)
@@ -96,8 +98,8 @@ else
 
 	function mod:CloudOnYou(spellName)
 		if self:AntiSpam(7, "gtfo") then -- Effectively triggers every 3 ticks, the damage isn't too bad, so don't want to bother people too much
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 

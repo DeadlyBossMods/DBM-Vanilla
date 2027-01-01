@@ -14,9 +14,11 @@ mod:RegisterCombat("combat")
 --turns attackable when taken and friendly again when freed. Charmed yourself, every other member turns attackable at once; that isn't warned.
 --Both victims turn attackable within 0.04 s. The special warning (everyone but healers) comes with the first; the announce (healers) names
 --both 0.1 later.
-local warnPrimalAttraction			= mod:NewTargetNoFilterAnnounce(1292375, 4, nil, "Healer")
+--Regular Warnings
+local warnPrimalAttraction			= mod:Warning({type = "target", spellId = 1292375, color = 3, optionDefault = "Healer", noFilter = true, legacyOption = "announce1292375target"})
 
-local specWarnPrimalAttraction		= mod:NewSpecialWarningSwitch(1292375, "-Healer", nil, nil, 1, 2)
+--Special Warnings
+local warnPrimalAttractionSwitch		= mod:Warning({type = "switch", spellId = 1292375, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, legacyOption = "SpecWarn1292375switch"})
 
 --Out With a Bang (instant, invisible to addons): each boss puts a 6 s bomb on a player 15.7-15.8 after the pull, then on a 30.33 s grid
 --(15.7, 46.1, 76.4 ... 197.7 in both pulls; one of Darlissa's came 1.3 s late). It leaves a Wicked Discharge pool where it detonates.
@@ -73,8 +75,8 @@ function mod:UNIT_FACTION_UNFILTERED(uId)
 	hostile[guid] = true
 	if self:AntiSpam(20, 1) then
 		self.vb.attractionCount = self.vb.attractionCount + 1
-		specWarnPrimalAttraction:Show()
-		specWarnPrimalAttraction:Play("targetchange")
+		warnPrimalAttractionSwitch:Show()
+		warnPrimalAttractionSwitch:Play("targetchange")
 		timerPrimalAttractionCD:Start(nil, self.vb.attractionCount + 1)
 	end
 	warnPrimalAttraction:CombinedShow(0.1, DBM:GetUnitFullName(uId))

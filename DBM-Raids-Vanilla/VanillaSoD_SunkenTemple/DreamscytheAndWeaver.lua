@@ -32,13 +32,15 @@ else
 	 or ability.id = 443302
 	--]]
 	--Once again, timers are too variable across board for acid breath and wing flap, especially when both out. Wing buffet has problem too in stage 3 but a bit more consistent in stage 1 and 2
-	local warnPhase						= mod:NewPhaseChangeAnnounce(2, 2, nil, nil, nil, nil, nil, 2)
-	--local warnTheClaw					= mod:NewTargetNoFilterAnnounce(432062, 3)
-	local warnAcidBreath				= mod:NewStackAnnounce(442622, 2, nil, "Tank|Healer")--Used by both
-	local warnWingFlap					= mod:NewSpellAnnounce(442620, 3)--Used by both
+	--Regular Warnings
+	local warnPhase						= mod:Warning({type = "stagechange", spellId = 0, color = 1, noFilter = true, legacyOption = "announce0stagechange"})
+	--local warnTheClaw					= mod:Warning({type = "target", spellId = 432062, color = 2, noFilter = true, legacyOption = "announce432062target"})
+	local warnAcidBreath				= mod:Warning({type = "stack", spellId = 442622, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce442622stack"})--Used by both
+	local warnWingFlap					= mod:Warning({type = "spell", spellId = 442620, color = 2, legacyOption = "announce442620spell"})--Used by both
 
-	local specWarnWingBuffet			= mod:NewSpecialWarningSpell(443766, nil, nil, nil, 2, 2, nil, nil, "carefly")
-	local specWarnDelayedWingBuffet		= mod:NewSpecialWarningSpell(443830, nil, nil, nil, 2, 2, nil, nil, "carefly")
+	--Special Warnings
+	local warnWingBuffet			= mod:Warning({type = "spell", spellId = 443766, color = 2, special = true, voiceVersion = 2, voice = "carefly", legacyOption = "SpecWarn443766spell"})
+	local warnDelayedWingBuffet		= mod:Warning({type = "spell", spellId = 443830, color = 2, special = true, voiceVersion = 2, voice = "carefly", legacyOption = "SpecWarn443830spell"})
 
 	--local timerAcidBreathCD			= mod:NewAITimer(11.3, 442622, nil, "Healer|Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--Far to variable
 	--local timerTheClawCD				= mod:NewAITimer(15.2, 432062, nil, nil, nil, 3)
@@ -53,14 +55,14 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(443766, 443793) then--Diff Ids based on which side boss goes to
 			if self:AntiSpam(3, 1) then--Aggregate warnings when both dragons are out, they're cast at same time
-				specWarnWingBuffet:Show()
-				specWarnWingBuffet:Play("carefly")
+				warnWingBuffet:Show()
+				warnWingBuffet:Play("carefly")
 				timerWingBuffetCD:Start()
 			end
 		elseif args:IsSpell(443830, 443827) then--Diff Ids based on which side boss goes to
 			if self:AntiSpam(3, 1) then--Aggregate warnings when both dragons are out, they're cast at same time
-				specWarnDelayedWingBuffet:Show()
-				specWarnDelayedWingBuffet:Play("carefly")
+				warnDelayedWingBuffet:Show()
+				warnDelayedWingBuffet:Play("carefly")
 				timerWingBuffetCD:Start()
 			end
 		end

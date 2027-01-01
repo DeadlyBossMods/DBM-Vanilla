@@ -32,11 +32,13 @@ else
 	--TODO, announce he's murdering gnomes in bleachers? does this affect players?
 	--TODO, detect blades spawning on ground? probably needs transcriptor, didn't see a CLEU event
 	--TODO, true stage 2 trigger for starting claw timer and updating smash timer. Again, needs transcriptor probably a yell or emote or USCS
-	local warnTheClaw					= mod:NewTargetNoFilterAnnounce(432062, 3)
-	local warnOffBalance				= mod:NewCountAnnounce(431839, 3, nil, nil, DBM_CORE_L.AUTO_ANNOUNCE_OPTIONS.stack:format(431839))--Player
+	--Regular Warnings
+	local warnTheClaw					= mod:Warning({type = "target", spellId = 432062, color = 2, noFilter = true, legacyOption = "announce432062target"})
+	local warnOffBalance				= mod:Warning({type = "count", spellId = 431839, color = 2, optionName = DBM_CORE_L.AUTO_ANNOUNCE_OPTIONS.stack:format(431839)})--Player
 
-	local specWarnGnomereganSmash		= mod:NewSpecialWarningDodge(432423, nil, nil, nil, 3, 2, nil, nil, "shockwave")
-	local specWarnTheClaw				= mod:NewSpecialWarningYou(432062, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnGnomereganSmash		= mod:Warning({type = "dodge", spellId = 432423, color = 3, special = true, voiceVersion = 2, voice = "shockwave", legacyOption = "SpecWarn432423dodge"})
+	local warnTheClawYou				= mod:Warning({type = "you", spellId = 432062, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn432062you"})
 	local yellTheClaw					= mod:NewYell(432062)
 
 	local timerGnomereganSmashCD		= mod:NewCDTimer(11.3, 432423, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON)
@@ -47,8 +49,8 @@ else
 	function mod:ClawTarget(targetname, uId)
 		if not targetname then return end
 		if targetname == UnitName("player") then
-			specWarnTheClaw:Show()
-			specWarnTheClaw:Play("runout")
+			warnTheClawYou:Show()
+			warnTheClawYou:Play("runout")
 			yellTheClaw:Yell()
 		else
 			warnTheClaw:Show(targetname)
@@ -72,8 +74,8 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(432423) then
-			specWarnGnomereganSmash:Show()
-			specWarnGnomereganSmash:Play("shockwave")
+			warnGnomereganSmash:Show()
+			warnGnomereganSmash:Play("shockwave")
 			timerGnomereganSmashCD:Start()
 	--	elseif args:IsSpell(436532) then--Throw and Despawn Closest Bleacher and Leper Gnomes
 

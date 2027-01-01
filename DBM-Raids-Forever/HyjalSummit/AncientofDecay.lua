@@ -12,7 +12,7 @@ mod:RegisterCombat("combat")
 --so explosions run from 6.0 s to 13.1 s after the channel starts. Time-based, not health: first at 24.6-28.3, then 49.3-53.5 apart (4 pulls).
 --It's detected as a channel start on a hostile skull-level unit to resync. The boss's other abilities (Putrid Strike, Rotting Breath, Mycosis)
 --are instant and invisible to addons.
-local specWarnPutrefaction		= mod:NewSpecialWarningCount(1258974, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+local warnPutrefaction			= mod:Warning({type = "count", spellId = 1258974, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1258974count"})
 
 local timerPutrefactionCD		= mod:NewVarCountTimer("v49.3-53.5", 1258974, nil, nil, nil, 1)
 local timerPutrefaction			= mod:NewBuffActiveTimer(9, 1258974, nil, nil, nil, 2)--8.0 s channel
@@ -37,8 +37,8 @@ end
 function mod:UNIT_SPELLCAST_CHANNEL_START_UNFILTERED(uId)
 	if UnitLevel(uId) == -1 and UnitCanAttack("player", uId) and self:AntiSpam(20, 1) then
 		self.vb.putrefactionCount = self.vb.putrefactionCount + 1
-		specWarnPutrefaction:Show(self.vb.putrefactionCount)
-		specWarnPutrefaction:Play("watchstep")
+		warnPutrefaction:Show(self.vb.putrefactionCount)
+		warnPutrefaction:Play("watchstep")
 		timerPutrefaction:Start()
 		timerPutrefactionCD:Stop()
 		timerPutrefactionCD:Start(nil, self.vb.putrefactionCount + 1)

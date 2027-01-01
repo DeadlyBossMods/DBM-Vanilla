@@ -34,11 +34,13 @@ else
 		"SPELL_AURA_REMOVED 23952"
 	)
 
-	local warnSonicBurst	= mod:NewSpellAnnounce(23918, 3)
-	local warnScream		= mod:NewSpellAnnounce(22884, 3)
-	local warnPain			= mod:NewTargetNoFilterAnnounce(23952, 2, nil, "RemoveMagic")
+	--Regular Warnings
+	local warnSonicBurst	= mod:Warning({type = "spell", spellId = 23918, color = 2, legacyOption = "announce23918spell"})
+	local warnScream		= mod:Warning({type = "spell", spellId = 22884, color = 2, legacyOption = "announce22884spell"})
+	local warnPain			= mod:Warning({type = "target", spellId = 23952, color = 1, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce23952target"})
 
-	local specWarnHeal		= mod:NewSpecialWarningInterrupt(23954, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnHeal		= mod:Warning({type = "interrupt", spellId = 23954, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn23954interrupt"})
 
 	local timerSonicBurst	= mod:NewBuffFadesTimer(10, 23918, nil, nil, nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerScream		= mod:NewBuffFadesTimer(4, 22884, nil, nil, nil, 3)
@@ -49,8 +51,8 @@ else
 		if args:IsSpell(23954) and args:IsSrcTypeHostile() then
 			timerHealCD:Start()
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHeal:Show(args.sourceName)
-				specWarnHeal:Play("kickcast")
+				warnHeal:Show(args.sourceName)
+				warnHeal:Play("kickcast")
 			end
 		end
 	end

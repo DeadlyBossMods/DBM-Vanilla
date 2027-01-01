@@ -41,11 +41,13 @@ else
 	 or ability.id = 19428 and type = "applydebuff"
 	--]]
 	--TODO, core hound summon not in combat log, so need transcriptor to add alert/timer for that
-	local warnPanic			= mod:NewSpellAnnounce(19408, 2)
-	local warnFrenzy		= mod:NewSpellAnnounce(19451, 3, nil, "Tank|RemoveEnrage|Healer")
+	--Regular Warnings
+	local warnPanic			= mod:Warning({type = "spell", spellId = 19408, color = 1, legacyOption = "announce19408spell"})
+	local warnFrenzy		= mod:Warning({type = "spell", spellId = 19451, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", legacyOption = "announce19451spell"})
 
-	local specWarnFrenzy	= mod:NewSpecialWarningDispel(19451, "RemoveEnrage", nil, nil, 1, 2, nil, nil, "enrage")
-	local specWarnGTFO 		= mod:NewSpecialWarningGTFO(19428, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnFrenzyDispel	= mod:Warning({type = "dispel", spellId = 19451, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 2, voice = "enrage", legacyOption = "SpecWarn19451dispel"})
+	local warnGTFO 		= mod:Warning({type = "gtfo", spellId = 19428, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn19428gtfo"})
 
 	local timerPanicCD		= mod:NewVarTimer("v37.3-66.4", 19408, nil, nil, nil, 2)
 	local timerFrenzyCD		= mod:NewVarTimer("v16.1-21.1", 19451, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
@@ -53,7 +55,7 @@ else
 
 	local warnCoreHound--timerCoreHound
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		warnCoreHound		= mod:NewSpellAnnounce(364727, 2)
+		warnCoreHound		= mod:Warning({type = "spell", spellId = 364727, color = 1, legacyOption = "announce364727spell"})
 	--	timerCoreHound		= mod:NewCDTimer(30, 364727, nil, nil, nil, 1)
 	end
 
@@ -64,16 +66,16 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(19451) and args:IsDestTypeHostile() then
-			if self.Options.SpecWarn19451dispel then
-				specWarnFrenzy:Show(args.destName)
-				specWarnFrenzy:Play("enrage")
+			if warnFrenzyDispel.option and self.Options[warnFrenzyDispel.option] then
+				warnFrenzyDispel:Show(args.destName)
+				warnFrenzyDispel:Play("enrage")
 			else
 				warnFrenzy:Show()
 			end
 			timerFrenzy:Start()
 		elseif args:IsSpell(19428) and args:IsPlayer() and self:AntiSpam(8, 2) then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 

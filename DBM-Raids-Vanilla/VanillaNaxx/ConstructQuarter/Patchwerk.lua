@@ -27,9 +27,9 @@ else
 		"SPELL_CAST_START"
 	)
 
-	local warnEnrage 		= mod:NewSpellAnnounce(28131, 4)
-	local warnEnrageSoon	= mod:NewSoonAnnounce(28131, 2)
-	local warnSlimeBolt		= mod:NewCastAnnounce(28311, 4)
+	local warnEnrage 		= mod:Warning({type = "spell", spellId = 28131, color = 3, legacyOption = "announce28131spell"})
+	local warnEnrageSoon	= mod:Warning({type = "soon", spellId = 28131, color = 1, legacyOption = "announce28131soon"})
+	local warnSlimeBolt		= mod:Warning({type = "cast", spellId = 28311, color = 3, legacyOption = "announce28311cast"})
 
 	local timerBerserk		= mod:NewBerserkTimer(420)
 

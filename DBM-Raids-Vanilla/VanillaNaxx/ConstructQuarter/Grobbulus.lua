@@ -27,10 +27,12 @@ else
 		"SPELL_CAST_SUCCESS 28240"
 	)
 
-	local warnInjection		= mod:NewTargetNoFilterAnnounce(28169, 2)
-	local warnCloud			= mod:NewSpellAnnounce(28240, 2)
+	--Regular Warnings
+	local warnInjection		= mod:Warning({type = "target", spellId = 28169, color = 1, noFilter = true, legacyOption = "announce28169target"})
+	local warnCloud			= mod:Warning({type = "spell", spellId = 28240, color = 1, legacyOption = "announce28240spell"})
 
-	local specWarnInjection	= mod:NewSpecialWarningYou(28169, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnInjectionYou	= mod:Warning({type = "you", spellId = 28169, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn28169you"})
 	local yellInjection		= mod:NewYell(28169, nil, false)
 
 	local timerInjection	= mod:NewTargetTimer(10, 28169, nil, nil, nil, 3)
@@ -77,8 +79,8 @@ else
 				addIcon(self)
 			end
 			if args:IsPlayer() then
-				specWarnInjection:Show()
-				specWarnInjection:Play("runout")
+				warnInjectionYou:Show()
+				warnInjectionYou:Play("runout")
 				yellInjection:Yell()
 			else
 				warnInjection:Show(args.destName)

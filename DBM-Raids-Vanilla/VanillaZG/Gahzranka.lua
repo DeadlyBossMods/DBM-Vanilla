@@ -31,8 +31,8 @@ else
 		"SPELL_CAST_START 16099 22421"
 	)
 
-	local warnBreath	= mod:NewCastAnnounce(16099)
-	local warnGeyser	= mod:NewCastAnnounce(22421)
+	local warnBreath	= mod:Warning({type = "cast", spellId = 16099, color = 2, legacyOption = "announce16099cast"})
+	local warnGeyser	= mod:Warning({type = "cast", spellId = 22421, color = 2, legacyOption = "announce22421cast"})
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(16099) then

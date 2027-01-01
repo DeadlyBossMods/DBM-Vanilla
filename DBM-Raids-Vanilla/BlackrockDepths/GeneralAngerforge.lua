@@ -48,12 +48,14 @@ else
 	--]]
 	--General Angerforge
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30828))
-	local warnShatterArmor						= mod:NewStackAnnounce(466107, 3)
-	local warnDarkIronBombs						= mod:NewCountAnnounce(466265, 2)
-	local warnMoleMachine						= mod:NewCountAnnounce(467758, 2)
-	local warnStage2							= mod:NewPhaseAnnounce(2, nil, nil, nil, nil, nil, nil, 2)
+	--Regular Warnings
+	local warnShatterArmor						= mod:Warning({type = "stack", spellId = 466107, color = 2, legacyOption = "announce466107stack"})
+	local warnDarkIronBombs						= mod:Warning({type = "count", spellId = 466265, color = 1, legacyOption = "announce466265count"})
+	local warnMoleMachine						= mod:Warning({type = "count", spellId = 467758, color = 1, legacyOption = "announce467758count"})
+	local warnStage2							= mod:Warning({type = "stage", spellId = 2, color = 1, voiceVersion = 2, legacyOption = "announce2stage"})
 
-	local specWarnFireburstGrenade				= mod:NewSpecialWarningMoveTo(467415, nil, nil, nil, 1, 12, nil, nil, "breaklos")
+	--Special Warnings
+	local warnFireburstGrenade				= mod:Warning({type = "moveto", spellId = 467415, color = 1, special = true, voiceVersion = 12, voice = "breaklos", legacyOption = "SpecWarn467415moveto"})
 	--local yellHoneyMarinade					= mod:NewShortYell(438025)
 	--local yellHoneyMarinadeFades				= mod:NewShortFadesYell(438025)
 
@@ -64,14 +66,16 @@ else
 	mod:AddNamePlateOption("NPOnCommandingAura", 464426)
 	--Harbinger of Flames
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30835))
-	--local warnWorldinFlames						= mod:NewAddsLeftAnnounce(464413, 2)
+	--local warnWorldinFlames						= mod:Warning({type = "addsleft", spellId = 464413, color = 1, legacyOption = "announce464413addsleft"})
 	--Shadowforge Flame Keeper
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30836))
-	local warnTorchDropped						= mod:NewCountAnnounce(467607, 1)
-	local warnTorchCarried						= mod:NewTargetNoFilterAnnounce(467607, 2)
+	--Regular Warnings
+	local warnTorchDropped						= mod:Warning({type = "count", spellId = 467607, color = 0, legacyOption = "announce467607count"})
+	local warnTorchCarried						= mod:Warning({type = "target", spellId = 467607, color = 1, noFilter = true, legacyOption = "announce467607target"})
 
-	local specWarnKeepersFlameDispel			= mod:NewSpecialWarningDispel(464417, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelboss")
-	local specWarnRingsOfFire					= mod:NewSpecialWarningDodge(467464, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Special Warnings
+	local warnKeepersFlameDispel			= mod:Warning({type = "dispel", spellId = 464417, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn464417dispel"})
+	local warnRingsOfFire					= mod:Warning({type = "dodge", spellId = 467464, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn467464dodge"})
 
 	local timerKeepersFlameCD					= mod:NewCDPNPTimer(7, 464417, nil, nil, nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerRingsOfFireCD					= mod:NewCDPNPTimer(23, 467464, nil, nil, nil, 3)
@@ -84,19 +88,21 @@ else
 	--Anvilrage Medic
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30830))
 
-	local specWarnHeal							= mod:NewSpecialWarningInterruptCount(466096, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnMindBlast						= mod:NewSpecialWarningInterrupt(466086, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnHeal							= mod:Warning({type = "interruptcount", spellId = 466096, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn466096interruptcount"})
+	local warnMindBlast						= mod:Warning({type = "interrupt", spellId = 466086, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn466086interrupt"})
 
 	--local timerHealCD							= mod:NewCDPNPTimer(33, 466096, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 	--local timerMindBlastCD					= mod:NewCDNPTimer(33, 466086, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 	--Anvilrage Rogue
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30832))
-	--local warnStealthRemoved					= mod:NewFadesAnnounce(466234, 3)
-	local warnShadowstep						= mod:NewYouAnnounce(466254, 2)
-	local warnFixate							= mod:NewTargetAnnounce(466258, 2)
+	--Regular Warnings
+	--local warnStealthRemoved					= mod:Warning({type = "fades", spellId = 466234, color = 2, legacyOption = "announce466234fades"})
+	local warnShadowstep						= mod:Warning({type = "you", spellId = 466254, color = 1, legacyOption = "announce466254you"})
+	local warnFixate							= mod:Warning({type = "target", spellId = 466258, color = 1, legacyOption = "announce466258target"})
 
-	local specWarnCripplingDispel				= mod:NewSpecialWarningDispel(466111, "RemovePoison", nil, nil, 1, 2, nil, nil, "helpdispel")
-	local specWarnFixate						= mod:NewSpecialWarningYou(466258, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnCripplingDispel				= mod:Warning({type = "dispel", spellId = 466111, color = 1, special = true, optionDefault = "RemovePoison", voiceVersion = 2, voice = "helpdispel", legacyOption = "SpecWarn466111dispel"})
+	local warnFixateYou						= mod:Warning({type = "you", spellId = 466258, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn466258you"})
 
 	local timerCripplingPoisonCD				= mod:NewCDNPTimer(10.6, 466111, nil, nil, nil, 3, nil, DBM_COMMON_L.POISON_ICON)
 	local timerShadowstepCD						= mod:NewCDNPTimer(10.9, 466254, nil, nil, nil, 3)
@@ -104,15 +110,17 @@ else
 	mod:AddNamePlateOption("NPOnFixate", 466258)
 	--Anvilrage Artillerist
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30777))
-	--local warnMortar							= mod:NewSpellAnnounce(467505, 2)
+	--Regular Warnings
+	--local warnMortar							= mod:Warning({type = "spell", spellId = 467505, color = 1, legacyOption = "announce467505spell"})
 
-	local warnSpecWarnMortar					= mod:NewSpecialWarningDodge(467505, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Special Warnings
+	local warnMortarDodge						= mod:Warning({type = "dodge", spellId = 467505, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn467505dodge"})
 
 	--local timerArtilleryBarrageCD				= mod:NewCDNPTimer(33, 467424, nil, nil, nil, 3)
 	--local timerMortarCD						= mod:NewCDNPTimer(33, 467505, nil, nil, nil, 3)
 	--Anvilrage Dragoon
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30829))
-	local specWarnFiringLine					= mod:NewSpecialWarningDodge(469943, nil, nil, nil, 2, 2, nil, nil, "farfromline")
+	local warnFiringLine					= mod:Warning({type = "dodge", spellId = 469943, color = 2, special = true, voiceVersion = 2, voice = "farfromline", legacyOption = "SpecWarn469943dodge"})
 
 	--local timerFiringLineCD					= mod:NewCDNPTimer(33, 469943, nil, nil, nil, 3)
 
@@ -185,15 +193,15 @@ else
 			updateAllTimers(self, 3.6)
 		elseif spellId == 467415 then
 			self.vb.FireburstCount = self.vb.FireburstCount + 1
-			specWarnFireburstGrenade:Show(DBM_COMMON_L.BREAK_LOS)
-			specWarnFireburstGrenade:Play("breaklos")
+			warnFireburstGrenade:Show(DBM_COMMON_L.BREAK_LOS)
+			warnFireburstGrenade:Play("breaklos")
 			timerFireburstGrenadeCD:Start(nil, self.vb.FireburstCount+1)
 			updateAllTimers(self, 7.2)
 		elseif spellId == 464417 then
 			timerKeepersFlameCD:Start(nil, args.sourceGUID)
 		elseif spellId == 467464 then
-			specWarnRingsOfFire:Show()
-			specWarnRingsOfFire:Play("watchstep")
+			warnRingsOfFire:Show()
+			warnRingsOfFire:Play("watchstep")
 			timerRingsOfFireCD:Start(nil, args.sourceGUID)
 			timerKeepersFlameCD:Stop(args.sourceGUID)
 			timerKeepersFlameCD:Start(11, args.sourceGUID)
@@ -205,25 +213,25 @@ else
 			castsPerGUID[args.sourceGUID] = castsPerGUID[args.sourceGUID] + 1
 			local count = castsPerGUID[args.sourceGUID]
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then--Count interrupt, so cooldown is not checked
-				specWarnHeal:Show(args.sourceName, count)
+				warnHeal:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnHeal:Play("kick"..count.."r")
+					warnHeal:Play("kick"..count.."r")
 				else
-					specWarnHeal:Play("kickcast")
+					warnHeal:Play("kickcast")
 				end
 			end
 		elseif spellId == 466086 then
 			--timerMindBlastCD:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnMindBlast:Show(args.sourceName)
-				specWarnMindBlast:Play("kickcast")
+				warnMindBlast:Show(args.sourceName)
+				warnMindBlast:Play("kickcast")
 			end
 		elseif spellId == 466111 then
 			timerCripplingPoisonCD:Start(nil, args.sourceGUID)
 		elseif spellId == 467505 and self:AntiSpam(30, 1) then
 	--		warnMortar:Show()
-			warnSpecWarnMortar:Show()
-			warnSpecWarnMortar:Play("watchstep")
+			warnMortarDodge:Show()
+			warnMortarDodge:Play("watchstep")
 			--timerMortarCD:Start(nil, args.sourceGUID)
 		end
 	end
@@ -250,18 +258,18 @@ else
 				warnShatterArmor:Show(args.destName, amount)
 			end
 		elseif spellId == 464417 and self:CheckDispelFilter("magic") then
-			specWarnKeepersFlameDispel:Show(args.destName)
-			specWarnKeepersFlameDispel:Play("dispelboss")
+			warnKeepersFlameDispel:Show(args.destName)
+			warnKeepersFlameDispel:Play("dispelboss")
 		elseif spellId == 467607 then
 	--		warnTorchCarried:Show(args.destName)
 			DBM:AddMsg("Blizzard has fixed torches not showing in combat log. Report to DBM authors if you see this message")
 		elseif spellId == 466111 and self:CheckDispelFilter("poison") then
-			specWarnCripplingDispel:Show(args.destName)
-			specWarnCripplingDispel:Play("helpdispel")
+			warnCripplingDispel:Show(args.destName)
+			warnCripplingDispel:Play("helpdispel")
 		elseif spellId == 466258 then
 			if args:IsPlayer() then
-				specWarnFixate:Show()
-				specWarnFixate:Play("targetyou")
+				warnFixateYou:Show()
+				warnFixateYou:Play("targetyou")
 				if self.Options.NPOnFixate then
 					DBM.Nameplate:Show(true, args.sourceGUID, spellId)
 				end
@@ -269,8 +277,8 @@ else
 				warnFixate:Show(args.destName)
 			end
 		--elseif spellId == 469943 and self:AntiSpam(10, 1) then
-		--	specWarnFiringLine:Show()
-		--	specWarnFiringLine:Play("farfromline")
+		--	warnFiringLine:Show()
+		--	warnFiringLine:Play("farfromline")
 			--timerFiringLineCD:Start(nil, args.destGUID)
 		end
 	end
@@ -367,8 +375,8 @@ else
 			self.vb.torchesDropped = self.vb.torchesDropped + 1
 			warnTorchDropped:Show(self.vb.torchesDropped)
 		elseif msg == "FiringLine" then
-			specWarnFiringLine:Show()
-			specWarnFiringLine:Play("farfromline")
+			warnFiringLine:Show()
+			warnFiringLine:Play("farfromline")
 			--timerFiringLineCD:Start()
 		end
 	end

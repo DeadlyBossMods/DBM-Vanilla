@@ -30,14 +30,14 @@ else
 		"SPELL_AURA_REMOVED 25189"
 	)
 
-	local warnSupreme			= mod:NewSpellAnnounce(25176, 3)
-	local warnCyclone			= mod:NewTargetAnnounce(25189, 4)
-	local warnFireWeakness		= mod:NewSpellAnnounce(25177, 1, nil , "CasterDps")
-	local warnFrostWeakness		= mod:NewSpellAnnounce(25178, 1, nil , "CasterDps")
-	local warnNatureWeakness	= mod:NewSpellAnnounce(25180, 1, nil , "CasterDps")
-	local warnArcaneWeakness	= mod:NewSpellAnnounce(25181, 1, nil , "CasterDps")
-	local warnShadowWeakness	= mod:NewSpellAnnounce(25183, 1, nil , "CasterDps")
-	local warnCurseOfTongues	= mod:NewSpellAnnounce(25195, 2, nil, "SpellCaster")
+	local warnSupreme			= mod:Warning({type = "spell", spellId = 25176, color = 2, legacyOption = "announce25176spell"})
+	local warnCyclone			= mod:Warning({type = "target", spellId = 25189, color = 3, legacyOption = "announce25189target"})
+	local warnFireWeakness		= mod:Warning({type = "spell", spellId = 25177, color = 0, optionDefault = "CasterDps", legacyOption = "announce25177spell"})
+	local warnFrostWeakness		= mod:Warning({type = "spell", spellId = 25178, color = 0, optionDefault = "CasterDps", legacyOption = "announce25178spell"})
+	local warnNatureWeakness	= mod:Warning({type = "spell", spellId = 25180, color = 0, optionDefault = "CasterDps", legacyOption = "announce25180spell"})
+	local warnArcaneWeakness	= mod:Warning({type = "spell", spellId = 25181, color = 0, optionDefault = "CasterDps", legacyOption = "announce25181spell"})
+	local warnShadowWeakness	= mod:Warning({type = "spell", spellId = 25183, color = 0, optionDefault = "CasterDps", legacyOption = "announce25183spell"})
+	local warnCurseOfTongues	= mod:Warning({type = "spell", spellId = 25195, color = 1, optionDefault = "SpellCaster", legacyOption = "announce25195spell"})
 
 	local timerCyclone			= mod:NewTargetTimer(10, 25189, nil, nil, nil, 3)
 	local timerFireWeakness		= mod:NewBuffActiveTimer(45, 25177, nil, "CasterDps", nil, 5, nil, DBM_COMMON_L.DAMAGE_ICON)

@@ -25,8 +25,8 @@ mod:RegisterCombat("combat")
 --start or drops it 0.4 s in; during Prismatic Affliction (2 s) he keeps it (11 of 12 Cyclones, both Prismatic Afflictions).
 --Timing can't tell them apart: one Prismatic Affliction came 23.1 s after a Cyclone. His other casts are instant.
 --Cyclone's effect isn't in the combat log.
-local specWarnLunarRage			= mod:NewSpecialWarningDodge(1306794, nil, nil, nil, 2, 2)
-local specWarnCyclone			= mod:NewSpecialWarningDodge(1289916, nil, nil, nil, 2, 2)
+local warnLunarRage				= mod:Warning({type = "dodge", spellId = 1306794, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1306794dodge"})
+local warnCyclone				= mod:Warning({type = "dodge", spellId = 1289916, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1289916dodge"})
 
 local timerLunarRageCast		= mod:NewCastTimer(5, 1306794, nil, nil, nil, 3)
 local timerLunarRage			= mod:NewBuffActiveTimer(15, 1306794, nil, nil, nil, 3)
@@ -60,8 +60,8 @@ end
 ---@param self DBMMod
 local function checkMinderelCast(self, started)
 	if minderelCast ~= started or (minderelHadTarget and not minderelLostTarget) or not self:AntiSpam(15, 3) then return end
-	specWarnCyclone:Show()
-	specWarnCyclone:Play("watchstep")
+	warnCyclone:Show()
+	warnCyclone:Play("watchstep")
 	local elapsed = GetTime() - started
 	timerCycloneCD:Start(("v%.1f-%.1f"):format(22.2 - elapsed, 25.5 - elapsed))
 end
@@ -89,8 +89,8 @@ end
 
 ---@param self DBMMod
 local function lunarRage(self)
-	specWarnLunarRage:Show()
-	specWarnLunarRage:Play("watchstep")
+	warnLunarRage:Show()
+	warnLunarRage:Play("watchstep")
 end
 
 function mod:OnLimitedCombatStart(delay)

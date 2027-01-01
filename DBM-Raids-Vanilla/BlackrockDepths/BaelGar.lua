@@ -34,11 +34,13 @@ else
 	--]]
 	--NOTE, Figure out how many boulders fall during rockfall for automarking
 	--TODO, auto mark spawns of bael'Gar with https://www.wowhead.com/ptr-2/spell=462966/spawn-of-baelgar ?
-	local warnMoltenFurnaceOver					= mod:NewEndAnnounce(462969, 1, nil, nil, nil, nil, nil, 2)
+	--Regular Warnings
+	local warnMoltenFurnaceOver					= mod:Warning({type = "ends", spellId = 462969, color = 0, voiceVersion = 2, legacyOption = "announce462969ends"})
 
-	local specWarnRockFall						= mod:NewSpecialWarningDodgeCount(463890, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnMoltenFurnace					= mod:NewSpecialWarningMoveTo(462969, nil, nil, nil, 2, 2, nil, nil, "findshelter")
-	local specWarnShatter						= mod:NewSpecialWarningCount(462972, nil, nil, nil, 2, 2, nil, nil, "aesoon")
+	--Special Warnings
+	local warnRockFall						= mod:Warning({type = "dodgecount", spellId = 463890, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn463890dodgecount"})
+	local warnMoltenFurnace					= mod:Warning({type = "moveto", spellId = 462969, color = 2, special = true, voiceVersion = 2, voice = "findshelter", legacyOption = "SpecWarn462969moveto"})
+	local warnShatter						= mod:Warning({type = "count", spellId = 462972, color = 2, special = true, voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn462972count"})
 	--local yellHoneyMarinade					= mod:NewShortYell(438025)
 	--local yellHoneyMarinadeFades				= mod:NewShortFadesYell(438025)
 
@@ -79,20 +81,20 @@ else
 		if spellId == 463890 then
 			self.vb.rockIcon = 1
 			self.vb.RockfallCount = self.vb.RockfallCount + 1
-			specWarnRockFall:Show(self.vb.RockfallCount)
-			specWarnRockFall:Play("watchstep")
+			warnRockFall:Show(self.vb.RockfallCount)
+			warnRockFall:Play("watchstep")
 		elseif spellId == 462969 then
 			self.vb.furnaceCount = self.vb.furnaceCount + 1
-			specWarnMoltenFurnace:Show(BoulderName)
-			specWarnMoltenFurnace:Play("findshelter")
+			warnMoltenFurnace:Show(BoulderName)
+			warnMoltenFurnace:Play("findshelter")
 			--if self.Options.InfoFrame then
 			--	DBM.InfoFrame:SetHeader(DBM_COMMON_L.NOTSAFE)
 			--	DBM.InfoFrame:Show(15, "playergooddebuff", 462971)
 			--end
 		elseif spellId == 462972 then
 			self.vb.shatterCount = self.vb.shatterCount + 1
-			specWarnShatter:Show(self.vb.shatterCount)
-			specWarnShatter:Play("aesoon")
+			warnShatter:Show(self.vb.shatterCount)
+			warnShatter:Play("aesoon")
 		end
 	end
 

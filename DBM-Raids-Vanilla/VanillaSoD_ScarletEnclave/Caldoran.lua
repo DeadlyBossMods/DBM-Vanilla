@@ -35,58 +35,60 @@ else
 
 	-- Not 100% sure about the phases and triggers, but looks health based, not sure about good names and what is phase 2 vs. phase 1.5 maybe?
 	local timerDyingLightCast	= mod:NewStageCountTimer(1230271)
-	local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
-	local warnPhase4Soon		= mod:NewPrePhaseAnnounce(4)
-	local warnPhase2			= mod:NewPhaseAnnounce(2)
-	local warnPhase3			= mod:NewPhaseAnnounce(3)
-	local warnPhase4			= mod:NewPhaseAnnounce(4)
+	local warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase4Soon		= mod:Warning({type = "prestage", spellId = 4, color = 1, legacyOption = "announce4prestage"})
+	local warnPhase2			= mod:Warning({type = "stage", spellId = 2, color = 1, legacyOption = "announce2stage"})
+	local warnPhase3			= mod:Warning({type = "stage", spellId = 3, color = 1, legacyOption = "announce3stage"})
+	local warnPhase4			= mod:Warning({type = "stage", spellId = 4, color = 1, legacyOption = "announce4stage"})
 
 	-- Execution Sentence: Not exactly sure about timer
-	local warnExecutionSentence		= mod:NewTargetNoFilterAnnounce(1229503)
+	local warnExecutionSentence		= mod:Warning({type = "target", spellId = 1229503, color = 2, noFilter = true, legacyOption = "announce1229503target"})
 	local timerExecutionSentence	= mod:NewVarTimer("v117-130", 1229503)
 
 
 	-- Quietus: phase 3 only, somewhat exact timer
 	local timerQuietus = mod:NewVarTimer("v24.5-29", 1231651)
-	local warnQuietus = mod:NewCastAnnounce(1231651)
+	local warnQuietus = mod:Warning({type = "cast", spellId = 1231651, color = 2, legacyOption = "announce1231651cast"})
 
 	-- Blinding Flare
 	local timerFlare = mod:NewVarTimer("v29-34", 1229714)
 	local timerFlareCast = mod:NewCastTimer(1229714)
-	local warnFlare = mod:NewSpecialWarningSpell(1229714, nil, nil, nil, 2, 8, nil, nil, "turnaway")
+	local warnFlare = mod:Warning({type = "spell", spellId = 1229714, color = 2, special = true, voiceVersion = 8, voice = "turnaway", legacyOption = "SpecWarn1229714spell"})
 
 	-- Conflagration: timer seems very random and cast often, nothing for now
-	local warnConflag = mod:NewTargetNoFilterAnnounce(1229272)
+	local warnConflag = mod:Warning({type = "target", spellId = 1229272, color = 2, noFilter = true, legacyOption = "announce1229272target"})
 	local yellConflag = mod:NewYell(1229272)
 
 	-- Shattered Onslaught: only last phase, cast quite often, nothing for now
 
 	-- Wake of Ashes: phase 1 id 1231618, last phase id 1231654
 	local timerWake1 = mod:NewVarTimer("v25-33", 1231618)
-	local warnWake1 = mod:NewCastAnnounce(1231618)
+	local warnWake1 = mod:Warning({type = "cast", spellId = 1231618, color = 2, legacyOption = "announce1231618cast"})
 	local timerWake2 = mod:NewVarTimer("v19-22", 1231654)
-	local warnWake2 = mod:NewCastAnnounce(1231654)
+	local warnWake2 = mod:Warning({type = "cast", spellId = 1231654, color = 2, legacyOption = "announce1231654cast"})
 
 	-- Reclamation: Rare, not sure about trigger, seems to be every ~2 minutes but +/- 10 sec
-	local warnReclamation = mod:NewCastAnnounce(1229236)
+	local warnReclamation = mod:Warning({type = "cast", spellId = 1229236, color = 2, legacyOption = "announce1229236cast"})
 
 	-- Cessation: rare, not sure about importance
-	local warnCessation = mod:NewCastAnnounce(1230697)
+	local warnCessation = mod:Warning({type = "cast", spellId = 1230697, color = 2, legacyOption = "announce1230697cast"})
 
 	-- Righteous Flame: cast by adds and interruptible
-	local specWarnFlame	= mod:NewSpecialWarningInterrupt(1234347, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local castNpFlame	= mod:NewCastNPTimer(castTime(1234347), 1234347)
+	local warnFlame		= mod:Warning({type = "interrupt", spellId = 1229226, color = 1, special = true, voiceVersion = 2, voice = "kickcast"})
+	local castNpFlame	= mod:NewCastNPTimer(castTime(1229226), 1229226)
 
-	local specWarnDevotedOffering	= mod:NewSpecialWarningInterrupt(1229114, nil, nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnDevotedOffering		= mod:Warning({type = "interrupt", spellId = 1229114, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn1229114interrupt"})
 	local castNpDevotedOffering		= mod:NewCastNPTimer(castTime(1229114), 1229114)
 
 	-- Judge Unworthy: cast by boss (rare, later phases only) and interruptible
-	local specWarnJudge	= mod:NewSpecialWarningInterrupt(1234347, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local castNpJudge	= mod:NewCastNPTimer(castTime(1234347), 1234347)
+	local warnJudge		= mod:Warning({type = "interrupt", spellId = 1230908, color = 1, special = true, voiceVersion = 2, voice = "kickcast"})
+	local castNpJudge	= mod:NewCastNPTimer(castTime(1230908), 1230908)
 
 	-- Ghosts in last phase, they just follow a player around, no good detection except when they hit players
-	local warnGhost			= mod:NewTargetNoFilterAnnounce(1222773) -- Generic "Ghost" spell with no further description or tooltip
-	local specWarnGhostYou	= mod:NewSpecialWarningMove(1222773, nil, nil, nil, 1, 2, nil, nil, "runaway")
+	--Regular Warnings
+	local warnGhost			= mod:Warning({type = "target", spellId = 1222773, color = 2, noFilter = true, legacyOption = "announce1222773target"}) -- Generic "Ghost" spell with no further description or tooltip
+	--Special Warnings
+	local warnGhostYou		= mod:Warning({type = "move", spellId = 1222773, color = 1, special = true, voiceVersion = 2, voice = "runaway", legacyOption = "SpecWarn1222773move"})
 
 	local berserkTimer = mod:NewBerserkTimer(360)
 
@@ -114,14 +116,14 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(1229226) then
 			if self:CheckInterruptFilter(args.sourceGUID, true, true) then -- 1 sec cast, you're not gonna interrupt it unless you are targeting it
-				specWarnFlame:Show(args.sourceName)
-				specWarnFlame:Play("kickcast")
+				warnFlame:Show(args.sourceName)
+				warnFlame:Play("kickcast")
 			end
 			castNpFlame:Start(args.sourceGUID)
 		elseif args:IsSpell(1230908) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnJudge:Show(args.sourceName)
-				specWarnJudge:Play("kickcast")
+				warnJudge:Show(args.sourceName)
+				warnJudge:Play("kickcast")
 			end
 			castNpJudge:Start(args.sourceGUID)
 		elseif args:IsSpell(1229114) then
@@ -131,8 +133,8 @@ else
 			local interruptFilterTarget = self:CheckInterruptFilter(args.sourceGUID, true, false)
 			local interruptFilter = self:CheckInterruptFilter(args.sourceGUID, false, false)
 			if interruptFilter and (interruptFilterTarget or self:AntiSpam(20, "Interrupt")) then
-				specWarnDevotedOffering:Show(args.sourceName)
-				specWarnDevotedOffering:Play("kickcast")
+				warnDevotedOffering:Show(args.sourceName)
+				warnDevotedOffering:Play("kickcast")
 			end
 			castNpDevotedOffering:Start(args.sourceGUID)
 		elseif args:IsSpell(1229714) then
@@ -193,8 +195,8 @@ else
 				warnGhost:Show(dstName)
 			end
 			if dstGuid == UnitGUID("player") and self:AntiSpam(5, "GhostYou") then
-				specWarnGhostYou:Show()
-				specWarnGhostYou:Play("runaway")
+				warnGhostYou:Show()
+				warnGhostYou:Play("runaway")
 			end
 		end
 	end

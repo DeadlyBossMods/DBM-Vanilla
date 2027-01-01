@@ -25,10 +25,10 @@ else
 	)
 
 	--Change aqua shell to carefly knockback warning after confirming mechanic/spellId
-	local warnCrunchArmor			= mod:NewStackAnnounce(407095, 2, nil, "Tank|Healer")
-	local warningTripleChomp		= mod:NewSpellAnnounce(407077, 2, nil, "Tank|Healer")
-	local warningAquaShell			= mod:NewCountAnnounce(414370, 2)--Aqua Shell cracking/exploding
-	local warningExposed			= mod:NewTargetNoFilterAnnounce(407025, 2)
+	local warnCrunchArmor			= mod:Warning({type = "stack", spellId = 407095, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce407095stack"})
+	local warningTripleChomp		= mod:Warning({type = "spell", spellId = 407077, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce407077spell"})
+	local warningAquaShell			= mod:Warning({type = "count", spellId = 414370, color = 1, legacyOption = "announce414370count"})--Aqua Shell cracking/exploding
+	local warningExposed			= mod:Warning({type = "target", spellId = 407025, color = 1, noFilter = true, legacyOption = "announce407025target"})
 
 	local timerCrunchArmorCD		= mod:NewCDTimer(7, 407095, nil, "Tank|Healer", nil, 5)
 	local timerTripleChompCD		= mod:NewCDTimer(11, 407077, nil, "Tank|Healer", nil, 5)

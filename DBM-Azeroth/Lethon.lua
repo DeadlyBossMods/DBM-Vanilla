@@ -24,9 +24,11 @@ else
 		"SPELL_AURA_APPLIED_DOSE 24818"
 	)
 
-	local warnNoxiousBreath			= mod:NewStackAnnounce(24818, 2, nil, "Tank", 2)
-	local specWarnDrainSoul			= mod:NewSpecialWarningAdds(24811, "Dps", nil, nil, 2, 2, nil, nil, "killmob")
-	local specWarnSleepingFog		= mod:NewSpecialWarningDodge(24814, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Regular Warnings
+	local warnNoxiousBreath			= mod:Warning({type = "stack", spellId = 24818, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce24818stack2"})
+	--Special Warnings
+	local warnDrainSoul			= mod:Warning({type = "adds", spellId = 24811, color = 2, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn24811adds"})
+	local warnSleepingFog		= mod:Warning({type = "dodge", spellId = 24814, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn24814dodge"})
 
 	local timerNoxiousBreathCD		= mod:NewVarTimer("v9.6-11.5", 24818, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerSleepingFogCD		= mod:NewVarTimer("v60.0-61.5", 24814, nil, nil, nil, 3)
@@ -42,12 +44,12 @@ else
 		if args:IsSpell(24818) then
 			timerNoxiousBreathCD:Start()
 		elseif args:IsSpell(24811) then
-			specWarnDrainSoul:Show()
-			specWarnDrainSoul:Play("killmob")
+			warnDrainSoul:Show()
+			warnDrainSoul:Play("killmob")
 		elseif args:IsSpell(24813, 24814) then
 			if self:AntiSpam(600, "SpecWarnFog") then -- It's more active than inactive, only warn for the initial one
-				specWarnSleepingFog:Show()
-				specWarnSleepingFog:Play("watchstep")
+				warnSleepingFog:Show()
+				warnSleepingFog:Play("watchstep")
 			end
 			timerSleepingFogCD:Start()
 		end

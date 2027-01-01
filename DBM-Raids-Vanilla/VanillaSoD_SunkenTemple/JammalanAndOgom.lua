@@ -32,22 +32,24 @@ else
 	 or (ability.id = 437847 or ability.id = 437930) and type = "cast"
 	 or (target.id = 218721 or target.id = 218718) and type = "death"
 	--]]
-	local warnPhase2					= mod:NewPhaseAnnounce(2, 2, nil, nil, nil, nil, nil, 2)
-	local warnHolyFire					= mod:NewTargetNoFilterAnnounce(437809, 2, nil, "RemoveMagic")
-	local warnMortalLash				= mod:NewTargetNoFilterAnnounce(437847, 2, nil, "Healer|Tank")
-	local warnAgonizingWeakness			= mod:NewSpellAnnounce(437868, 3)
-	local warnShadowSermonPain			= mod:NewTargetNoFilterAnnounce(437927, 2, nil, "RemoveMagic")
-	local warnPowerWordShield			= mod:NewTargetNoFilterAnnounce(437930, 2)
-	local warnHammersOfJustice			= mod:NewCastAnnounce(437915, 3, 4)
-	local warnConsecration				= mod:NewSpellAnnounce(437884, 3)
-	local warnDivineStorm				= mod:NewCastAnnounce(437920, 3, 1.5)
+	--Regular Warnings
+	local warnPhase2					= mod:Warning({type = "stage", spellId = 2, color = 1, voiceVersion = 2, legacyOption = "announce2stage"})
+	local warnHolyFire					= mod:Warning({type = "target", spellId = 437809, color = 1, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce437809target"})
+	local warnMortalLash				= mod:Warning({type = "target", spellId = 437847, color = 1, optionDefault = "Healer|Tank", noFilter = true, legacyOption = "announce437847target"})
+	local warnAgonizingWeakness			= mod:Warning({type = "spell", spellId = 437868, color = 2, legacyOption = "announce437868spell"})
+	local warnShadowSermonPain			= mod:Warning({type = "target", spellId = 437927, color = 1, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce437927target"})
+	local warnPowerWordShield			= mod:Warning({type = "target", spellId = 437930, color = 1, noFilter = true, legacyOption = "announce437930target"})
+	local warnHammersOfJustice			= mod:Warning({type = "cast", spellId = 437915, color = 2, castTime = 4, legacyOption = "announce437915cast"})
+	local warnConsecration				= mod:Warning({type = "spell", spellId = 437884, color = 2, legacyOption = "announce437884spell"})
+	local warnDivineStorm				= mod:Warning({type = "cast", spellId = 437920, color = 2, castTime = 1.5, legacyOption = "announce437920cast"})
 
-	local specWarnSmite					= mod:NewSpecialWarningInterrupt(437805, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnHolyNova				= mod:NewSpecialWarningDodge(437817, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnPsychicScream			= mod:NewSpecialWarningSpell(437928, nil, nil, nil, 2, 2, nil, nil, "fearsoon")
-	local specWarnMassPenance			= mod:NewSpecialWarningDodge(437921, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnGTFO					= mod:NewSpecialWarningGTFO(437884, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-	local specWarnPowerWordShieldPurge	= mod:NewSpecialWarningDispel(437930, "MagicDispeller", nil, nil, 1, 2, nil, nil, "dispelboss")
+	--Special Warnings
+	local warnSmite					= mod:Warning({type = "interrupt", spellId = 437805, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn437805interrupt"})
+	local warnHolyNova				= mod:Warning({type = "dodge", spellId = 437817, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn437817dodge"})
+	local warnPsychicScream			= mod:Warning({type = "spell", spellId = 437928, color = 2, special = true, voiceVersion = 2, voice = "fearsoon", legacyOption = "SpecWarn437928spell"})
+	local warnMassPenance			= mod:Warning({type = "dodge", spellId = 437921, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn437921dodge"})
+	local warnGTFO					= mod:Warning({type = "gtfo", spellId = 437884, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn437884gtfo"})
+	local warnPowerWordShieldPurge	= mod:Warning({type = "dispel", spellId = 437930, color = 1, special = true, optionDefault = "MagicDispeller", voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn437930dispel"})
 
 	local timerHolyFireCD				= mod:NewCDTimer(13.3, 437809, nil, nil, nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerHolyNovaCD				= mod:NewCDTimer(14.8, 437817, nil, nil, nil, 3)
@@ -85,15 +87,15 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(437805) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnSmite:Show(args.sourceName)
-				specWarnSmite:Play("kickcast")
+				warnSmite:Show(args.sourceName)
+				warnSmite:Play("kickcast")
 			end
 		elseif args:IsSpell(437868) then
 			warnAgonizingWeakness:Show()
 			timerAgonizingWeaknessCD:Start()
 		elseif args:IsSpell(437817) then
-			specWarnHolyNova:Show()
-			specWarnHolyNova:Play("watchstep")
+			warnHolyNova:Show()
+			warnHolyNova:Play("watchstep")
 			timerHolyNovaCD:Start()
 		elseif args:IsSpell(437995, 437951) then -- "Draining..."" or "Eating...""
 			self:SetStage(2)
@@ -121,12 +123,12 @@ else
 				timerDivineStorm:Start(17.4) -- Seems to be correlated to Consecration in general
 			end
 		elseif args:IsSpell(437928) then
-			specWarnPsychicScream:Show()
-			specWarnPsychicScream:Play("fearsoon")
+			warnPsychicScream:Show()
+			warnPsychicScream:Play("fearsoon")
 			timerPsychicScreamCD:Start()
 		elseif args:IsSpell(437921) then
-			specWarnMassPenance:Show()
-			specWarnMassPenance:Play("watchstep")
+			warnMassPenance:Show()
+			warnMassPenance:Play("watchstep")
 			timerMassPenanceCD:Start()
 		elseif args:IsSpell(437809) then
 			timerHolyFireCD:Start()
@@ -164,11 +166,11 @@ else
 		elseif args.spellId == 437927 then
 			warnShadowSermonPain:PreciseShow(10, args.destName)
 		elseif args.spellId == 437930 then
-			if not self.Options[specWarnPowerWordShieldPurge.option] then
+			if not self.Options[warnPowerWordShieldPurge.option] then
 				warnPowerWordShield:Show(args.destName)
 			end
-			specWarnPowerWordShieldPurge:Show(args.destName)
-			specWarnPowerWordShieldPurge:Play("dispelboss")
+			warnPowerWordShieldPurge:Show(args.destName)
+			warnPowerWordShieldPurge:Play("dispelboss")
 		end
 	end
 
@@ -185,8 +187,8 @@ else
 
 	function mod:SPELL_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 437887 and destGUID == UnitGUID("player") and self:AntiSpam(4, 1) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_MISSED = mod.SPELL_DAMAGE

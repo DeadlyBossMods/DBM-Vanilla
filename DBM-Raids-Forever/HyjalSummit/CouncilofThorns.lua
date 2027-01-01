@@ -21,7 +21,7 @@ mod:AddAuraSoundOption(1289130, true, 1289130, 1, 2, "watchfeet", 8, 0)--Hurrica
 --6.0-6.1 s after the pull, Tiger's Fury 15.7-15.9 s after that, all of it every 70.0-70.5 s (2 long pulls, 5 casts). So it runs on
 --time from the pull; the warning comes up to 0.6 s after the cast, while the buff lasts 30 s.
 --Lady Starsong's Moonfire (1280468, magic, ~9 s) is an instant on a random player, 15.4-20.7 s apart: nothing for a dispel warning.
-local specWarnTigersFury		= mod:NewSpecialWarningDispel(1289238, "RemoveEnrage", nil, nil, 1, 2, nil, nil, "enrage")
+local warnTigersFury			= mod:Warning({type = "dispel", spellId = 1289238, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 2, voice = "enrage", legacyOption = "SpecWarn1289238dispel"})
 
 local timerTigersFuryCD			= mod:NewCDCountTimer(70.3, 1289238, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
 
@@ -30,8 +30,8 @@ mod.vb.furyCount = 0
 ---@param self DBMMod
 local function tigersFury(self)
 	self.vb.furyCount = self.vb.furyCount + 1
-	specWarnTigersFury:Show(L.Baelin)
-	specWarnTigersFury:Play("enrage")
+	warnTigersFury:Show(L.Baelin)
+	warnTigersFury:Play("enrage")
 	timerTigersFuryCD:Start(70.3, self.vb.furyCount + 1)
 	self:Schedule(70.3, tigersFury, self)
 end

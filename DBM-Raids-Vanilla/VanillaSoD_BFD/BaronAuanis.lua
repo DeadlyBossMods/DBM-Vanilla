@@ -24,9 +24,11 @@ else
 
 	--NOTE: depth charge might reset to 14.4 on boss gaining bubble beam
 	--ability.id = 404806 and type = "cast" or ability.id = 413664 and (type = "applybuff" or type = "removebuff")
-	local warningDepthCharge		= mod:NewTargetNoFilterAnnounce(404806, 4)
+	--Regular Warnings
+	local warningDepthCharge		= mod:Warning({type = "target", spellId = 404806, color = 3, noFilter = true, legacyOption = "announce404806target"})
 
-	local specWarnDepthCharge		= mod:NewSpecialWarningMoveTo(404806, nil, nil, nil, 3, 2, nil, nil, "bombyou")
+	--Special Warnings
+	local warnDepthCharge		= mod:Warning({type = "moveto", spellId = 404806, color = 3, special = true, voiceVersion = 2, voice = "bombyou", legacyOption = "SpecWarn404806moveto"})
 	local yellDepthCharge			= mod:NewYell(404806)
 	local yellDepthChargeFades		= mod:NewShortFadesYell(404806)
 
@@ -45,8 +47,8 @@ else
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(404806) and args:IsDestTypePlayer() then
 			if args:IsPlayer() then
-				specWarnDepthCharge:Show(L.Water)
-				specWarnDepthCharge:Play("bombyou")
+				warnDepthCharge:Show(L.Water)
+				warnDepthCharge:Play("bombyou")
 				yellDepthCharge:Yell()
 				yellDepthChargeFades:Countdown(8)
 			else

@@ -26,13 +26,13 @@ else
 
 	-- Blades of Light: Dodge this
 	local timerBlades		= mod:NewCDNPTimer(27, 1231264)
-	local specWarnBlades	= mod:NewSpecialWarningDodge(1231264, false, nil, 2, 4, 2, nil, nil, "watchfeet")
+	local warnBlades	= mod:Warning({type = "dodge", spellId = 1231264, color = 4, special = true, optionDefault = false, optionVersion = 2, voiceVersion = 2, voice = "watchfeet", legacyOption = "SpecWarn1231264dodge2"})
 
 	-- Divine Avatar, why does this have two spell IDs?
-	local warnAvatar = mod:NewSpellAnnounce(1236306)
+	local warnAvatar = mod:Warning({type = "spell", spellId = 1236306, color = 1, legacyOption = "announce1236306spell"})
 
 	-- Peeled Secrets, interrupt this
-	local specWarnSecrets = mod:NewSpecialWarningInterrupt(1231095, true, nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnSecrets = mod:Warning({type = "interrupt", spellId = 1231095, color = 1, special = true, optionDefault = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn1231095interrupt"})
 
 	-- Volcanic unrest, seems hard to avoid but is avoidable (by hugging the wall in certain spots)
 	mod:NewGtfo{antiSpam = 10, spell = 1236157, spellDamage = 1236157, spellPeriodicDamage = 1236157}
@@ -40,13 +40,13 @@ else
 	local berserkTimer = mod:NewBerserkTimer(600)
 
 	-- Whirlwind
-	local specialWarningWWSoon = mod:NewSpecialWarningSoon(1231312, "Melee", nil, nil, 2, 2, nil, nil, "watchstep")
+	local specialWarningWWSoon = mod:Warning({type = "soon", spellId = 1231312, color = 2, special = true, optionDefault = "Melee", voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1231312soon"})
 
 	-- Slow
 	local timerSlow = mod:NewCDNPTimer(30, 1236220) -- 30 to 50 seconds :/
 
 	-- Tank debuff
-	local specWarnRendFlesh = mod:NewSpecialWarningStack(1236125, nil, 2, nil, nil, 1, 6, nil, nil, "stackhigh")
+	local warnRendFlesh = mod:Warning({type = "stackyou", spellId = 1236125, color = 1, special = true, stacks = 2, voiceVersion = 6, voice = "stackhigh", legacyOption = "SpecWarn1236125stack"})
 
 
 	mod:AddInfoFrameOption()
@@ -85,12 +85,12 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(1231264) then
 			timerBlades:Start(nil, args.sourceGUID)
-			specWarnBlades:Show()
-			specWarnBlades:Play("watchfeet")
+			warnBlades:Show()
+			warnBlades:Play("watchfeet")
 		elseif args:IsSpell(1231095) then
 			if self:CheckInterruptFilter(args.sourceGUID, nil, true) then
-				specWarnSecrets:Show(args.sourceName)
-				specWarnSecrets:Play("kickcast")
+				warnSecrets:Show(args.sourceName)
+				warnSecrets:Play("kickcast")
 			end
 		end
 	end
@@ -106,8 +106,8 @@ else
 	function mod:SPELL_AURA_APPLIED_DOSE(args)
 		if args:IsSpell(1236125) and args:IsPlayer() then
 			if args.amount >= 2 then
-				specWarnRendFlesh:Show(args.amount)
-				specWarnRendFlesh:Play("stackhigh")
+				warnRendFlesh:Show(args.amount)
+				warnRendFlesh:Play("stackhigh")
 			end
 		end
 	end

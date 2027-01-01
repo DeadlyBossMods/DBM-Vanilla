@@ -35,16 +35,18 @@ else
 	--]]
 	--NOTE: https://www.wowhead.com/classic/spell=445545/dream-awakening not logged
 	--218606
-	local warnLethargicPoison			= mod:NewTargetNoFilterAnnounce(437390, 3, nil, "RemovePoison")
-	local warnThrash					= mod:NewSpellAnnounce(3391, 4, nil, "Tank|Healer")
+	--Regular Warnings
+	local warnLethargicPoison			= mod:Warning({type = "target", spellId = 437390, color = 2, optionDefault = "RemovePoison", noFilter = true, legacyOption = "announce437390target"})
+	local warnThrash					= mod:Warning({type = "spell", spellId = 3391, color = 3, optionDefault = "Tank|Healer", legacyOption = "announce3391spell"})
 
-	local specWarnCorrosiveBreath		= mod:NewSpecialWarningDefensive(437353, nil, nil, nil, 1, 2, nil, nil, "defensive")
-	local specWarnCorrosiveBreathTaunt	= mod:NewSpecialWarningTaunt(437353, nil, nil, nil, 1, 2, nil, nil, "tauntboss")
-	local specWarnBellowingRoar			= mod:NewSpecialWarningInterruptCount(445498, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnWakingNightmare		= mod:NewSpecialWarningMoveTo(437398, nil, nil, nil, 3)
-	local specWarnDeepSlumber			= mod:NewSpecialWarningDodgeCount(437301, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnLethargicPoisonAdd	= mod:NewSpecialWarningInterruptCount(437425, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnGTFO					= mod:NewSpecialWarningGTFO(445575, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnCorrosiveBreath		= mod:Warning({type = "defensive", spellId = 437353, color = 1, special = true, voiceVersion = 2, voice = "defensive", legacyOption = "SpecWarn437353defensive"})
+	local warnCorrosiveBreathTaunt	= mod:Warning({type = "taunt", spellId = 437353, color = 1, special = true, voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn437353taunt"})
+	local warnBellowingRoar			= mod:Warning({type = "interruptcount", spellId = 445498, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn445498interruptcount"})
+	local warnWakingNightmare		= mod:Warning({type = "moveto", spellId = 437398, color = 3, special = true, legacyOption = "SpecWarn437398moveto"})
+	local warnDeepSlumber			= mod:Warning({type = "dodgecount", spellId = 437301, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn437301dodgecount"})
+	local warnLethargicPoisonAdd	= mod:Warning({type = "interruptcount", spellId = 437425, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn437425interruptcount"})
+	local warnGTFO					= mod:Warning({type = "gtfo", spellId = 445575, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn445575gtfo"})
 
 	--local timerThrashCD				= mod:NewCDTimer(16.1, 3391, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)--16-49, seems to be filler GCD of boss so used in spell gaps
 	local timerCorrosiveBreathCD		= mod:NewCDTimer(19.1, 437353, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)--19.1 except when spell queued
@@ -80,25 +82,25 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(437353) then
 			if self:IsTanking("player", nil, nil, nil, args.sourceGUID) then
-				specWarnCorrosiveBreath:Show()
-				specWarnCorrosiveBreath:Play("defensive")
+				warnCorrosiveBreath:Show()
+				warnCorrosiveBreath:Play("defensive")
 			end
 			timerCorrosiveBreathCD:Start()
 		elseif args:IsSpell(437301) then
 			self.vb.slumberCount = self.vb.slumberCount + 1
-			specWarnDeepSlumber:Show(self.vb.slumberCount)
-			specWarnDeepSlumber:Play("watchstep")
+			warnDeepSlumber:Show(self.vb.slumberCount)
+			warnDeepSlumber:Play("watchstep")
 			timerDeepSlumberCD:Start(nil, self.vb.slumberCount+1)
 		elseif args:IsSpell(437390) then--Boss Version
 			timerLethargicPoisonCD:Start()
 		elseif args:IsSpell(445498) then
 			self.vb.roarCount = self.vb.roarCount + 1
-			specWarnBellowingRoar:Show(args.sourceName, self.vb.roarCount)
-			specWarnBellowingRoar:Play("kickcast")
+			warnBellowingRoar:Show(args.sourceName, self.vb.roarCount)
+			warnBellowingRoar:Play("kickcast")
 			timerBellowingRoarCD:Start(nil, self.vb.roarCount+1)
 		elseif args:IsSpell(437398) then
 			self.vb.nightmareCount = self.vb.nightmareCount + 1
-			specWarnWakingNightmare:Show(slumberName)
+			warnWakingNightmare:Show(slumberName)
 			timerWakingNightmareCD:Start(nil, self.vb.nightmareCount+1)
 		elseif args:IsSpell(437425) then
 			if not castsPerGUID[args.sourceGUID] then--Shouldn't happen, but just in case
@@ -111,11 +113,11 @@ else
 			castsPerGUID[args.sourceGUID] = castsPerGUID[args.sourceGUID] + 1
 			local count = castsPerGUID[args.sourceGUID]
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then--Count interrupt, so cooldown is not checked
-				specWarnLethargicPoisonAdd:Show(args.sourceName, count)
+				warnLethargicPoisonAdd:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnLethargicPoisonAdd:Play("kick"..count.."r")
+					warnLethargicPoisonAdd:Play("kick"..count.."r")
 				else
-					specWarnLethargicPoisonAdd:Play("kickcast")
+					warnLethargicPoisonAdd:Play("kickcast")
 				end
 			end
 		elseif args:IsSpell(437410) then
@@ -170,8 +172,8 @@ else
 		if args:IsSpell(437353) and not args:IsPlayer() then
 			local uId = DBM:GetRaidUnitId(args.destName, true)
 			if self:IsTanking(uId, nil, nil, true, args.sourceGUID) then
-				specWarnCorrosiveBreathTaunt:Show(args.destName)
-				specWarnCorrosiveBreathTaunt:Play("tauntboss")
+				warnCorrosiveBreathTaunt:Show(args.destName)
+				warnCorrosiveBreathTaunt:Play("tauntboss")
 			end
 		elseif args:IsSpell(437390, 437425) then
 			warnLethargicPoison:PreciseShow(4, args.destName)
@@ -181,8 +183,8 @@ else
 
 	function mod:SPELL_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 445575 and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_MISSED = mod.SPELL_DAMAGE

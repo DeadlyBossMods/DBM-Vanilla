@@ -15,10 +15,12 @@ mod:RegisterCombat("combat")
 --Roots 3.0 s (magic, on 5 players). A finished cast is recognized by its length: Wild Slash times the next one (18.2-21.9 start to
 --start), Roots tells magic dispellers to dispel, Heaven's Wrath gets a silent warning. Who has which debuff can't be seen, so only
 --the aura sounds (played by the client) are personal.
-local warnRoots					= mod:NewCountAnnounce(1250381, 3)
-local warnHeavensWrath			= mod:NewCountAnnounce(1250387, 3, nil, nil, nil, nil, nil, true)
-local specWarnForceOfNature		= mod:NewSpecialWarningSwitchCount(1250316, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
-local specWarnRootsDispel		= mod:NewSpecialWarningDispel(1250381, "RemoveMagic", nil, nil, 1, 2, nil, nil, "helpdispel")
+--Regular Warnings
+local warnRoots					= mod:Warning({type = "count", spellId = 1250381, color = 2, legacyOption = "announce1250381count"})
+local warnHeavensWrath			= mod:Warning({type = "count", spellId = 1250387, color = 2, sound = false, legacyOption = "announce1250387count"})
+--Special Warnings
+local warnForceOfNature		= mod:Warning({type = "switchcount", spellId = 1250316, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn1250316switchcount"})
+local warnRootsDispel		= mod:Warning({type = "dispel", spellId = 1250381, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "helpdispel", legacyOption = "SpecWarn1250381dispel"})
 
 local timerForceOfNatureCD		= mod:NewCDCountTimer(60.7, 1250316, nil, nil, nil, 1)
 local timerRootsCD				= mod:NewCDCountTimer(25.6, 1250381, nil, nil, nil, 3)
@@ -46,8 +48,8 @@ local forceOfNatureFallback
 local function forceOfNature(self)
 	self.vb.natureCount = self.vb.natureCount + 1
 	local count = self.vb.natureCount
-	specWarnForceOfNature:Show(count)
-	specWarnForceOfNature:Play("killmob")
+	warnForceOfNature:Show(count)
+	warnForceOfNature:Play("killmob")
 	self:Unschedule(roots)
 	self:Unschedule(forceOfNatureFallback)
 	timerRootsCD:Stop()
@@ -110,8 +112,8 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 	local castTime = GetTime() - castStart
 	castStart = nil
 	if castTime > 2.5 and castTime < 3.5 and self:AntiSpam(5, 2) then--Entangling Roots
-		specWarnRootsDispel:Show(DBM_COMMON_L.ALLIES)
-		specWarnRootsDispel:Play("helpdispel")
+		warnRootsDispel:Show(DBM_COMMON_L.ALLIES)
+		warnRootsDispel:Play("helpdispel")
 	elseif castTime > 1.5 and castTime < 2.5 and self:AntiSpam(5, 4) then--Heaven's Wrath
 		warnHeavensWrath:Show(self.vb.natureCount)
 	elseif castTime > 0.5 and castTime < 1.5 and self:AntiSpam(5, 3) then--Wild Slash

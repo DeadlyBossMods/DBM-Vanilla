@@ -15,7 +15,7 @@ mod:RegisterCombat("combat")
 --ground (no player target, also not in the combat log); the boulder rolls through 1-2 players 3.1-3.6 s after the start.
 --His other cast, Avalanche Wave (4.0 s), keeps the tank targeted until it ends. Astraea has no cast bars, only instants
 --and a channel, so a skull-level rage unit's cast start followed by a target loss is Boulder Toss (6 of 6 in the log).
-local specWarnBoulderToss		= mod:NewSpecialWarningDodge(1291080, nil, nil, nil, 2, 2)
+local warnBoulderToss			= mod:Warning({type = "dodge", spellId = 1291080, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1291080dodge"})
 
 --Not sure what to do with all these debuffs yet so commented til priorities and sounds chosen
 --mod:AddAuraSoundOption(1291147, true, 1291147, 1, 1, "runout", 2, 0)--Phase Rend
@@ -58,7 +58,7 @@ end
 
 function mod:UNIT_TARGET_UNFILTERED(uId)
 	if castStart and GetTime() - castStart < 0.3 and isBasaltus(uId) and not UnitExists(uId .. "target") and self:AntiSpam(5, 1) then
-		specWarnBoulderToss:Show()
-		specWarnBoulderToss:Play("watchstep")
+		warnBoulderToss:Show()
+		warnBoulderToss:Play("watchstep")
 	end
 end

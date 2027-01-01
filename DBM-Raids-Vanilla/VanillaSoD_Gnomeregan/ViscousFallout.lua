@@ -31,12 +31,14 @@ else
 	 or (ability.id = 434434) and type = "cast"
 	 or (source.type = "NPC" and source.firstSeen = timestamp) or (target.type = "NPC" and target.firstSeen = timestamp)
 	--]]
-	local warnSummonIrradiatedGoo		= mod:NewSpellAnnounce(434358, 3)
-	local warnSludge					= mod:NewSpellAnnounce(434434, 2)
-	local warnRadiationBurn				= mod:NewSpellAnnounce(433546, 4)--Cast got off
+	--Regular Warnings
+	local warnSummonIrradiatedGoo		= mod:Warning({type = "spell", spellId = 434358, color = 2, legacyOption = "announce434358spell"})
+	local warnSludge					= mod:Warning({type = "spell", spellId = 434434, color = 1, legacyOption = "announce434434spell"})
+	local warnRadiationBurn				= mod:Warning({type = "spell", spellId = 433546, color = 3, legacyOption = "announce433546spell"})--Cast got off
 
-	local specWarnRadiationBurn			= mod:NewSpecialWarningInterruptCount(433546, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnGTFO					= mod:NewSpecialWarningGTFO(434433, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnRadiationBurnInterruptCount			= mod:Warning({type = "interruptcount", spellId = 433546, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn433546interruptcount"})
+	local warnGTFO					= mod:Warning({type = "gtfo", spellId = 434433, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn434433gtfo"})
 
 	local timerSummonIrradiatedGooCD	= mod:NewCDTimer(63, 434358, nil, nil, nil, 1)
 	local timerSludgeCD					= mod:NewCDTimer(16, 434434, nil, nil, nil, 3)
@@ -64,11 +66,11 @@ else
 			castsPerGUID[args.sourceGUID] = castsPerGUID[args.sourceGUID] + 1
 			local count = castsPerGUID[args.sourceGUID]
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then
-				specWarnRadiationBurn:Show(args.sourceName, count)
+				warnRadiationBurnInterruptCount:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnRadiationBurn:Play("kick"..count.."r")
+					warnRadiationBurnInterruptCount:Play("kick"..count.."r")
 				else
-					specWarnRadiationBurn:Play("kickcast")
+					warnRadiationBurnInterruptCount:Play("kickcast")
 				end
 			end
 		end
@@ -94,8 +96,8 @@ else
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 434433 and destGUID == UnitGUID("player") and self:AntiSpam(3, 1) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

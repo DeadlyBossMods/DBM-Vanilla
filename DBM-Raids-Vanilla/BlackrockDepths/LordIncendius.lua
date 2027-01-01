@@ -32,12 +32,14 @@ else
 	--TODO, add total for auto marking
 	--TODO, possibly calculate cast time for https://www.wowhead.com/ptr-2/spell=463471/blaze and add cast bar or cast nameplate prio bar
 	--TODO, possibly non emphasized warning for https://www.wowhead.com/ptr-2/spell=463500/blowback target that announces to tanks and healers
-	local warnConsumptiveFlames					= mod:NewTargetNoFilterAnnounce(463503, 3, nil, "Healer")
+	--Regular Warnings
+	local warnConsumptiveFlames					= mod:Warning({type = "target", spellId = 463503, color = 2, optionDefault = "Healer", noFilter = true, legacyOption = "announce463503target"})
 
-	local specWarnSummonFlameGeyser				= mod:NewSpecialWarningSwitchCount(463486, "Dps", nil, nil, 1, 2, nil, nil, "killmob")
-	local specWarnScorchingWind					= mod:NewSpecialWarningCount(463495, nil, nil, nil, 2, 13, nil, nil, "pushbackincoming")
-	local specWarnDyingFlare					= mod:NewSpecialWarningSoak(463472, nil, nil, nil, 2, 2, nil, nil, "helpsoak")
-	local specWarnGTFO							= mod:NewSpecialWarningGTFO(463492, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnSummonFlameGeyser				= mod:Warning({type = "switchcount", spellId = 463486, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn463486switchcount"})
+	local warnScorchingWind					= mod:Warning({type = "count", spellId = 463495, color = 2, special = true, voiceVersion = 13, voice = "pushbackincoming", legacyOption = "SpecWarn463495count"})
+	local warnDyingFlare					= mod:Warning({type = "soak", spellId = 463472, color = 2, special = true, voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn463472soak"})
+	local warnGTFO							= mod:Warning({type = "gtfo", spellId = 463492, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn463492gtfo"})
 
 	local timerConsumptiveFlamesCD				= mod:NewCDCountTimer(30, 463503, nil, nil, nil, 3, nil, DBM_COMMON_L.HEALER_ICON)
 	local timerSummonFlameGeyserCD				= mod:NewCDCountTimer(60, 463486, nil, nil, nil, 1, nil, DBM_COMMON_L.DAMAGE_ICON)
@@ -75,20 +77,20 @@ else
 		elseif spellId == 463486 then
 			self.vb.SummonFlameGeyserCount = self.vb.SummonFlameGeyserCount + 1
 			self.vb.addIcon = 8
-			specWarnSummonFlameGeyser:Show(self.vb.SummonFlameGeyserCount)
-			specWarnSummonFlameGeyser:Play("killmob")
+			warnSummonFlameGeyser:Show(self.vb.SummonFlameGeyserCount)
+			warnSummonFlameGeyser:Play("killmob")
 			timerSummonFlameGeyserCD:Start(self.vb.SummonFlameGeyserCount == 1 and 40 or 60, self.vb.SummonFlameGeyserCount+1)
 		elseif spellId == 463472 then
 			if self:AntiSpam(2.5, 1) then
-				specWarnDyingFlare:Show()
-				specWarnDyingFlare:Play("helpsoak")
+				warnDyingFlare:Show()
+				warnDyingFlare:Play("helpsoak")
 			end
 			timerDyingFlare:Start(nil, args.sourceGUID)
 		elseif spellId == 463495 then
 			self.vb.scorchingWindCount = self.vb.scorchingWindCount + 1
-			specWarnScorchingWind:Show(self.vb.scorchingWindCount)
-			specWarnScorchingWind:Play("pushbackincoming")
-			specWarnScorchingWind:ScheduleVoice(1.5, "keepmove")
+			warnScorchingWind:Show(self.vb.scorchingWindCount)
+			warnScorchingWind:Play("pushbackincoming")
+			warnScorchingWind:ScheduleVoice(1.5, "keepmove")
 			timerScorchingWindCD:Start(nil, self.vb.scorchingWindCount+1)
 		end
 	end
@@ -111,8 +113,8 @@ else
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 463492 and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

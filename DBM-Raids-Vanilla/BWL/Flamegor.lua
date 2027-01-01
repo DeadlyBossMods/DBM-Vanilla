@@ -34,11 +34,13 @@ else
 	)
 
 	--(ability.id = 23339 or ability.id = 22539) and type = "begincast" or ability.id = 23342 and type = "cast"
-	local warnWingBuffet		= mod:NewCastAnnounce(23339, 2, nil, nil, "Tank")
-	local warnShadowFlame		= mod:NewCastAnnounce(22539, 2, nil, nil, "Tank|Healer")
-	local warnFrenzy			= mod:NewSpellAnnounce(23342, 3, nil, "Tank|RemoveEnrage|Healer")
+	--Regular Warnings
+	local warnWingBuffet		= mod:Warning({type = "cast", spellId = 23339, color = 1, optionDefault = "Tank", legacyOption = "announce23339cast"})
+	local warnShadowFlame		= mod:Warning({type = "cast", spellId = 22539, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce22539cast"})
+	local warnFrenzy			= mod:Warning({type = "spell", spellId = 23342, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", legacyOption = "announce23342spell"})
 
-	local specWarnFrenzy		= mod:NewSpecialWarningDispel(23342, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
+	--Special Warnings
+	local warnFrenzyDispel		= mod:Warning({type = "dispel", spellId = 23342, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 6, voice = "enrage", legacyOption = "SpecWarn23342dispel"})
 
 	local timerWingBuffet		= mod:NewVarTimer("v31.1-36.1", 23339, nil, "Tank", nil, 2)
 	local timerShadowFlameCD	= mod:NewVarTimer("v12.9-23", 22539, nil, false)
@@ -63,9 +65,9 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(23342) and args:IsSrcTypeHostile() then
-			if self.Options.SpecWarn23342dispel then
-				specWarnFrenzy:Show(args.sourceName)
-				specWarnFrenzy:Play("enrage")
+			if warnFrenzyDispel.option and self.Options[warnFrenzyDispel.option] then
+				warnFrenzyDispel:Show(args.sourceName)
+				warnFrenzyDispel:Play("enrage")
 			else
 				warnFrenzy:Show()
 			end

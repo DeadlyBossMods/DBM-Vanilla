@@ -24,10 +24,12 @@ else
 		"SPELL_AURA_APPLIED_DOSE 24818"
 	)
 
-	local warnNoxiousBreath			= mod:NewStackAnnounce(24818, 2, nil, "Tank", 2)
-	local warningBellowingRoar		= mod:NewCastAnnounce(22686, 2)
+	--Regular Warnings
+	local warnNoxiousBreath			= mod:Warning({type = "stack", spellId = 24818, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce24818stack2"})
+	local warningBellowingRoar		= mod:Warning({type = "cast", spellId = 22686, color = 1, legacyOption = "announce22686cast"})
 
-	local specWarnSleepingFog		= mod:NewSpecialWarningDodge(24814, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Special Warnings
+	local warnSleepingFog		= mod:Warning({type = "dodge", spellId = 24814, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn24814dodge"})
 
 	local timerNoxiousBreathCD		= mod:NewVarTimer("v9.7-11.2", 24818, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerBellowingRoarCD		= mod:NewVarTimer("v31.2-42.2", 22686, nil, nil, nil, 2)
@@ -53,8 +55,8 @@ else
 			timerNoxiousBreathCD:Start()
 		elseif args:IsSpell(24813, 24814) then
 			if self:AntiSpam(600, "SpecWarnFog") then -- It's more active than inactive, only warn for the initial one
-				specWarnSleepingFog:Show()
-				specWarnSleepingFog:Play("watchstep")
+				warnSleepingFog:Show()
+				warnSleepingFog:Play("watchstep")
 			end
 			timerSleepingFogCD:Start()
 		end

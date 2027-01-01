@@ -44,30 +44,34 @@ else
 	 or type = "death" and (target.id = 218538 or target.id = 218970 or target.id = 218972 or target.id = 218974 or target.id = 218537)
 	--]]
 	--General
-	local warningSummonBomb				= mod:NewCountAnnounce(437853, 2)
+	local warningSummonBomb				= mod:Warning({type = "count", spellId = 437853, color = 1, legacyOption = "announce437853count"})
 	local timerRP						= mod:NewCombatTimer(12.45)
 	local timerSummonBombCD				= mod:NewCDTimer(10.1, 437853, nil, nil, nil, 1)--10.1 but can't be cast while bots are casting other things, and gets long delay during their long breath casts
 	mod:AddInfoFrameOption(438735)
 	mod:AddSetIconOption("SetIconOnButtonDebuff", 438735, true, 0, {1, 2, 3, 4, 5, 6})
 	--Stage 1: STX-96/FR
 	mod:AddTimerLine(SCENARIO_STAGE:format(1))
-	local warningSprocketfire			= mod:NewSpellAnnounce(438683, 2, nil, false, 2)
-	local warnSprocketFireDebuff		= mod:NewStackAnnounce(438710, 2, nil, "Tank|Healer")
-	local specWarnFurnaceSurge			= mod:NewSpecialWarningRun(438713, nil, nil, nil, 4, 2, nil, nil, "justrun")
+	--Regular Warnings
+	local warningSprocketfire			= mod:Warning({type = "spell", spellId = 438683, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce438683spell2"})
+	local warnSprocketFireDebuff		= mod:Warning({type = "stack", spellId = 438710, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce438710stack"})
+	--Special Warnings
+	local warnFurnaceSurge			= mod:Warning({type = "run", spellId = 438713, color = 4, special = true, voiceVersion = 2, voice = "justrun", legacyOption = "SpecWarn438713run"})
 	local timerSprocketfireCD			= mod:NewCDTimer(5.2, 438683, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--5.2-8.5
 	local timerFurnaceSurgeCD			= mod:NewCDTimer(33.9, 438713, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	--Stage 2: STX-97/IC
 	mod:AddTimerLine(SCENARIO_STAGE:format(2))
-	local warningSupercooledSmash		= mod:NewSpellAnnounce(438719, 2, nil, false, 2)
-	local warnFreezing					= mod:NewStackAnnounce(438720, 2, nil, "Tank|Healer")
-	local warningCoolantDischarge		= mod:NewSpellAnnounce(438723, 3)
+	local warningSupercooledSmash		= mod:Warning({type = "spell", spellId = 438719, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce438719spell2"})
+	local warnFreezing					= mod:Warning({type = "stack", spellId = 438720, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce438720stack"})
+	local warningCoolantDischarge		= mod:Warning({type = "spell", spellId = 438723, color = 2, legacyOption = "announce438723spell"})
 	local timerSupercooledSmashCD		= mod:NewCDTimer(5.2, 438719, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--5.2-8.5
 	local timerCoolantDischargeCD		= mod:NewCDTimer(24.2, 438723, nil, nil, nil, 2)
 	--Stage 3: STX-98/PO
 	mod:AddTimerLine(SCENARIO_STAGE:format(3))
-	local warningHazHammer				= mod:NewSpellAnnounce(438726, 2, nil, false, 2)
-	local warnRadiationSickness			= mod:NewStackAnnounce(438727, 2, nil, "Tank|Healer")
-	local specWarnToxicVentilation		= mod:NewSpecialWarningInterrupt(438732, nil, nil, nil, 1, 2, nil, nil, "kickcast")
+	--Regular Warnings
+	local warningHazHammer				= mod:Warning({type = "spell", spellId = 438726, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce438726spell2"})
+	local warnRadiationSickness			= mod:Warning({type = "stack", spellId = 438727, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce438727stack"})
+	--Special Warnings
+	local warnToxicVentilation		= mod:Warning({type = "interrupt", spellId = 438732, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn438732interrupt"})
 	local timerHazHammerCD				= mod:NewCDTimer(5.2, 438726, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--5.2-8.5
 	local timerToxicVentilationCD		= mod:NewCDTimer(22.6, 438732, nil, nil, nil, 2)
 	--Stage 4: STX-99/XD
@@ -133,9 +137,9 @@ else
 				timerFurnaceSurgeCD:Start()
 			end
 			if self:IsTanking("player", nil, nil, nil, args.sourceGUID) then
-				specWarnFurnaceSurge:Show()
-				specWarnFurnaceSurge:Play("justrun")
-				specWarnFurnaceSurge:ScheduleVoice(1.5, "keepmove")
+				warnFurnaceSurge:Show()
+				warnFurnaceSurge:Play("justrun")
+				warnFurnaceSurge:ScheduleVoice(1.5, "keepmove")
 			end
 		elseif args:IsSpell(438723) then
 			warningCoolantDischarge:Show()
@@ -188,8 +192,8 @@ else
 				uglyAssStageChangeBecauseBlizzardHatesCombatLog(self, args.sourceGUID)--Stage 3 ability but also stage 4
 			end
 		elseif args:IsSpell(438732) then
-			specWarnToxicVentilation:Show(args.sourceName)
-			specWarnToxicVentilation:Play("kickcast")
+			warnToxicVentilation:Show(args.sourceName)
+			warnToxicVentilation:Play("kickcast")
 			if self:GetStage(4) then
 				timerSpecialCD:Start(21)
 			else

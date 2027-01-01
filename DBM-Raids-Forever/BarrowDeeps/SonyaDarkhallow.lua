@@ -18,10 +18,12 @@ mod:RegisterCombat("combat")
 --Deepening Shadows (the dark phase, on everyone) lands 3.6-3.7 after its start and lasts 22.0 (ends 25.6-25.7 after the start).
 --Her visibility is reduced and she casts Shadow Barrage (3.0 s, knives toward a player's location that leave Shadow Pools) 7.2-7.3,
 --13.3 and 19.3-19.4 after its start. Only a Barrage cast close enough to have a nameplate is warned (1 of 6 per pull).
-local warnFanofKnives				= mod:NewSpellAnnounce(1292396, 2)
+--Regular Warnings
+local warnFanofKnives				= mod:Warning({type = "spell", spellId = 1292396, color = 1, legacyOption = "announce1292396spell"})
 
-local specWarnEnvelopingShadows		= mod:NewSpecialWarningSpell(1292989, nil, nil, nil, 2, 2)
-local specWarnShadowBarrage			= mod:NewSpecialWarningDodge(1305053, nil, nil, nil, 2, 2)
+--Special Warnings
+local warnEnvelopingShadows		= mod:Warning({type = "spell", spellId = 1292989, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1292989spell"})
+local warnShadowBarrage			= mod:Warning({type = "dodge", spellId = 1305053, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1305053dodge"})
 
 local timerForcefulKickCD			= mod:NewVarTimer("v20.5-21.9", 1292753, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 local timerFanofKnivesCD			= mod:NewVarTimer("v30.1-30.6", 1292396, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
@@ -60,8 +62,8 @@ end
 local function envelopingShadows(self, start)
 	castStart = nil
 	self:Unschedule(fanAnnounce)
-	specWarnEnvelopingShadows:Show()
-	specWarnEnvelopingShadows:Play("phasechange")
+	warnEnvelopingShadows:Show()
+	warnEnvelopingShadows:Play("phasechange")
 	local now = GetTime()
 	darkUntil = start + 25.65
 	timerDeepeningShadows:Start(start + 25.65 - now)
@@ -98,8 +100,8 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	castStart = now
 	if darkUntil and now < darkUntil then
 		-- She's close enough to have a nameplate
-		specWarnShadowBarrage:Show()
-		specWarnShadowBarrage:Play("watchstep")
+		warnShadowBarrage:Show()
+		warnShadowBarrage:Play("watchstep")
 		return
 	end
 	if lastKick and now - lastKick > 0.4 and now - lastKick < 1.5 then

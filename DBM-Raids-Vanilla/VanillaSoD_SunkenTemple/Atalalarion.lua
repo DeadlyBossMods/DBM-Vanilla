@@ -26,9 +26,11 @@ else
 	--[[
 	(ability.id = 437503 or ability.id = 437597) and type = "begincast"
 	--]]
-	local warnPillarsOfMight			= mod:NewCountAnnounce(437503, 3)
+	--Regular Warnings
+	local warnPillarsOfMight			= mod:Warning({type = "count", spellId = 437503, color = 2, legacyOption = "announce437503count"})
 
-	local specWarnDemolishingSmash		= mod:NewSpecialWarningCount(437597, nil, nil, nil, 2, 2, nil, nil, "carefly")
+	--Special Warnings
+	local warnDemolishingSmash		= mod:Warning({type = "count", spellId = 437597, color = 2, special = true, voiceVersion = 2, voice = "carefly", legacyOption = "SpecWarn437597count"})
 
 	--12.2-14.6 "Pillars of Might-437503-npc:218624-0000143F40 = pull:6.4, 21.0, 13.4, 13.7, 12.2, 18.3, 13.6, 14.6, 13.6, 15.6",
 	local timerPillarsofMightCD			= mod:NewCDCountTimer(12, 437503, nil, nil, nil, 1, nil, DBM_COMMON_L.DAMAGE_ICON)
@@ -53,9 +55,9 @@ else
 			timerPillarsofMightCD:Start(nil, self.vb.pillarsCount+1)
 		elseif args:IsSpell(437597) then
 			self.vb.smashCount = self.vb.smashCount + 1
-			specWarnDemolishingSmash:Show(self.vb.smashCount)
-			specWarnDemolishingSmash:Play("carefly")
-			specWarnDemolishingSmash:ScheduleVoice(2, "movetopillar")
+			warnDemolishingSmash:Show(self.vb.smashCount)
+			warnDemolishingSmash:Play("carefly")
+			warnDemolishingSmash:ScheduleVoice(2, "movetopillar")
 			timerDemolishingSmashCD:Start(nil, self.vb.smashCount+1)
 		end
 	end

@@ -18,13 +18,15 @@ mod:RegisterCombat("combat")
 --unit token: the fixate channel marks Khalith's, a 2.0 s cast Arrax's, and with only the two of them any other skull nameplate is the other one.
 --Tokens are forgotten when their nameplate, target or focus changes. A start on an unknown token is Fixate when the channel just ended (20 s, or
 --after a Gallows), Pierce when Khalith is mid-channel and the last Pierce was 12 s or more ago (13.3-17.0 apart); otherwise it's ignored.
-local warnFixate					= mod:NewTargetNoFilterAnnounce(1308207, 3)
-local warnCoiledGallows				= mod:NewTargetNoFilterAnnounce(1308194, 4)
+--Regular Warnings
+local warnFixate					= mod:Warning({type = "target", spellId = 1308207, color = 2, noFilter = true, legacyOption = "announce1308207target"})
+local warnCoiledGallows				= mod:Warning({type = "target", spellId = 1308194, color = 3, noFilter = true, legacyOption = "announce1308194target"})
 
-local specWarnCoiledGallows			= mod:NewSpecialWarningSpell(1308194, nil, nil, nil, 2, 2)
-local specWarnCoiledGallowsSwitch	= mod:NewSpecialWarningSwitch(1308194, "-Healer", nil, nil, 1, 2)
-local specWarnDreadfulPierce		= mod:NewSpecialWarningDefensive(1292327, "Tank", nil, nil, 1, 2)
-local specWarnRuinousBlight			= mod:NewSpecialWarningCount(1292328, nil, nil, nil, 2, 2)
+--Special Warnings
+local warnCoiledGallowsSpell			= mod:Warning({type = "spell", spellId = 1308194, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1308194spell"})
+local warnCoiledGallowsSwitch	= mod:Warning({type = "switch", spellId = 1308194, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, legacyOption = "SpecWarn1308194switch"})
+local warnDreadfulPierce		= mod:Warning({type = "defensive", spellId = 1292327, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, legacyOption = "SpecWarn1292327defensive"})
+local warnRuinousBlight			= mod:Warning({type = "count", spellId = 1292328, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1292328count"})
 
 local timerFixateCD					= mod:NewVarTimer("v21.0-21.9", 1308207, nil, nil, nil, 3)--channel start to the next one
 local timerCoiledGallows			= mod:NewCastTimer(4, 1308194, nil, nil, nil, 3)
@@ -69,8 +71,8 @@ end
 blightWarn = function(self)
 	blightWarned = true
 	self.vb.blightCount = self.vb.blightCount + 1
-	specWarnRuinousBlight:Show(self.vb.blightCount)
-	specWarnRuinousBlight:Play("aesoon")
+	warnRuinousBlight:Show(self.vb.blightCount)
+	warnRuinousBlight:Play("aesoon")
 end
 
 -- Past the point where a Pierce could still delay it
@@ -214,15 +216,15 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	if caster == "arrax" then
 		lastPierce = now
 		pierceStarted(self, now)
-		specWarnDreadfulPierce:Show()
-		specWarnDreadfulPierce:Play("defensive")
+		warnDreadfulPierce:Show()
+		warnDreadfulPierce:Play("defensive")
 		timerDreadfulPierceCD:Start()
 	elseif khalithState == "channel" then
 		khalithState, stateStart = "gallows", now
 		timerFixateCD:Stop()
 		warnCoiledGallows:SecretShowByUnit(uId)
-		specWarnCoiledGallows:Show()
-		specWarnCoiledGallows:Play("targetchange")
+		warnCoiledGallowsSpell:Show()
+		warnCoiledGallowsSpell:Play("targetchange")
 		timerCoiledGallows:Start()
 	else
 		khalithState, stateStart = "fixate", now
@@ -247,8 +249,8 @@ function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 		learn(uId, "khalith")
 		if khalithState == "gallows" then
 			khalithState, khalithFree = nil, GetTime()
-			specWarnCoiledGallowsSwitch:Show()
-			specWarnCoiledGallowsSwitch:Play("killmob")
+			warnCoiledGallowsSwitch:Show()
+			warnCoiledGallowsSwitch:Play("killmob")
 		end
 	end
 end

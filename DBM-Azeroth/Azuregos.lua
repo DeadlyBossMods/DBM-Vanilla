@@ -17,10 +17,12 @@ else
 		"SPELL_CAST_SUCCESS 22067 21147"
 	)
 
-	local warningFrostBreath		= mod:NewSpellAnnounce(21099, 3)
+	--Regular Warnings
+	local warningFrostBreath		= mod:Warning({type = "spell", spellId = 21099, color = 2, legacyOption = "announce21099spell"})
 
-	local specWarnArcaneVacuum		= mod:NewSpecialWarningSpell(21147, nil, nil, nil, 2, 5, nil, nil, "teleyou")
-	local specWarnReflection		= mod:NewSpecialWarningSpell(22067, "CasterDps", nil, nil, 1, 2, nil, nil, "stilldanger")
+	--Special Warnings
+	local warnArcaneVacuum		= mod:Warning({type = "spell", spellId = 21147, color = 2, special = true, voiceVersion = 5, voice = "teleyou", legacyOption = "SpecWarn21147spell"})
+	local warnReflection		= mod:Warning({type = "spell", spellId = 22067, color = 1, special = true, optionDefault = "CasterDps", voiceVersion = 2, voice = "stilldanger", legacyOption = "SpecWarn22067spell"})
 
 	--Timers too variable, if the max is more than double the min time, a timer for min time is more misleading than helpful
 	--local timerReflectionCD		= mod:NewCDTimer(15.7, 22067, nil, "CasterDps", nil, 5, nil, DBM_COMMON_L.DAMAGE_ICON)--15.7-33
@@ -46,13 +48,13 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(22067) then
-			specWarnReflection:Show()
-			specWarnReflection:Play("stilldanger")
+			warnReflection:Show()
+			warnReflection:Play("stilldanger")
 			--pull:176.7, 31.3, 23.1, 20.8, 30.6, 26.2, 25.5, 15.7, 33.1, 30.1
 			--timerReflectionCD:Start()
 		elseif args:IsSpell(21147) and self:AntiSpam(5, 1) then
-			specWarnArcaneVacuum:Show()
-			specWarnArcaneVacuum:Play("teleyou")
+			warnArcaneVacuum:Show()
+			warnArcaneVacuum:Play("teleyou")
 			--timerArcaneVacuumCD:Start()
 		end
 	end

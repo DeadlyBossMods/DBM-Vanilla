@@ -29,16 +29,18 @@ else
 		"UNIT_SPELLCAST_SUCCEEDED"
 	)
 
-	local warnWebWrap		= mod:NewTargetAnnounce(28622, 2, nil, "RangedDps|Healer")
-	local warnEnrage 		= mod:NewSpellAnnounce(28747, 4)
-	local warnEnrageSoon	= mod:NewSoonAnnounce(28747, 2)
-	local warnSpidersNow	= mod:NewSpellAnnounce(29434, 4, "134321")
-	local warnSpidersSoon	= mod:NewSoonAnnounce(29434, 2, "134321")
-	local warnWebSprayNow	= mod:NewSpellAnnounce(29484, 4)
-	local warnWebSpraySoon	= mod:NewSoonAnnounce(29484, 3)
+	--Regular Warnings
+	local warnWebWrap		= mod:Warning({type = "target", spellId = 28622, color = 1, optionDefault = "RangedDps|Healer", legacyOption = "announce28622target"})
+	local warnEnrage 		= mod:Warning({type = "spell", spellId = 28747, color = 3, legacyOption = "announce28747spell"})
+	local warnEnrageSoon	= mod:Warning({type = "soon", spellId = 28747, color = 1, legacyOption = "announce28747soon"})
+	local warnSpidersNow	= mod:Warning({type = "spell", spellId = 29434, color = 3, icon = "134321", legacyOption = "announce29434spell"})
+	local warnSpidersSoon	= mod:Warning({type = "soon", spellId = 29434, color = 1, icon = "134321", legacyOption = "announce29434soon"})
+	local warnWebSprayNow	= mod:Warning({type = "spell", spellId = 29484, color = 3, legacyOption = "announce29484spell"})
+	local warnWebSpraySoon	= mod:Warning({type = "soon", spellId = 29484, color = 2, legacyOption = "announce29484soon"})
 
-	local specWarnWebWrap	= mod:NewSpecialWarningSwitch(28622, "RangedDps|Healer", nil, 2, 1, 2, nil, nil, "targetchange")
-	local specWarnSpiders	= mod:NewSpecialWarningAdds(29434, "Dps", nil, nil, 2, 2, nil, "134321", "killmob")
+	--Special Warnings
+	local warnWebWrapSwitch	= mod:Warning({type = "switch", spellId = 28622, color = 1, special = true, optionDefault = "RangedDps|Healer", optionVersion = 2, voiceVersion = 2, voice = "targetchange", legacyOption = "SpecWarn28622switch2"})
+	local warnSpiders	= mod:Warning({type = "adds", spellId = 29434, color = 2, special = true, optionDefault = "Dps", voiceVersion = 2, iconOverride = "134321", voice = "killmob", legacyOption = "SpecWarn29434adds"})
 	local yellWebWrap		= mod:NewYell(28622)
 
 	local timerWebSpray		= mod:NewNextTimer(40.5, 29484, nil, nil, nil, 2)
@@ -67,12 +69,12 @@ else
 		if args:IsSpell(28622) then
 			warnWebWrap:CombinedShow(0.5, args.destName)
 			if args.destName == UnitName("player") then
-				specWarnWebWrap:Cancel()
-				specWarnWebWrap:CancelVoice()
+				warnWebWrapSwitch:Cancel()
+				warnWebWrapSwitch:CancelVoice()
 				yellWebWrap:Yell()
 			elseif self:AntiSpam(3, 1) then
-				specWarnWebWrap:Schedule(0.5)
-				specWarnWebWrap:ScheduleVoice(0.5, "targetchange")
+				warnWebWrapSwitch:Schedule(0.5)
+				warnWebWrapSwitch:ScheduleVoice(0.5, "targetchange")
 				timerWebWrap:Start()
 			end
 		elseif args:IsSpell(28747) then
@@ -110,9 +112,9 @@ else
 			warnEnrageSoon:Show()
 		elseif msg == "SpidersNow" then
 			timerSpider:Stop()
-			if self.Options.SpecWarn29434adds then
-				specWarnSpiders:Show()
-				specWarnSpiders:Play("killmob")
+			if (warnSpiders.option and self.Options[warnSpiders.option]) then
+				warnSpiders:Show()
+				warnSpiders:Play("killmob")
 			else
 				warnSpidersNow:Show()
 			end

@@ -43,18 +43,19 @@ else
 	ability.id = 27810 or ability.id = 27819 or ability.id = 27808 and type = "cast"
 	 or (source.type = "NPC" and source.firstSeen = timestamp) or (target.type = "NPC" and target.firstSeen = timestamp)
 	--]]
-	local warnPhase 			= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
-	local warnPhase3Soon		= mod:NewPrePhaseAnnounce(3)
-	local warnBlastTargets		= mod:NewTargetAnnounce(27808, 2)
-	local warnFissure			= mod:NewTargetAnnounce(27810, 4, nil, nil, nil, nil, nil, 2)
-	local warnMana				= mod:NewTargetAnnounce(27819, 2)
-	local warnChainsTargets		= mod:NewTargetNoFilterAnnounce(28410, 4)
+	--Regular Warnings
+	local warnPhase 			= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase3Soon		= mod:Warning({type = "prestage", spellId = 3, color = 1, legacyOption = "announce3prestage"})
+	local warnFissure			= mod:Warning({type = "target", spellId = 27810, color = 3, voiceVersion = 2, legacyOption = "announce27810target"})
+	local warnMana				= mod:Warning({type = "target", spellId = 27819, color = 1, legacyOption = "announce27819target"})
+	local warnChainsTargets		= mod:Warning({type = "target", spellId = 28410, color = 3, noFilter = true, legacyOption = "announce28410target"})
 
-	local specWarnManaBomb		= mod:NewSpecialWarningMoveAway(27819, "ManaUser", nil, nil, 1, 2, nil, nil, "scatter")
-	local specWarnBlast			= mod:NewSpecialWarningTarget(27808, "Healer", nil, nil, 1, 2, nil, nil, "healall")
-	local specWarnFissureYou	= mod:NewSpecialWarningYou(27810, nil, nil, nil, 3, 2, nil, nil, "targetyou")
-	local specWarnFrostbolt		= mod:NewSpecialWarningInterrupt(28478, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnManaBomb		= mod:Warning({type = "moveaway", spellId = 27819, color = 1, special = true, optionDefault = "ManaUser", voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn27819moveaway"})
+	local warnBlast				= mod:Warning({type = "target", spellId = 27808, color = 1, special = true, optionDefault = "Healer", voiceVersion = 2, voice = "healall", legacyOption = "SpecWarn27808target"})
+	local warnFissureYou	= mod:Warning({type = "you", spellId = 27810, color = 3, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn27810you"})
+	local warnFrostbolt		= mod:Warning({type = "interrupt", spellId = 28478, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn28478interrupt"})
 	local yellManaBomb			= mod:NewShortYell(27819, nil, "ManaUser")
 	local yellFissure			= mod:NewYell(27810)
 
@@ -112,8 +113,8 @@ else
 		if args:IsSpell(28478) and args:IsSrcTypeHostile() then
 			timerFrostbolt:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnFrostbolt:Show(args.sourceName)
-				specWarnFrostbolt:Play("kickcast")
+				warnFrostbolt:Show(args.sourceName)
+				warnFrostbolt:Play("kickcast")
 			end
 		end
 	end
@@ -137,8 +138,8 @@ else
 			timerFissureCD:Start()
 			if args.destName then
 				if args:IsPlayer() then
-					specWarnFissureYou:Show()
-					specWarnFissureYou:Play("targetyou")
+					warnFissureYou:Show()
+					warnFissureYou:Play("targetyou")
 					yellFissure:Yell()
 				else
 					warnFissure:Show(args.destName)
@@ -162,20 +163,16 @@ else
 			if not timerfrostBlast:IsStarted() then
 				timerfrostBlast:Start()
 			end
-			if self.Options.SpecWarn27808target then
-				specWarnBlast:CombinedShow(0.5, args.destName)
-				specWarnBlast:ScheduleVoice(0.5, "healall")
-			else
-				warnBlastTargets:CombinedShow(0.5, args.destName)
-			end
+			warnBlast:CombinedShow(0.5, args.destName)
+			warnBlast:ScheduleVoice(0.5, "healall")
 			if self.Options.SetIconOnFrostTomb then
 				--Sets icons 1-8 using raid roster index sorting (meaning it tries to use star in group 1 and so on)
 				self:SetSortedIcon("roster", 0.5, args.destName, 1, 8, false, nil, 1)
 			end
 		elseif args:IsSpell(27819) then
 			if args:IsPlayer() then
-				specWarnManaBomb:Show()
-				specWarnManaBomb:Play("scatter")
+				warnManaBomb:Show()
+				warnManaBomb:Play("scatter")
 				yellManaBomb:Yell()
 			else
 				warnMana:Show(args.destName)

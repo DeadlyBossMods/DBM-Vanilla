@@ -28,31 +28,35 @@ else
 	-- Blistering Vent and Crimson Flare happen at the same time, Crimson Flare is the relevant one but it looks impossible to track the target
 	-- Timing seems mostly regular, but probably related to phases, so may be off
 	local timerFlare		= mod:NewCDTimer(37, 1232032)
-	local warnFlare			= mod:NewSpecialWarningDodge(1232032)
-	local warnFlareSoon		= mod:NewSoonAnnounce(1232032)
+	--Special Warnings
+	local warnFlare			= mod:Warning({type = "dodge", spellId = 1232032, color = 1, special = true, legacyOption = "SpecWarn1232032dodge"})
+	--Regular Warnings
+	local warnFlareSoon		= mod:Warning({type = "soon", spellId = 1232032, color = 1, legacyOption = "announce1232032soon"})
 	local timerFlareCast	= mod:NewCastTimer(10, 1232032) -- 3 sec cast, then channeling for 7 sec
 
 	-- Adds: Lightforged Whelps, seem to show up in groups of 3, explode on death, detectable cause they cast 1232333 on spawn
-	local warnAdds			= mod:NewSpecialWarningAdds(1232333)
+	local warnAdds			= mod:Warning({type = "adds", spellId = 1232333, color = 1, special = true, legacyOption = "SpecWarn1232333adds"})
 	local timerAddExplode	= mod:NewCastNPTimer(30, 1232333)
 
 	-- Cremation: Hotfixed, can no longer be interrupted
 	local timerCremation	= mod:NewVarTimer("v30-45", 1228044)
-	local specWarnCremation	= mod:NewSpecialWarningDodge(1228044, true, nil, 2, 1, 2, nil, nil, "watchstep")
+	local warnCremation	= mod:Warning({type = "dodge", spellId = 1228044, color = 1, special = true, optionDefault = true, optionVersion = 2, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1228044dodge2"})
 
 	-- Hallowed Dive: 3 different spells, looks like 1227696 happens first, timer seems random, dodge this, but not super important
 	-- This might mess with other timers, as it's a somewhat long animation
-	local warnHallowedDive = mod:NewSpellAnnounce(1227696)
+	local warnHallowedDive = mod:Warning({type = "spell", spellId = 1227696, color = 1, legacyOption = "announce1227696spell"})
 
 	-- Tarnished Breath: Tank swap mechanic, 10% damage per stack, so probably swap at 1 already, or at most 2
 	-- Don't make the main warning tank only, there are too many tank specs in SoD that aren't handled by this (Warlock, Shaman, Rogue)
-	local warnBreathStack		= mod:NewStackAnnounce(1231993, 2)
-	local specWarnBreathStack	= mod:NewSpecialWarningStack(1231993, "Tank", 2, nil, nil, 1, 6, nil, nil, "tauntboss")
+	--Regular Warnings
+	local warnBreathStack		= mod:Warning({type = "stack", spellId = 1231993, color = 1, legacyOption = "announce1231993stack"})
+	--Special Warnings
+	local warnBreathStackYou	= mod:Warning({type = "stackyou", spellId = 1231993, color = 1, special = true, optionDefault = "Tank", stacks = 2, voiceVersion = 6, voice = "tauntboss", legacyOption = "SpecWarn1231993stack"})
 	local yellBreathStack		= mod:NewCountYell(1231993)
 
 
-	local warnPhase2 = mod:NewPhaseAnnounce(2)
-	local warnPhase3 = mod:NewPhaseAnnounce(3)
+	local warnPhase2 = mod:Warning({type = "stage", spellId = 2, color = 1, legacyOption = "announce2stage"})
+	local warnPhase3 = mod:Warning({type = "stage", spellId = 3, color = 1, legacyOption = "announce3stage"})
 
 	mod:AddSetIconOption("SetIconOnAdds", 1232333, true, 5, {6, 7, 8})
 
@@ -88,8 +92,8 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(1228044) then
-			specWarnCremation:Show()
-			specWarnCremation:Play("watchstep")
+			warnCremation:Show()
+			warnCremation:Play("watchstep")
 			timerCremation:Start()
 		elseif args:IsSpell(1227696) then
 			warnHallowedDive:Show()
@@ -126,11 +130,11 @@ else
 			end
 			if args:IsPlayer() then
 				if amount >= 2 then
-					specWarnBreathStack:Show(amount)
-					specWarnBreathStack:Play("stackhigh")
+					warnBreathStackYou:Show(amount)
+					warnBreathStackYou:Play("stackhigh")
 				end
 			elseif not DBM:UnitDebuff("player", 1231993) then
-				specWarnBreathStack:Play("tauntboss")
+				warnBreathStackYou:Play("tauntboss")
 			end
 		end
 	end

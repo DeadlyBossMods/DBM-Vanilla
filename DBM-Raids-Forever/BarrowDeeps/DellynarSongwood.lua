@@ -25,11 +25,11 @@ mod:RegisterCombat("combat")
 --(hits 2.0 after a start): everyone dodges, the tank moves the boss away from the images.
 --Arcane Vulnerability lasts 30.0 s and the Orbs of a pair are 20.7-23.0 apart, so soakers alternate: group 1 takes odd Orbs, group 2 even ones
 --(the next Orb of the same group is 38.6 s or more later). Each group has its own option.
-local specWarnArcaneOrbGroup1		= mod:NewSpecialWarning("SpecWarnOrbGroup1", nil, nil, nil, 2, 2, nil, 1295752, 1295752)
-local specWarnArcaneOrbGroup2		= mod:NewSpecialWarning("SpecWarnOrbGroup2", nil, nil, nil, 2, 2, nil, 1295752, 1295752)
-local specWarnInexorableAdvance		= mod:NewSpecialWarningMoveTo(1296945, nil, nil, nil, 2, 2)
-local specWarnArcaneCascade			= mod:NewSpecialWarningDodge(1295636, "-Tank", nil, nil, 2, 2)
-local specWarnArcaneCascadeTank		= mod:NewSpecialWarningMove(1295636, "Tank", nil, nil, 1, 2, nil, nil, "moveboss")
+local warnArcaneOrbGroup1		= mod:Warning({type = "text", text = "SpecWarnOrbGroup1", color = 2, special = true, voiceVersion = 2, spellId = 1295752, icon = 1295752})
+local warnArcaneOrbGroup2		= mod:Warning({type = "text", text = "SpecWarnOrbGroup2", color = 2, special = true, voiceVersion = 2, spellId = 1295752, icon = 1295752})
+local warnInexorableAdvance		= mod:Warning({type = "moveto", spellId = 1296945, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1296945moveto"})
+local warnArcaneCascade			= mod:Warning({type = "dodge", spellId = 1295636, color = 2, special = true, optionDefault = "-Tank", voiceVersion = 2, legacyOption = "SpecWarn1295636dodge"})
+local warnArcaneCascadeTank		= mod:Warning({type = "move", spellId = 1295636, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "moveboss", legacyOption = "SpecWarn1295636move"})
 
 local timerArcaneOrbCD				= mod:NewVarCountTimer("v20.7-23.0", 1295752, nil, nil, nil, 5)
 local timerArcaneOrb				= mod:NewCastTimer(3.5, 1295752, nil, nil, nil, 5)
@@ -59,8 +59,8 @@ local function advanceSeen(self, t)
 	advanceDue, restartedEnd = false, nil
 	self:Unschedule(advanceFallback)
 	local since = GetTime() - t
-	specWarnInexorableAdvance:Show(DBM_COMMON_L.BACK)
-	specWarnInexorableAdvance:Play("movesoon")
+	warnInexorableAdvance:Show(DBM_COMMON_L.BACK)
+	warnInexorableAdvance:Play("movesoon")
 	timerInexorableAdvanceCD:Stop()
 	timerArcaneOrbCD:Stop()
 	timerArcaneOrbCD:Start(("v%.1f-%.1f"):format(31.3 - since, 33.9 - since), self.vb.orbCount + 1)
@@ -123,11 +123,11 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	lastOrb = now
 	self.vb.orbCount = self.vb.orbCount + 1
 	if self.vb.orbCount % 2 == 1 then
-		specWarnArcaneOrbGroup1:Show(self.vb.orbCount)
-		specWarnArcaneOrbGroup1:Play("shareone")
+		warnArcaneOrbGroup1:Show(self.vb.orbCount)
+		warnArcaneOrbGroup1:Play("shareone")
 	else
-		specWarnArcaneOrbGroup2:Show(self.vb.orbCount)
-		specWarnArcaneOrbGroup2:Play("sharetwo")
+		warnArcaneOrbGroup2:Show(self.vb.orbCount)
+		warnArcaneOrbGroup2:Play("sharetwo")
 	end
 	timerArcaneOrb:Start()
 	timerArcaneOrbCD:Stop()
@@ -153,11 +153,11 @@ function mod:UNIT_SPELLCAST_CHANNEL_START_UNFILTERED(uId)
 	if not self:AntiSpam(2, 2) then return end
 	local now = GetTime()
 	if self:IsTank() then
-		specWarnArcaneCascadeTank:Show()
-		specWarnArcaneCascadeTank:Play("moveboss")
+		warnArcaneCascadeTank:Show()
+		warnArcaneCascadeTank:Play("moveboss")
 	else
-		specWarnArcaneCascade:Show()
-		specWarnArcaneCascade:Play("watchstep")
+		warnArcaneCascade:Show()
+		warnArcaneCascade:Play("watchstep")
 	end
 	timerArcaneCascadeCD:Stop()
 	if channelEnd and now - channelEnd < 1.4 then

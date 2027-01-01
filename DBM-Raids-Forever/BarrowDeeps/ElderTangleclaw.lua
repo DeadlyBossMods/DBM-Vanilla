@@ -21,13 +21,15 @@ mod:RegisterCombat("combat")
 --Flame Nova, the Water Totem at the first Crushing Waters victim after a summon, unless an earlier Water Totem was still active (a new victim
 --every ~12 s; one in the 14 s before the summon). Fire and Water are on by default for healers.
 --Chain Lightning (boss cast) is 12.2-15.8 apart, 5.7-5.8 after the pull.
-local warnSummonTotem			= mod:NewCountAnnounce(1298801, 2, 2484)--Summon Totem has no icon; Earthbind Totem's
-local warnCrushingWaters		= mod:NewTargetNoFilterAnnounce(1301177, 2)
+--Regular Warnings
+local warnSummonTotem			= mod:Warning({type = "count", spellId = 1298801, color = 1, icon = 2484, legacyOption = "announce1298801count"})--Summon Totem has no icon; Earthbind Totem's
+local warnCrushingWaters		= mod:Warning({type = "target", spellId = 1301177, color = 1, noFilter = true, legacyOption = "announce1301177target"})
 
-local specWarnAllTotems			= mod:NewSpecialWarningSwitchCount(1298801, "-Healer", nil, nil, 1, 2, nil, 2484, "attacktotem")--Summon Totem has no icon
-local specWarnFireTotem			= mod:NewSpecialWarningSwitch(1298794, "Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
-local specWarnWaterTotem		= mod:NewSpecialWarningSwitch(1298797, "Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
-local specWarnWindTotem			= mod:NewSpecialWarningSwitch(1298799, "-Healer", nil, nil, 1, 2, nil, nil, "attacktotem")
+--Special Warnings
+local warnAllTotems			= mod:Warning({type = "switchcount", spellId = 1298801, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, iconOverride = 2484, voice = "attacktotem", legacyOption = "SpecWarn1298801switchcount"})--Summon Totem has no icon
+local warnFireTotem			= mod:Warning({type = "switch", spellId = 1298794, color = 1, special = true, optionDefault = "Healer", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn1298794switch"})
+local warnWaterTotem		= mod:Warning({type = "switch", spellId = 1298797, color = 1, special = true, optionDefault = "Healer", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn1298797switch"})
+local warnWindTotem			= mod:Warning({type = "switch", spellId = 1298799, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn1298799switch"})
 
 local timerSummonTotemCD		= mod:NewVarCountTimer("v42.6-52.3", 1298801, nil, nil, nil, 1, 2484)--Earthbind Totem's icon
 local timerChainLightningCD		= mod:NewVarTimer("v12.2-15.8", 1302131, nil, nil, nil, 3)
@@ -68,8 +70,8 @@ function mod:UNIT_COMBAT_UNFILTERED(uId, action, _, _, school)
 	if school == 4 then
 		-- Flame Nova hits players every 3.0 s; a gap means a new Fire Totem
 		if not lastFire or now - lastFire > 4 then
-			specWarnFireTotem:Show()
-			specWarnFireTotem:Play("attacktotem")
+			warnFireTotem:Show()
+			warnFireTotem:Play("attacktotem")
 		end
 		lastFire = now
 	else
@@ -83,8 +85,8 @@ function mod:UNIT_COMBAT_UNFILTERED(uId, action, _, _, school)
 			if lastSummon and lastSummon ~= waterSummon and now - lastSummon < 20 then
 				waterSummon = lastSummon
 				if not (previousVictim and lastSummon - previousVictim < 14) then
-					specWarnWaterTotem:Show()
-					specWarnWaterTotem:Play("attacktotem")
+					warnWaterTotem:Show()
+					warnWaterTotem:Play("attacktotem")
 				end
 			end
 		end
@@ -97,8 +99,8 @@ function mod:UNIT_SPELLCAST_CHANNEL_START_UNFILTERED(uId)
 	local now = GetTime()
 	if lastWind and now - lastWind < 5 then return end
 	lastWind = now
-	specWarnWindTotem:Show()
-	specWarnWindTotem:Play("attacktotem")
+	warnWindTotem:Show()
+	warnWindTotem:Play("attacktotem")
 end
 
 --Chain Lightning is the boss's only cast; it arrives on every token showing him
@@ -123,8 +125,8 @@ function mod:NAME_PLATE_UNIT_ADDED(uId)
 		lastSummon = now
 		self.vb.totemCount = self.vb.totemCount + 1
 		warnSummonTotem:Show(self.vb.totemCount)
-		specWarnAllTotems:Show(self.vb.totemCount)
-		specWarnAllTotems:Play("attacktotem")
+		warnAllTotems:Show(self.vb.totemCount)
+		warnAllTotems:Play("attacktotem")
 		timerSummonTotemCD:Start(nil, self.vb.totemCount + 1)
 	end
 end

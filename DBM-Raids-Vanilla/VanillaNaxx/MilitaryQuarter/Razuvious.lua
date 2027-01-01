@@ -38,12 +38,10 @@ else
 	-- New spell ID found in logs on SoD
 	-- 1225423 (Disarm) cast by Understudies, TBD if we want to do something with that
 	local isPriest 					= select(2, UnitClass("player")) == "PRIEST"
-	local warnShoutNow				= mod:NewSpellAnnounce(29107, 4, "132352")
-	local warnShoutSoon				= mod:NewSoonAnnounce(29107, 3, "132352", "ManaUser")
-	local warnShieldWall			= mod:NewTargetNoFilterAnnounce(29061, 2)
-	local warnMindControlEnd		= mod:NewEndTargetAnnounce(10912, 3, nil, "Dps|Healer")
-
-	local specWarnMindControlEnd	= mod:NewSpecialWarningEndTarget(10912, "Tank", nil, nil, 1, 2, nil, nil, "targetchange")
+	local warnShoutNow				= mod:Warning({type = "spell", spellId = 29107, color = 3, icon = "132352", legacyOption = "announce29107spell"})
+	local warnShoutSoon				= mod:Warning({type = "soon", spellId = 29107, color = 2, icon = "132352", optionDefault = "ManaUser", legacyOption = "announce29107soon"})
+	local warnShieldWall			= mod:Warning({type = "target", spellId = 29061, color = 1, noFilter = true, legacyOption = "announce29061target"})
+	local warnMindControlEnd		= mod:Warning({type = "endtarget", spellId = 10912, color = 1, special = mod:IsTank(), optionDefault = true, voiceVersion = 2, voice = "targetchange"})
 
 	local timerShout			= mod:NewNextTimer(25.9, 29107, nil, true, 1, 2, "132352", DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
 	local timerTaunt			= mod:NewCDNPTimer(60, 29060, nil, "Tank", 1, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -184,12 +182,8 @@ else
 			if (not bossHP or bossHP > 5) and self:AntiSpam(3, "MindControlEnd") then
 				local icon = mindExhaustionIcons[guid]
 				local name = icon and ("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_%d:0|t%s"):format(icon, args.destName) or args.destName
-				if self.Options.SpecWarn10912endtarget then
-					specWarnMindControlEnd:Show(name)
-					specWarnMindControlEnd:Play("targetchange")
-				else
-					warnMindControlEnd:Show(name)
-				end
+				warnMindControlEnd:Show(name)
+				warnMindControlEnd:Play("targetchange")
 			end
 		end
 	end

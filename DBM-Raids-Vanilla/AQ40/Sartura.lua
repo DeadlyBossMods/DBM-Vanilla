@@ -33,12 +33,14 @@ else
 	mod:NewGtfo{spell = 26084, spellAura = false, spellPeriodicDamage = false}
 
 	--Add sundering cleave?
-	local warnEnrageSoon	= mod:NewSoonAnnounce(8269, 2)
-	local warnEnrage		= mod:NewSpellAnnounce(8269, 4)
-	local warnWhirlwind		= mod:NewSpellAnnounce(26083, 3)
-	local warnGuardDied		= mod:NewAnnounce("WarnGuardDied", 1, "133572")
+	--Regular Warnings
+	local warnEnrageSoon	= mod:Warning({type = "soon", spellId = 8269, color = 1, legacyOption = "announce8269soon"})
+	local warnEnrage		= mod:Warning({type = "spell", spellId = 8269, color = 3, legacyOption = "announce8269spell"})
+	local warnWhirlwind		= mod:Warning({type = "spell", spellId = 26083, color = 2, legacyOption = "announce26083spell"})
+	local warnGuardDied		= mod:Warning({type = "text", text = "WarnGuardDied", color = 0, icon = "133572"})
 
-	local specWarnWhirlwind	= mod:NewSpecialWarningRun(26083, nil, nil, 2, 4, 2, nil, nil, "justrun")
+	--Special Warnings
+	local warnWhirlwindRun	= mod:Warning({type = "run", spellId = 26083, color = 4, special = true, optionVersion = 2, voiceVersion = 2, voice = "justrun", legacyOption = "SpecWarn26083run2"})
 	local addsGuidCheck = {}
 
 	mod.vb.prewarn_enrage = false
@@ -60,9 +62,9 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(26083) and args:IsSrcTypeHostile() and self:AntiSpam(4, 1) then
-			if self:CheckInterruptFilter(args.sourceGUID, true) and self.Options.SpecWarn26083run then
-				specWarnWhirlwind:Show()
-				specWarnWhirlwind:Play("justrun")
+			if self:CheckInterruptFilter(args.sourceGUID, true) and warnWhirlwindRun.option and self.Options[warnWhirlwindRun.option] then
+				warnWhirlwindRun:Show()
+				warnWhirlwindRun:Play("justrun")
 			else
 				warnWhirlwind:Show()
 			end

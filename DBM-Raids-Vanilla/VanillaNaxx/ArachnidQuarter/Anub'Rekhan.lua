@@ -33,11 +33,13 @@ else
 	(ability.id = 28783 or ability.id = 28785) and type = "begincast"
 	 or ability.id = 28785 and type = "removebuff"
 	 --]]
-	local warningLocustSoon		= mod:NewSoonAnnounce(28785, 2)
-	local warningLocustFaded	= mod:NewFadesAnnounce(28785, 1)
-	local warnImpale			= mod:NewTargetNoFilterAnnounce(28783, 3)
+	--Regular Warnings
+	local warningLocustSoon		= mod:Warning({type = "soon", spellId = 28785, color = 1, legacyOption = "announce28785soon"})
+	local warningLocustFaded	= mod:Warning({type = "fades", spellId = 28785, color = 0, legacyOption = "announce28785fades"})
+	local warnImpale			= mod:Warning({type = "target", spellId = 28783, color = 2, noFilter = true, legacyOption = "announce28783target"})
 
-	local specialWarningLocust	= mod:NewSpecialWarningSpell(28785, nil, nil, nil, 2, 2, nil, nil, "aesoon")
+	--Special Warnings
+	local specialWarningLocust	= mod:Warning({type = "spell", spellId = 28785, color = 2, special = true, voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn28785spell"})
 	local yellImpale			= mod:NewYell(28783)
 
 	local timerLocustCD			= mod:NewVarTimer("v81.3-104.5", 28785, nil, nil, nil, 2)

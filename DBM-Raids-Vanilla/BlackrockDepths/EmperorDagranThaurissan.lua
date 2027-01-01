@@ -42,16 +42,18 @@ else
 	--Emperor Dagran Thaurissan
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30904))
 
-	local warnIronfoe							= mod:NewSpellAnnounce(465062, 3)
-	local warnHandofTHaurissan					= mod:NewTargetNoFilterAnnounce(466447, 4)
-	local warnMagmaClap							= mod:NewCountAnnounce(465065, 3)
-	local warnCallGuard							= mod:NewSpellAnnounce(465077, 2, nil, nil, nil, nil, nil, 12)
-	local warnCallAmbassador					= mod:NewSpellAnnounce(465079, 2)
-	local warnIronBrandStack					= mod:NewStackAnnounce(465070, 2, nil, "Tank")
+	--Regular Warnings
+	local warnIronfoe							= mod:Warning({type = "spell", spellId = 465062, color = 2, legacyOption = "announce465062spell"})
+	local warnHandofTHaurissan					= mod:Warning({type = "target", spellId = 466447, color = 3, noFilter = true, legacyOption = "announce466447target"})
+	local warnMagmaClap							= mod:Warning({type = "count", spellId = 465065, color = 2, legacyOption = "announce465065count"})
+	local warnCallGuard							= mod:Warning({type = "spell", spellId = 465077, color = 1, voiceVersion = 12, legacyOption = "announce465077spell"})
+	local warnCallAmbassador					= mod:Warning({type = "spell", spellId = 465079, color = 1, legacyOption = "announce465079spell"})
+	local warnIronBrandStack					= mod:Warning({type = "stack", spellId = 465070, color = 1, optionDefault = "Tank", legacyOption = "announce465070stack"})
 
-	local specWarnCallAmbassador				= mod:NewSpecialWarningSwitch(465079, "Ranged", nil, nil, 1, 2, nil, nil, "killmob")
-	local specWarnIronBrandtaunt				= mod:NewSpecialWarningTaunt(465070, nil, nil, nil, 1, 2, nil, nil, "tauntboss")
-	local specWarnHandofThaurissan				= mod:NewSpecialWarningYou(466447, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnCallAmbassadorSwitch				= mod:Warning({type = "switch", spellId = 465079, color = 1, special = true, optionDefault = "Ranged", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn465079switch"})
+	local warnIronBrandtaunt				= mod:Warning({type = "taunt", spellId = 465070, color = 1, special = true, voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn465070taunt"})
+	local warnHandofThaurissan				= mod:Warning({type = "you", spellId = 466447, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn466447you"})
 	local yellHandofThaurissan					= mod:NewShortYell(466447)
 	--local yellHandofThaurissanFades			= mod:NewShortFadesYell(466447)
 
@@ -62,27 +64,31 @@ else
 	local timerCallAmbassadorCD					= mod:NewCDTimer(45, 465079, nil, nil, nil, 1)
 	--Guards
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30907))
-	local warnShrapnal							= mod:NewSpellAnnounce(465089, 2, nil, nil, nil, nil, nil, 2)
+	local warnShrapnal							= mod:Warning({type = "spell", spellId = 465089, color = 1, voiceVersion = 2, legacyOption = "announce465089spell"})
 
 	local timerShrapnalCD						= mod:NewCDNPTimer(12.1, 465089, nil, nil, nil, 5)
 	--Ambassador
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30908))
-	local warnMomentofTwilight					= mod:NewCastAnnounce(466371, 4)
+	--Regular Warnings
+	local warnMomentofTwilight					= mod:Warning({type = "cast", spellId = 466371, color = 3, legacyOption = "announce466371cast"})
 
-	local specWarnPyroblast						= mod:NewSpecialWarningInterruptCount(465091, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnPyroblast						= mod:Warning({type = "interruptcount", spellId = 465091, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn465091interruptcount"})
 
 	local timerMomentofTwilight					= mod:NewCastNPTimer(5, 466371, nil, nil, nil, 2)
 	--Princess Moira Bronzebeard
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30905))
-	local warnNemesis							= mod:NewSpellAnnounce(466504, 2)
-	local warnNecrosis							= mod:NewSpellAnnounce(470599, 2)
-	local warnRadiantInfusion					= mod:NewSpellAnnounce(470605, 2, nil, nil, nil, nil, nil, 17)
+	--Regular Warnings
+	local warnNemesis							= mod:Warning({type = "spell", spellId = 466504, color = 1, legacyOption = "announce466504spell"})
+	local warnNecrosis							= mod:Warning({type = "spell", spellId = 470599, color = 1, legacyOption = "announce470599spell"})
+	local warnRadiantInfusion					= mod:Warning({type = "spell", spellId = 470605, color = 1, voiceVersion = 17, legacyOption = "announce470605spell"})
 
-	local specWarnMindBlast						= mod:NewSpecialWarningInterrupt(465086, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnNecrosis						= mod:NewSpecialWarningMoveAway(470600, nil, nil, nil, 1, 2, nil, nil, "range5")
+	--Special Warnings
+	local warnMindBlast						= mod:Warning({type = "interrupt", spellId = 465086, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn465086interrupt"})
+	local warnNecrosisMoveAway						= mod:Warning({type = "moveaway", spellId = 470600, color = 1, special = true, voiceVersion = 2, voice = "range5", legacyOption = "SpecWarn470600moveaway"})
 	local yellNecrosis							= mod:NewYell(470600)
-	local specWarnLingeringNecrosis				= mod:NewSpecialWarningYou(470603, nil, nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnMindShatteringScreams			= mod:NewSpecialWarningDodge(470609, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	local warnLingeringNecrosis				= mod:Warning({type = "you", spellId = 470603, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn470603you"})
+	local warnMindShatteringScreams			= mod:Warning({type = "dodge", spellId = 470609, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn470609dodge"})
 
 	local timerNemesisCD						= mod:NewCDTimer(9.6, 466504, nil, nil, nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	--local timerNecrosisCD						= mod:NewCDTimer(30, 470599, nil, nil, nil, 3)--Possibly health based
@@ -90,14 +96,14 @@ else
 	--Avatar of Ragnaros
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30906))
 
-	local specWarnVolcanicBlast					= mod:NewSpecialWarningYou(465225, nil, nil, nil, 1, 2)
+	local warnVolcanicBlast					= mod:Warning({type = "you", spellId = 465225, color = 1, special = true, voiceVersion = 2, legacyOption = "SpecWarn465225you"})
 	local yellVolcanicBlast						= mod:NewYell(465225, nil, nil, nil, "YELL")
 	local yellVolcanicBlastFades				= mod:NewShortFadesYell(465225, nil, nil, nil, "YELL")
-	local specWarnVolcanicBlastSoak				= mod:NewSpecialWarningMoveTo(465225, nil, nil, nil, 1, 2, nil, nil, "helpsoak")
-	local specWarnVolcanicVolley				= mod:NewSpecialWarningCount(470649, nil, nil, nil, 2, 2)
-	local specWarnSummonFireguard				= mod:NewSpecialWarningSwitchCount(465100, "Dps", nil, nil, 1, 2)
-	local specWarnFireNova						= mod:NewSpecialWarningInterrupt(465093, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnFieryDemise					= mod:NewSpecialWarningSoak(465268, nil, nil, nil, 2, 2, nil, nil, "helpsoak")
+	local warnVolcanicBlastSoak				= mod:Warning({type = "moveto", spellId = 465225, color = 1, special = true, voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn465225moveto"})
+	local warnVolcanicVolley				= mod:Warning({type = "count", spellId = 470649, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn470649count"})
+	local warnSummonFireguard				= mod:Warning({type = "switchcount", spellId = 465100, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, legacyOption = "SpecWarn465100switchcount"})
+	local warnFireNova						= mod:Warning({type = "interrupt", spellId = 465093, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn465093interrupt"})
+	local warnFieryDemise					= mod:Warning({type = "soak", spellId = 465268, color = 2, special = true, voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn465268soak"})
 
 	local timerVolcanicBlastCD					= mod:NewCDCountTimer(26.1, 465225, nil, nil, nil, 3)
 	local timerVolcanicVolleyCD					= mod:NewCDCountTimer(15, 470649, nil, nil, nil, 2)
@@ -128,12 +134,12 @@ else
 	function mod:MeteorTarget(targetname, uId, delay)
 		if not targetname then return end
 		if targetname == UnitName("player") then
-			specWarnVolcanicBlast:Show()
+			warnVolcanicBlast:Show()
 			yellVolcanicBlast:Yell()
 			yellVolcanicBlastFades:Countdown(5-delay)
 		else
-			specWarnVolcanicBlastSoak:Show(targetname)
-			specWarnVolcanicBlastSoak:Play("helpsoak")
+			warnVolcanicBlastSoak:Show(targetname)
+			warnVolcanicBlastSoak:Play("helpsoak")
 		end
 	end
 
@@ -177,22 +183,22 @@ else
 			castsPerGUID[args.sourceGUID] = castsPerGUID[args.sourceGUID] + 1
 			local count = castsPerGUID[args.sourceGUID]
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then--Count interrupt, so cooldown is not checked
-				specWarnPyroblast:Show(args.sourceName, count)
+				warnPyroblast:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnPyroblast:Play("kick"..count.."r")
+					warnPyroblast:Play("kick"..count.."r")
 				else
-					specWarnPyroblast:Play("kickcast")
+					warnPyroblast:Play("kickcast")
 				end
 			end
 		elseif spellId == 465086 then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnMindBlast:Show(args.sourceName)
-				specWarnMindBlast:Play("kickcast")
+				warnMindBlast:Show(args.sourceName)
+				warnMindBlast:Play("kickcast")
 			end
 		elseif spellId == 465093 then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnFireNova:Show(args.sourceName)
-				specWarnFireNova:Play("kickcast")
+				warnFireNova:Show(args.sourceName)
+				warnFireNova:Play("kickcast")
 			end
 		elseif spellId == 466504 then
 			warnNemesis:Show()
@@ -200,8 +206,8 @@ else
 			warnNecrosis:Show()
 	--		timerNemesisCD:Start()
 		elseif spellId == 470609 then
-			specWarnMindShatteringScreams:Show()
-			specWarnMindShatteringScreams:Play("watchstep")
+			warnMindShatteringScreams:Show()
+			warnMindShatteringScreams:Play("watchstep")
 	--		timerMindShatteringScreamsCD:Start()
 		elseif spellId == 470605 then
 			if self:IsTanking("player", nil, nil, true, args.sourceGUID) then
@@ -214,15 +220,15 @@ else
 			timerVolcanicBlastCD:Start(26.1, self.vb.meteorCount+1)--FIXME for more accuracy later
 		elseif spellId == 470649 then
 			self.vb.volleyCount = self.vb.volleyCount + 1
-			specWarnVolcanicVolley:Show(self.vb.volleyCount)
+			warnVolcanicVolley:Show(self.vb.volleyCount)
 			timerVolcanicVolleyCD:Start(15, self.vb.volleyCount+1)
 		elseif spellId == 465100 then
 			self.vb.fireguardCount = self.vb.fireguardCount + 1
-			specWarnSummonFireguard:Show(self.vb.fireguardCount)
+			warnSummonFireguard:Show(self.vb.fireguardCount)
 			timerSummonFireguardCD:Start(30, self.vb.fireguardCount+1)
 		elseif spellId == 465268 then
-			specWarnFieryDemise:Show()
-			specWarnFieryDemise:Play("helpsoak")
+			warnFieryDemise:Show()
+			warnFieryDemise:Play("helpsoak")
 		elseif spellId == 465210 then--Beseech the Firelord
 			self:SetStage(3)
 			timerHandofThaurissanCD:Stop()
@@ -272,18 +278,18 @@ else
 			local amount = args.amount or 1
 			if amount % 3 == 0 then
 				if not args:IsPlayer() and amount >= 9 and not DBM:UnitDebuff("player", spellId) then
-					specWarnIronBrandtaunt:Show(args.destName)
-					specWarnIronBrandtaunt:Play("tauntboss")
+					warnIronBrandtaunt:Show(args.destName)
+					warnIronBrandtaunt:Play("tauntboss")
 				else
 					warnIronBrandStack:Show(args.destName, amount)
 				end
 			end
 		elseif spellId == 470603 and args:IsPlayer() then
-			specWarnLingeringNecrosis:Show()
-			specWarnLingeringNecrosis:Play("targetyou")
+			warnLingeringNecrosis:Show()
+			warnLingeringNecrosis:Play("targetyou")
 		elseif spellId == 470600 and args:IsPlayer() then
-			specWarnNecrosis:Show()
-			specWarnNecrosis:Play("range5")
+			warnNecrosisMoveAway:Show()
+			warnNecrosisMoveAway:Play("range5")
 			yellNecrosis:Yell()
 		end
 	end
@@ -332,8 +338,8 @@ else
 			handWarned[name] = true
 			warnHandofTHaurissan:CombinedShow(1, name)
 			if UnitIsUnit(uId, "player") then
-				specWarnHandofThaurissan:Show()
-				specWarnHandofThaurissan:Play("targetyou")
+				warnHandofThaurissan:Show()
+				warnHandofThaurissan:Play("targetyou")
 				yellHandofThaurissan:Yell()
 			end
 		end
@@ -353,9 +359,9 @@ else
 				timerCallGuardCD:Start(timer, self.vb.guardCount+1)
 			end
 		elseif spellId == 465079 then
-			if self.Options.SpecWarn465079switch then
-				specWarnCallAmbassador:Show()
-				specWarnCallAmbassador:Play("killmob")
+			if (warnCallAmbassadorSwitch.option and self.Options[warnCallAmbassadorSwitch.option]) then
+				warnCallAmbassadorSwitch:Show()
+				warnCallAmbassadorSwitch:Play("killmob")
 			else
 				warnCallAmbassador:Show()
 			end

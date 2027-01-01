@@ -48,37 +48,45 @@ else
 	mod:AddInfoFrameOption()
 
 	--General
-	local warnSelfRepair				= mod:NewSpecialWarningSpell(440073, nil, nil, nil, 3)
+	local warnSelfRepair				= mod:Warning({type = "spell", spellId = 440073, color = 3, special = true, legacyOption = "SpecWarn440073spell"})
 
 	local timerSelfRepair				= mod:NewCastSourceTimer(20, 440073, nil, nil, nil, 5, nil, DBM_COMMON_L.DAMAGE_ICON)
 	--STX-37/CN
-	--local warnCorrosion				= mod:NewStackAnnounce(427625, 2, nil, "Tank|Healer")
-	local warnCluck						= mod:NewSpellAnnounce(436570, 3)
+	--Regular Warnings
+	--local warnCorrosion				= mod:Warning({type = "stack", spellId = 427625, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce427625stack"})
+	local warnCluck						= mod:Warning({type = "spell", spellId = 436570, color = 2, legacyOption = "announce436570spell"})
 
-	local specWarnExplosiveEgg			= mod:NewSpecialWarningSwitch(436692, "Ranged", nil, nil, 1, 2, nil, nil, "targetchange")
+	--Special Warnings
+	local warnExplosiveEgg			= mod:Warning({type = "switch", spellId = 436692, color = 1, special = true, optionDefault = "Ranged", voiceVersion = 2, voice = "targetchange", legacyOption = "SpecWarn436692switch"})
 
 	local timerExplosiveEggCD			= mod:NewCDTimer(21, 436692, nil, nil, nil, 1, nil, DBM_COMMON_L.DAMAGE_ICON)--21-39 (pretty gross, but consistent min window)
 
 	mod:AddSetIconOption("SetIconOnEgg", 436692, true, 5, {8})
 	--STX-25/NB
-	local warnWidgetFortress			= mod:NewCastAnnounce(436836, 4)
+	--Regular Warnings
+	local warnWidgetFortress			= mod:Warning({type = "cast", spellId = 436836, color = 3, legacyOption = "announce436836cast"})
 
-	local specWarnWidgetVolley			= mod:NewSpecialWarningInterrupt(436833, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnWidgetFortress		= mod:NewSpecialWarningMove(436836, "Tank", nil, nil, 1, 2, nil, nil, "moveboss")
+	--Special Warnings
+	local warnWidgetVolley			= mod:Warning({type = "interrupt", spellId = 436833, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn436833interrupt"})
+	local warnWidgetFortressMove		= mod:Warning({type = "move", spellId = 436836, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "moveboss", legacyOption = "SpecWarn436836move"})
 	--local yellDepthCharge				= mod:NewYell(404806)
 
 	--local timerWidgetFortressCD		= mod:NewCDTimer(6.5, 436836, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--50-89 so no timer for now
 	-- STX-13/LL
-	local warnBinaryBleat				= mod:NewTargetNoFilterAnnounce(436828, 3, nil, false)--off by default optioanl announce for anyone who gets silenced for 10 seconds. ALso, no timer since 11-21 variation
-	local warnFrayedOver				= mod:NewFadesAnnounce(436825, 1)
+	--Regular Warnings
+	local warnBinaryBleat				= mod:Warning({type = "target", spellId = 436828, color = 2, optionDefault = false, noFilter = true, legacyOption = "announce436828target"})--off by default optioanl announce for anyone who gets silenced for 10 seconds. ALso, no timer since 11-21 variation
+	local warnFrayedOver				= mod:Warning({type = "fades", spellId = 436825, color = 0, legacyOption = "announce436825fades"})
 
-	local specWarnFrayedWiring			= mod:NewSpecialWarningReflect(436825, nil, nil, nil, 1, 2, nil, nil, "stopattack")--Short name "Reflection"
+	--Special Warnings
+	local warnFrayedWiring			= mod:Warning({type = "reflect", spellId = 436825, color = 1, special = true, voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn436825reflect"})--Short name "Reflection"
 
 	mod:AddNamePlateOption("NPAuraOnFrayed", 436825)
 	--STX-04/BD
-	local warnOverheat						= mod:NewCastAnnounce(436741, 1, 3)
+	--Regular Warnings
+	local warnOverheat						= mod:Warning({type = "cast", spellId = 436741, color = 0, castTime = 3, legacyOption = "announce436741cast"})
 
-	local specWarnSprocketfireBreath		= mod:NewSpecialWarningSpell(436816, nil, nil, nil, 2, 2, nil, nil, "breathsoon")--Short name "Breath"
+	--Special Warnings
+	local warnSprocketfireBreath		= mod:Warning({type = "spell", spellId = 436816, color = 2, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn436816spell"})--Short name "Breath"
 
 	local timerOverheat						= mod:NewBuffActiveTimer(15, 436741, nil, nil, nil, 5, nil, DBM_COMMON_L.DAMAGE_ICON)
 	local timerSprocketfireBreathCD			= mod:NewCDTimer(21, 436816, nil, nil, nil, 3)--21-26, first timer that's not too radically variable and we can include
@@ -111,8 +119,8 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(436692) then
-			specWarnExplosiveEgg:Show()
-			specWarnExplosiveEgg:Play("targetchange")
+			warnExplosiveEgg:Show()
+			warnExplosiveEgg:Play("targetchange")
 			timerExplosiveEggCD:Start()
 		elseif args:IsSpell(440073) then
 			local cid = self:GetCIDFromGUID(args.sourceGUID)
@@ -131,8 +139,8 @@ else
 			local bossName = bossRenames[cid] or args.sourceName
 			if self:CheckInterruptFilter(args.sourceGUID, false, true, true) then--Since it's council boss, target/focus filter is disabled for now.
 				---@diagnostic disable-next-line: param-type-mismatch
-				specWarnWidgetVolley:Show(bossName or args.sourceName)
-				specWarnWidgetVolley:Play("kickcast")
+				warnWidgetVolley:Show(bossName or args.sourceName)
+				warnWidgetVolley:Play("kickcast")
 			end
 		elseif args:IsSpell(436836) then
 			warnWidgetFortress:Show()
@@ -141,11 +149,11 @@ else
 			local cid = self:GetCIDFromGUID(args.sourceGUID)
 			local bossName = bossRenames[cid] or args.sourceName
 			---@diagnostic disable-next-line: param-type-mismatch
-			specWarnFrayedWiring:Show(bossName)
-			specWarnFrayedWiring:Play("stopattack")
+			warnFrayedWiring:Show(bossName)
+			warnFrayedWiring:Play("stopattack")
 		elseif args:IsSpell(436816) then
-			specWarnSprocketfireBreath:Show()
-			specWarnSprocketfireBreath:Play("breathsoon")
+			warnSprocketfireBreath:Show()
+			warnSprocketfireBreath:Play("breathsoon")
 			timerSprocketfireBreathCD:Start()
 		elseif args:IsSpell(436695) then
 			warnOverheat:Show()
@@ -169,8 +177,8 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(436837) and self:AntiSpam(3, 2) then
-			specWarnWidgetFortress:Show()
-			specWarnWidgetFortress:Play("moveboss")
+			warnWidgetFortressMove:Show()
+			warnWidgetFortressMove:Play("moveboss")
 		elseif args:IsSpell(436828) then
 			local cid = self:GetCIDFromGUID(args.destGUID)
 			local bossName = bossRenames[cid] or args.destName

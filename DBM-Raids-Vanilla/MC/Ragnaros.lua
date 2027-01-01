@@ -48,20 +48,22 @@ else
 	--[[
 	ability.id = 20566 and type = "cast" or target.id = 12143 and type = "death"
 	--]]
-	local warnWrathRag		= mod:NewSpellAnnounce(20566, 3)
-	local warnSubmerge		= mod:NewAnnounce("WarnSubmerge", 2, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp")
-	local warnEmerge		= mod:NewAnnounce("WarnEmerge", 2, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp")
-	local warnGuardDied		= mod:NewAnnounce("WarnGuardDied", 1, "135819")
+	local warnWrathRag		= mod:Warning({type = "spell", spellId = 20566, color = 2, legacyOption = "announce20566spell"})
+	local warnSubmerge		= mod:Warning({type = "text", text = "WarnSubmerge", color = 1, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp"})
+	local warnEmerge		= mod:Warning({type = "text", text = "WarnEmerge", color = 1, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp"})
+	local warnGuardDied		= mod:Warning({type = "text", text = "WarnGuardDied", color = 0, icon = "135819"})
 
 	local timerWrathRag		= mod:NewVarTimer("v25.9-34.7", 20566, nil, nil, nil, 2)
 	local timerSubmerge		= mod:NewTimer(180, "TimerSubmerge", "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp", nil, nil, 6)
 	local timerEmerge		= mod:NewTimer(90, "TimerEmerge", "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp", nil, nil, 6)
 	local timerCombatStart	= mod:NewTimer(83, "timerCombatStart", "132349", nil, nil, nil, nil, nil, 1, 3)--Custom for now, so it can use 3 sec count instead of 5
 
-	local specWarnGTFO, warnPhase2Soon
+	local warnGTFO, warnPhase2Soon
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnGTFO		= mod:NewSpecialWarningGTFO(461062, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-		warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
+		--Special Warnings
+		warnGTFO		= mod:Warning({type = "gtfo", spellId = 461062, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn461062gtfo"})
+		--Regular Warnings
+		warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
 	end
 
 	mod.vb.guardsRemaining = 8
@@ -181,16 +183,16 @@ else
 	end
 
 	function mod:SPELL_AURA_APPLIED(args)
-		if args:IsSpell(461062) and args:IsPlayer() and self:AntiSpam(3, "gtfo") and specWarnGTFO then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+		if args:IsSpell(461062) and args:IsPlayer() and self:AntiSpam(3, "gtfo") and warnGTFO then
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 
 	function mod:SPELL_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
-		if spellId == 461062 and destGUID == UnitGUID("player") and self:AntiSpam(3, "gtfo") and specWarnGTFO then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+		if spellId == 461062 and destGUID == UnitGUID("player") and self:AntiSpam(3, "gtfo") and warnGTFO then
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_MISSED = mod.SPELL_DAMAGE

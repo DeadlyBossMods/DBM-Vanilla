@@ -32,23 +32,25 @@ else
 		"SPELL_DAMAGE 1215745"
 	)
 
-	local warnSubmerge		= mod:NewAnnounce("WarnSubmerge", 3, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp")
-	local warnEmerge		= mod:NewAnnounce("WarnEmerge", 3, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp")
-	local warnSweep			= mod:NewSpellAnnounce(26103, 2, nil, "Tank", 2)
-	local warnBerserk		= mod:NewSpellAnnounce(26615, 3)
-	local warnBerserkSoon	= mod:NewSoonAnnounce(26615, 2)
+	--Regular Warnings
+	local warnSubmerge		= mod:Warning({type = "text", text = "WarnSubmerge", color = 2, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp"})
+	local warnEmerge		= mod:Warning({type = "text", text = "WarnEmerge", color = 2, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp"})
+	local warnSweep			= mod:Warning({type = "spell", spellId = 26103, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce26103spell2"})
+	local warnBerserk		= mod:Warning({type = "spell", spellId = 26615, color = 2, legacyOption = "announce26615spell"})
+	local warnBerserkSoon	= mod:Warning({type = "soon", spellId = 26615, color = 1, legacyOption = "announce26615soon"})
 
-	local specWarnBlast		= mod:NewSpecialWarningSpell(26102, nil, nil, nil, 2, 2, nil, nil, "stunsoon")
+	--Special Warnings
+	local warnBlast		= mod:Warning({type = "spell", spellId = 26102, color = 2, special = true, voiceVersion = 2, voice = "stunsoon", legacyOption = "SpecWarn26102spell"})
 
 	local timerSubmerge		= mod:NewTimer(184.6, "TimerSubmerge", "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp", nil, nil, 6)
 	local timerEmerge		= mod:NewTimer(30.1, "TimerEmerge", "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp", nil, nil, 6)
 	local timerBlastCD		= mod:NewVarTimer("v22.1-26.8", 26102, nil, nil, nil, 2)
 	local timerSweepCD		= mod:NewVarTimer("v20.6-22.6", 26103, nil, "Tank", 2, 5, nil, DBM_COMMON_L.TANK_ICON)
 
-	local timerNextEye, specWarnEye
+	local timerNextEye, warnEye
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
 		timerNextEye 	= mod:NewNextTimer(30, 1215744)
-		specWarnEye		= mod:NewSpecialWarning("SpecWarnEye", nil, nil, nil, 3, 2, nil, nil, nil, nil, "safenow")
+		warnEye		= mod:Warning({type = "text", text = "SpecWarnEye", color = 3, special = true, voiceVersion = 2, voice = "safenow"})
 	end
 
 	mod.vb.prewarn_berserk = false
@@ -86,8 +88,8 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(26102) then
-			specWarnBlast:Show()
-			specWarnBlast:Play("stunsoon")
+			warnBlast:Show()
+			warnBlast:Play("stunsoon")
 			timerBlastCD:Start()
 		elseif args:IsSpell(26103) then
 			warnSweep:Show()
@@ -131,14 +133,14 @@ else
 	function mod:BlindingAdmiration(delay)
 		if delay == 0 then delay = 0.001 end -- FIXME: remove after core fixes
 		timerNextEye:Start(-delay)
-		specWarnEye:Schedule(26 - delay)
-		specWarnEye:ScheduleVoice(26 - delay, "turnaway")
+		warnEye:Schedule(26 - delay)
+		warnEye:ScheduleVoice(26 - delay, "turnaway")
 	end
 
 	function mod:SPELL_DAMAGE(_, _, _, _, _, _, _, _, spellId)
 		if spellId == 1215745 and self:AntiSpam(10, "BlindingAdmiration") then
 			self:BlindingAdmiration(0)
-			specWarnEye:Play("safenow")
+			warnEye:Play("safenow")
 		end
 	end
 end

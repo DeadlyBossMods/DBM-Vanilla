@@ -26,13 +26,15 @@ else
 
 	--NOTE, corrosive blast is random target, but bosses target nils out so can't target scan
 	--TODO, Shadowbolt Volley ability from elemental adds? blue post mentions such an ability but no such ability exists in logs
-	local warnCorrosion				= mod:NewStackAnnounce(427625, 2, nil, "Tank|Healer")
-	local warnDarkProtection		= mod:NewSpellAnnounce(429541, 3)
-	local warnDarkProtectionOver	= mod:NewEndAnnounce(429541, 3)
-	local warnShadowSeep			= mod:NewStackAnnounce(428482, 2, nil, "Tank|Healer")
+	--Regular Warnings
+	local warnCorrosion				= mod:Warning({type = "stack", spellId = 427625, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce427625stack"})
+	local warnDarkProtection		= mod:Warning({type = "spell", spellId = 429541, color = 2, legacyOption = "announce429541spell"})
+	local warnDarkProtectionOver	= mod:Warning({type = "ends", spellId = 429541, color = 2, legacyOption = "announce429541ends"})
+	local warnShadowSeep			= mod:Warning({type = "stack", spellId = 428482, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce428482stack"})
 
-	local specWarnCorrosiveBlast	= mod:NewSpecialWarningDodge(429168, nil, nil, nil, 2, 2, nil, nil, "breathsoon")
-	local specWarnVoidBlast			= mod:NewSpecialWarningDodge(429359, nil, nil, nil, 2, 2, nil, nil, "breathsoon")
+	--Special Warnings
+	local warnCorrosiveBlast	= mod:Warning({type = "dodge", spellId = 429168, color = 2, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn429168dodge"})
+	local warnVoidBlast			= mod:Warning({type = "dodge", spellId = 429359, color = 2, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn429359dodge"})
 
 	local timerCorrosiveBlastCD		= mod:NewCDTimer(21, 429168, nil, nil, nil, 3)
 	local timerCorrosiveBiteCD		= mod:NewCDTimer(6.5, 429207, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -48,8 +50,8 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(429168) then
-			specWarnCorrosiveBlast:Show()
-			specWarnCorrosiveBlast:Play("breathsoon")
+			warnCorrosiveBlast:Show()
+			warnCorrosiveBlast:Play("breathsoon")
 			timerCorrosiveBlastCD:Start()
 		end
 	end
@@ -63,8 +65,8 @@ else
 			timerCorrosiveBlastCD:Stop()
 			warnDarkProtection:Show()
 		elseif args:IsSpell(429359) then
-			specWarnVoidBlast:Show()
-			specWarnVoidBlast:Play("breathsoon")
+			warnVoidBlast:Show()
+			warnVoidBlast:Play("breathsoon")
 			timerVoidBlastCD:Start()
 		elseif args:IsSpell(429353) then
 			timerVoidFangCD:Start()

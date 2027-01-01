@@ -32,13 +32,15 @@ else
 
 	mod:AddInfoFrameOption()
 
-	local warnFear				= mod:NewSpellAnnounce(26580, 2)
-	local warnToxicVolley		= mod:NewSpellAnnounce(25812, 2, nil, "RemovePoison")
-	local warnHeal				= mod:NewCastAnnounce(25807, 3, nil, nil, "HasInterrupt")
-	local warnBugDied			= mod:NewAnnounce("WarnBugDied", 1, "133570")
+	--Regular Warnings
+	local warnFear				= mod:Warning({type = "spell", spellId = 26580, color = 1, legacyOption = "announce26580spell"})
+	local warnToxicVolley		= mod:Warning({type = "spell", spellId = 25812, color = 1, optionDefault = "RemovePoison", legacyOption = "announce25812spell"})
+	local warnHeal				= mod:Warning({type = "cast", spellId = 25807, color = 2, optionDefault = "HasInterrupt", legacyOption = "announce25807cast"})
+	local warnBugDied			= mod:Warning({type = "text", text = "WarnBugDied", color = 0, icon = "133570"})
 
-	local specWarnHeal			= mod:NewSpecialWarningInterrupt(25807, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnGTFO			= mod:NewSpecialWarningGTFO(25786, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnHealInterrupt			= mod:Warning({type = "interrupt", spellId = 25807, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn25807interrupt"})
+	local warnGTFO			= mod:Warning({type = "gtfo", spellId = 25786, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn25786gtfo"})
 
 	local timerFearCD			= mod:NewVarTimer("v20.3-29.4", 26580, nil, nil, nil, 2)
 	local timerToxicVolleyCD 	= mod:NewVarTimer("v8.1-35.1", 25812, nil, "RemovePoison", nil, 2, nil, DBM_COMMON_L.POISON_ICON)
@@ -89,8 +91,8 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(25807) and args:IsSrcTypeHostile() then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHeal:Show(args.sourceName)
-				specWarnHeal:Play("kickcast")
+				warnHealInterrupt:Show(args.sourceName)
+				warnHealInterrupt:Play("kickcast")
 			else
 				warnHeal:Show()
 			end
@@ -99,8 +101,8 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(25786, 25989) and args:IsPlayer() and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 
@@ -109,8 +111,8 @@ else
 		local Toxin 	 = DBM:GetSpellName(25989)--Classic Note
 		function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, destName, _, _, spellId, spellName)
 			if (spellId == 25786 or spellId == 25989 or spellName == ToxicVaper or spellName == Toxin) and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-				specWarnGTFO:Show(spellName)
-				specWarnGTFO:Play("watchfeet")
+				warnGTFO:Show(spellName)
+				warnGTFO:Play("watchfeet")
 			end
 		end
 		mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

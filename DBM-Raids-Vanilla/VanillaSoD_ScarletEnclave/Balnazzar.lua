@@ -25,27 +25,29 @@ else
 		"UNIT_HEALTH"
 	)
 
-	local warnMc = mod:NewTargetNoFilterAnnounce(1231844)
-	local warnMcYou = mod:NewSpecialWarningMove(1231844, nil, nil, nil, 2, 2, nil, nil, "targetyou")
+	--Regular Warnings
+	local warnMc = mod:Warning({type = "target", spellId = 1231844, color = 2, noFilter = true, legacyOption = "announce1231844target"})
+	--Special Warnings
+	local warnMcYou = mod:Warning({type = "move", spellId = 1231844, color = 2, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn1231844move"})
 	local timerMc = mod:NewNextTimer(10, 1231844)
 	local yellMc = mod:NewYell(1231844)
 
-	local warnSilenceYou = mod:NewSpecialWarningMove(1231844, nil, nil, nil, 2, 2, nil, nil, "findshelter")
+	local warnSilenceYou = mod:Warning({type = "move", spellId = 1231777, color = 2, special = true, voiceVersion = 2, voice = "findshelter"})
 
-	local warnCarrionYou = mod:NewSpecialWarningYou(1231836, nil, nil, nil, 2, 2, nil, nil, "scatter")
+	local warnCarrionYou = mod:Warning({type = "you", spellId = 1231836, color = 2, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn1231836you"})
 
 	-- Prey on the weak was changed, apparently it now is cast just once on pull and stays active. Seems to tick every 6 seconds, but sometimes 5? (Maybe related to phases)
 	-- Warning disabled by default because it got nerfed so hard you can basically ignore it, but the timer is kinda cool if you really wanna optimize it. (Doubt anyone will bother, might disable by default later if it confuses people)
 	local timerPrey = mod:NewTargetTimer(6, 1231645)
-	local specWarnPrey = mod:NewSpecialWarningMoveTo(1231636, false, nil, 2, 2, 2)
+	local warnPrey = mod:Warning({type = "moveto", spellId = 1231636, color = 2, special = true, optionDefault = false, optionVersion = 2, voiceVersion = 2, legacyOption = "SpecWarn1231636moveto2"})
 
 	-- Adds casting fear, this got stealth-nerfed from 1s cast time to 2.5s
-	local warnFear		= mod:NewSpecialWarningInterrupt(1231885, nil, nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnFear		= mod:Warning({type = "interrupt", spellId = 1231885, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn1231885interrupt"})
 	local timerFearCast	= mod:NewCastNPTimer(2.5, 1397, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON) -- Different spell ID to not confuse NP timers
 	local timerFear		= mod:NewNextNPTimer(11.4, 1231885, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 
-	local warnPhase2Soon = mod:NewPrePhaseAnnounce(2)
-	local warnPhase3Soon = mod:NewPrePhaseAnnounce(3)
+	local warnPhase2Soon = mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase3Soon = mod:Warning({type = "prestage", spellId = 3, color = 1, legacyOption = "announce3prestage"})
 
 	local berserkTimer = mod:NewBerserkTimer(600)
 
@@ -112,7 +114,7 @@ else
 		if spellId == 1231645 and destGUID == UnitGUID("player") then
 			self:PreyLoop(0)
 			if self:AntiSpam(8, "Prey") then -- Only warn every other tick to not spam people who might do this intentionally too much
-				specWarnPrey:Show(L.OtherPlayer)
+				warnPrey:Show(L.OtherPlayer)
 			end
 		end
 	end

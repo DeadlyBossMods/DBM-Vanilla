@@ -32,12 +32,14 @@ else
 	)
 
 	local timerCombatStart  = mod:NewCombatTimer(30)
-	local warnWave			= mod:NewAnnounce("WarnWave", 2, "136116")
-	local warnOrder			= mod:NewTargetAnnounce(25471)
-	local warnCloud			= mod:NewSpellAnnounce(26550)
-	local warnThundercrash	= mod:NewSpellAnnounce(25599)
+	--Regular Warnings
+	local warnWave			= mod:Warning({type = "text", text = "WarnWave", color = 1, icon = "136116"})
+	local warnOrder			= mod:Warning({type = "target", spellId = 25471, color = 2, legacyOption = "announce25471target"})
+	local warnCloud			= mod:Warning({type = "spell", spellId = 26550, color = 1, legacyOption = "announce26550spell"})
+	local warnThundercrash	= mod:Warning({type = "spell", spellId = 25599, color = 1, legacyOption = "announce25599spell"})
 
-	local specWarnOrder		= mod:NewSpecialWarningYou(25471, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnOrderYou		= mod:Warning({type = "you", spellId = 25471, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn25471you"})
 	local yellOrder			= mod:NewYell(25471)
 
 	local timerOrder		= mod:NewTargetTimer(10, 25471, nil, nil, nil, 3)
@@ -47,8 +49,8 @@ else
 		if args:IsSpell(25471) then
 			timerOrder:Start(args.destName)
 			if args:IsPlayer() then
-				specWarnOrder:Show()
-				specWarnOrder:Play("targetyou")
+				warnOrderYou:Show()
+				warnOrderYou:Play("targetyou")
 				yellOrder:Yell()
 			else
 				warnOrder:Show(args.destName)

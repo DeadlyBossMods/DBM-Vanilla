@@ -27,12 +27,14 @@ else
 	timerAffix.simpType = "next"
 
 	local timerBomb			= mod:NewTargetTimer(10, 1219234)
-	local warnBomb			= mod:NewTargetNoFilterAnnounce(1219235, 4)
-	local warnEggs			= mod:NewAnnounce("WarnEggs", 1, "132832")
+	--Regular Warnings
+	local warnBomb			= mod:Warning({type = "target", spellId = 1219235, color = 3, noFilter = true, legacyOption = "announce1219235target"})
+	local warnEggs			= mod:Warning({type = "text", text = "WarnEggs", color = 0, icon = "132832"})
 
-	local specWarnAoe		= mod:NewSpecialWarningDodge(1219235, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnBomb		= mod:NewSpecialWarningYou(1219235, nil, nil, nil, 3, 2, nil, nil, "useitem")
-	local specWarnOrders	= mod:NewSpecialWarning("SpecWarnOrders", nil, nil, nil, 1, 2, nil, nil, nil, nil, "targetyou")
+	--Special Warnings
+	local warnAoe		= mod:Warning({type = "dodge", spellId = 1219235, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1219235dodge"})
+	local warnBombYou		= mod:Warning({type = "you", spellId = 1219235, color = 3, special = true, voiceVersion = 2, voice = "useitem", legacyOption = "SpecWarn1219235you"})
+	local warnOrders	= mod:Warning({type = "text", text = "SpecWarnOrders", color = 1, special = true, voiceVersion = 2, voice = "targetyou"})
 
 	local yellBomb			= mod:NewYell(1219235)
 	local yellBombRepeat	= mod:NewIconFadesYell(1219235)
@@ -172,8 +174,8 @@ else
 			self:AddMsg(("You got affected by Marching Orders %q on channel %s but DBM could not figure out which emote that corresponds to. Please share this message with us at discord.gg/deadlybossmods, thank you!"):format(tostring(msg), tostring(event)))
 		end
 		if self:AntiSpam(5, "MarchingOrders") then
-			specWarnOrders:Show(msg)
-			specWarnOrders:Play("targetyou")
+			warnOrders:Show(msg)
+			warnOrders:Play("targetyou")
 		end
 	end
 
@@ -183,8 +185,8 @@ else
 		end
 		-- Triggers 0.5 sec after an emote was detected with the emote as message or 1.5 sec after the debuff was applied without an emote
 		-- This should not be necessary, but it looks like DoEmote got banned in combat from automation (which, I think, is a good thing because automating this was lame)
-		specWarnOrders:Show(msg or UNKNOWN)
-		specWarnOrders:Play("targetyou")
+		warnOrders:Show(msg or UNKNOWN)
+		warnOrders:Play("targetyou")
 	end
 
 	function mod:CHAT_MSG_RAID_WARNING(msg, playerName, ...)
@@ -226,8 +228,8 @@ else
 	function mod:BombYou()
 		if self:AntiSpam(11, "BombYou") then
 			yellBomb:Yell()
-			specWarnBomb:Play("bombyou")
-			specWarnBomb:ScheduleVoice(5, "useitem") -- Use LIP 5 sec before the actual debuff happens
+			warnBombYou:Play("bombyou")
+			warnBombYou:ScheduleVoice(5, "useitem") -- Use LIP 5 sec before the actual debuff happens
 			timerBomb:Start(UnitName("player"))
 			self:ScheduleMethod(7, "BombYouAgain")
 		end
@@ -235,8 +237,8 @@ else
 
 	function mod:BombYouAgain()
 		if DBM:UnitAura("player", 1219234) then
-			specWarnBomb:Show()
-			specWarnBomb:Play("useitem")
+			warnBombYou:Show()
+			warnBombYou:Play("useitem")
 		end
 	end
 
@@ -281,11 +283,11 @@ else
 				yellBombRepeat:Schedule(10, 20, 8)
 				yellBombRepeat:Schedule(5, 25, 8)
 				yellBombRepeat:Show(30, 8)
-				specWarnBomb:Show()
+				warnBombYou:Show()
 				-- No more voice, you should already have run out by now, there were 3 voice warnings: bombyou, useitem, and useitem again
 			elseif self:AntiSpam(6, "Bombs") then -- Sometimes there's a seemingly random 5 sec delay between the targets of Overcharge?
-				specWarnAoe:Show()
-				specWarnAoe:Play("watchstep")
+				warnAoe:Show()
+				warnAoe:Play("watchstep")
 			end
 			warnBomb:CombinedShow(0.1, args.destName) -- This may be redundant if 1219234 above is working correctly, but the logs are very confusing
 			-- We had some cases on the PTR where this got cast onto every single player which seemed buggy

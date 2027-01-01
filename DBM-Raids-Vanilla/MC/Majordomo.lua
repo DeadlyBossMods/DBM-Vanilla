@@ -44,12 +44,14 @@ else
 		"UNIT_DIED"
 	)
 
-	local warnTeleport			= mod:NewTargetNoFilterAnnounce(20534)
-	local warnDamageShield		= mod:NewSpellAnnounce(21075, 2, nil, "Melee")
+	--Regular Warnings
+	local warnTeleport			= mod:Warning({type = "target", spellId = 20534, color = 2, noFilter = true, legacyOption = "announce20534target"})
+	local warnDamageShield		= mod:Warning({type = "spell", spellId = 21075, color = 1, optionDefault = "Melee", legacyOption = "announce21075spell"})
 
-	local specWarnMagicReflect	= mod:NewSpecialWarningReflect(20619, "-Melee", nil, nil, 1, 2, nil, nil, "stopattack")
-	local specWarnDamageShield	= mod:NewSpecialWarningReflect(21075, "Melee", nil, nil, 1, 2, nil, nil, "stopattack")
-	local specWarnTeleport		= mod:NewSpecialWarningYou(20534, nil, nil, nil, 2, 5, nil, nil, "teleyou")
+	--Special Warnings
+	local warnMagicReflect	= mod:Warning({type = "reflect", spellId = 20619, color = 1, special = true, optionDefault = "-Melee", voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn20619reflect"})
+	local warnDamageShieldReflect	= mod:Warning({type = "reflect", spellId = 21075, color = 1, special = true, optionDefault = "Melee", voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn21075reflect"})
+	local warnTeleportYou		= mod:Warning({type = "you", spellId = 20534, color = 2, special = true, voiceVersion = 5, voice = "teleyou", legacyOption = "SpecWarn20534you"})
 
 	local timerTeleportCD      = mod:NewVarTimer("v25.9-30.8", 20534, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerMagicReflect    = mod:NewBuffActiveTimer(10, 20619, nil, "-Melee", nil, 5, nil, DBM_COMMON_L.DAMAGE_ICON)
@@ -58,10 +60,10 @@ else
 
 	-- New in SoD
 	-- https://sod.warcraftlogs.com/reports/6RBYhaHdc17x94J8#fight=64&type=casts&by=ability&view=events&hostility=1
-	local specWarnFlare, specWarnDarkMending, timerNextFlare
+	local warnFlare, warnDarkMending, timerNextFlare
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnFlare		= mod:NewSpecialWarningSpell(461056, nil, nil, nil, 2, 2, nil, nil, "findshelter")
-		specWarnDarkMending	= mod:NewSpecialWarningInterrupt(364908, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+		warnFlare		= mod:Warning({type = "spell", spellId = 461056, color = 2, special = true, voiceVersion = 2, voice = "findshelter", legacyOption = "SpecWarn461056spell"})
+		warnDarkMending	= mod:Warning({type = "interrupt", spellId = 364908, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn364908interrupt"})
 		timerNextFlare		= mod:NewNextTimer(30, 461056, nil, nil, nil, 2)
 	end
 
@@ -187,24 +189,24 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(461056) then
-			specWarnFlare:Show()
-			specWarnFlare:Play("findshelter")
+			warnFlare:Show()
+			warnFlare:Play("findshelter")
 		elseif args:IsSpell(364908) and self:CheckInterruptFilter(args.sourceGUID, nil, true) then
-			specWarnDarkMending:Show(args.sourceName)
-			specWarnDarkMending:Play("kickcast")
+			warnDarkMending:Show(args.sourceName)
+			warnDarkMending:Play("kickcast")
 		end
 	end
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(20619) then
-			specWarnMagicReflect:Show(BOSS)--Always a threat to casters
-			specWarnMagicReflect:Play("stopattack")
+			warnMagicReflect:Show(BOSS)--Always a threat to casters
+			warnMagicReflect:Play("stopattack")
 			timerMagicReflect:Start()
 			timerShieldCD:Start()
 		elseif args:IsSpell(21075) then
-			if self.Options.SpecWarn21075reflect and (self:IsEvent() or not self:IsTrivial()) then--Not a threat to high level melee
-				specWarnDamageShield:Show(BOSS)
-				specWarnDamageShield:Play("stopattack")
+			if (warnDamageShieldReflect.option and self.Options[warnDamageShieldReflect.option]) and (self:IsEvent() or not self:IsTrivial()) then--Not a threat to high level melee
+				warnDamageShieldReflect:Show(BOSS)
+				warnDamageShieldReflect:Play("stopattack")
 			else
 				warnDamageShield:Show()
 			end
@@ -212,8 +214,8 @@ else
 			timerShieldCD:Start()
 		elseif args:IsSpell(20534) then
 			if args:IsPlayer() then
-				specWarnTeleport:Show()
-				specWarnTeleport:Play("teleyou")
+				warnTeleportYou:Show()
+				warnTeleportYou:Play("teleyou")
 			else
 				warnTeleport:Show(args.destName)
 			end

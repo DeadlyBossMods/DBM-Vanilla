@@ -33,14 +33,16 @@ else
 	)
 
 	--TODO, this mod was a huge mess, wrong spellIds, duplicate events. So It needs heavy review with logs
-	local warnIllusions	= mod:NewSpellAnnounce(24728)
-	local warnSleep		= mod:NewSpellAnnounce(24664)
-	local warnChainBurn	= mod:NewSpellAnnounce(24684)
-	local warnFrenzy	= mod:NewSpellAnnounce(8269)
-	local warnVanish	= mod:NewSpellAnnounce(24699)
-	local warnCloud		= mod:NewSpellAnnounce(24683)
+	--Regular Warnings
+	local warnIllusions	= mod:Warning({type = "spell", spellId = 24728, color = 1, legacyOption = "announce24728spell"})
+	local warnSleep		= mod:Warning({type = "spell", spellId = 24664, color = 1, legacyOption = "announce24664spell"})
+	local warnChainBurn	= mod:Warning({type = "spell", spellId = 24684, color = 1, legacyOption = "announce24684spell"})
+	local warnFrenzy	= mod:Warning({type = "spell", spellId = 8269, color = 1, legacyOption = "announce8269spell"})
+	local warnVanish	= mod:Warning({type = "spell", spellId = 24699, color = 1, legacyOption = "announce24699spell"})
+	local warnCloud		= mod:Warning({type = "spell", spellId = 24683, color = 1, legacyOption = "announce24683spell"})
 
-	local specWarnKite	= mod:NewSpecialWarningMove(24646, true, nil, nil, 1, 2, nil, nil, "keepmove")
+	--Special Warnings
+	local warnKite	= mod:Warning({type = "move", spellId = 24646, color = 1, special = true, optionDefault = true, voiceVersion = 2, voice = "keepmove", legacyOption = "SpecWarn24646move"})
 
 	local timerSleep	= mod:NewBuffActiveTimer(6, 24664, nil, nil, nil, 3)
 	local timerCloud	= mod:NewBuffActiveTimer(15, 24683, nil, nil, nil, 3)
@@ -55,8 +57,8 @@ else
 			warnCloud:Show()
 			timerCloud:Start()
 		elseif args:IsSpell(24646) then -- Gri'lek kiting
-			specWarnKite:Show()
-			specWarnKite:Play("keepmove")
+			warnKite:Show()
+			warnKite:Play("keepmove")
 			timerKite:Start()
 		end
 	end

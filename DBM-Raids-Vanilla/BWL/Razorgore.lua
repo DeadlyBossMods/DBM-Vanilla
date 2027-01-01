@@ -42,16 +42,18 @@ else
 		"UNIT_DIED"
 	)
 	--ability.id = 22425 and type = "begincast" or (ability.id = 23040 or ability.id = 19873) and type = "cast"
-	local warnPhase 			= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnFireballVolley	= mod:NewCastAnnounce(22425, 3)
-	local warnConflagration		= mod:NewTargetAnnounce(23023, 2)
-	local warnEggsLeft			= mod:NewCountAnnounce(19873, 1) ---@type Announce -- string as count in :Show() is unusual but valid
-	local specWarnFireballVolley= mod:NewSpecialWarningMoveTo(22425, false, nil, nil, 2, 2, nil, nil, "findshelter")
+	--Regular Warnings
+	local warnPhase 			= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnFireballVolley	= mod:Warning({type = "cast", spellId = 22425, color = 2, legacyOption = "announce22425cast"})
+	local warnConflagration		= mod:Warning({type = "target", spellId = 23023, color = 1, legacyOption = "announce23023target"})
+	local warnEggsLeft			= mod:Warning({type = "count", spellId = 19873, color = 0, legacyOption = "announce19873count"}) ---@type DBMWarningCount -- string as count in :Show() is unusual but valid
+	--Special Warnings
+	local warnFireballVolleyMoveTo= mod:Warning({type = "moveto", spellId = 22425, color = 2, special = true, optionDefault = false, voiceVersion = 2, voice = "findshelter", legacyOption = "SpecWarn22425moveto"})
 	local timerAddsSpawn		= mod:NewAddsTimer(47, nil, nil, nil, nil, 1, "134153")--Only for start of adds, not adds after the adds.
 	local timerDrakeSpawn, warnDrakeSpawn
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
 		timerDrakeSpawn = mod:NewTimer(90, CL.BIG_ADD, 466277, nil, nil, 1) -- Big drake after 1:30 min or after 10 eggs (some sources suggest 2:00, but warcraftlogs has him appearing at exactly 1:30 in slow kills)
-		warnDrakeSpawn = mod:NewAnnounce(CL.BIG_ADD, 3)
+		warnDrakeSpawn = mod:Warning({type = "text", text = CL.BIG_ADD, color = 2})
 	end
 	mod:AddSpeedClearOption("BWL", true)
 	mod.vb.eggsLeft = 30
@@ -97,9 +99,9 @@ else
 	end
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(22425) and args:IsDestTypePlayer() then
-			if self.Options.SpecWarn22425moveto then
-				specWarnFireballVolley:Show(DBM_COMMON_L.BREAK_LOS)
-				specWarnFireballVolley:Play("findshelter")
+			if (warnFireballVolleyMoveTo.option and self.Options[warnFireballVolleyMoveTo.option]) then
+				warnFireballVolleyMoveTo:Show(DBM_COMMON_L.BREAK_LOS)
+				warnFireballVolleyMoveTo:Play("findshelter")
 			else
 				warnFireballVolley:Show()
 			end

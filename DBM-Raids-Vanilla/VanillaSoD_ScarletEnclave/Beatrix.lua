@@ -21,24 +21,28 @@ else
 	local startTimer = mod:NewCombatTimer(185)
 	-- Froggers
 	local timerFroggers = mod:NewCastTimer(30, 1232690)
-	local warnFroggers = mod:NewSoonAnnounce(1232690)
-	local specWarnFroggers = mod:NewSpecialWarningDodgeLoc(1232690, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Regular Warnings
+	local warnFroggers = mod:Warning({type = "soon", spellId = 1232690, color = 1, legacyOption = "announce1232690soon"})
+	--Special Warnings
+	local warnFroggersDodgeLoc = mod:Warning({type = "dodgeloc", spellId = 1232690, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1232690dodgeloc"})
 	-- Cannons
 	local timerCannons = mod:NewCastTimer(15, 24933)
-	local specWarnCannons = mod:NewSpecialWarningDodge(24933)
+	local warnCannons = mod:Warning({type = "dodge", spellId = 24933, color = 1, special = true, legacyOption = "SpecWarn24933dodge"})
 	-- Meteor
 	local timerMeteor = mod:NewCastTimer(19.2, 1231946)
-	local specWarnMeteor = mod:NewSpecialWarningSoak(1231946, nil, nil, nil, 2, 12, nil, nil, "helpsoak")
+	local warnMeteor = mod:Warning({type = "soak", spellId = 1231946, color = 2, special = true, voiceVersion = 12, voice = "helpsoak", legacyOption = "SpecWarn1231946soak"})
 	-- This fight is full of dispellable debuffs that stack up in bad ways
 	-- Currently just showing for dispellers, but do we maybe want some logic for warning if a tank gets certain stacks too high?
-	local warnSheep = mod:NewSpellAnnounce(1236174, nil, nil, "MagicDispeller", 2)
-	local warnHolyFire = mod:NewTargetNoFilterAnnounce(1236162, nil, nil, "MagicDispeller", 2)
-	local warnCrusaderStrike = mod:NewTargetNoFilterAnnounce(1236182, nil, nil, "MagicDispeller", 2)
+	local warnSheep = mod:Warning({type = "spell", spellId = 1236174, color = 1, optionDefault = "MagicDispeller", optionVersion = 2, legacyOption = "announce1236174spell2"})
+	local warnHolyFire = mod:Warning({type = "target", spellId = 1236162, color = 2, optionDefault = "MagicDispeller", optionVersion = 2, noFilter = true, legacyOption = "announce1236162target2"})
+	local warnCrusaderStrike = mod:Warning({type = "target", spellId = 1236182, color = 2, optionDefault = "MagicDispeller", optionVersion = 2, noFilter = true, legacyOption = "announce1236182target2"})
 	-- This seems to be a *buff* that needs to be healed to 100%
-	local warnRosesThorns = mod:NewTargetNoFilterAnnounce(1232390)
-	local specWarnRosesThorns = mod:NewSpecialWarningSpell(1232390, "Healer", nil, nil, 2, 8, nil, nil, "healfull")
+	--Regular Warnings
+	local warnRosesThorns = mod:Warning({type = "target", spellId = 1232390, color = 2, noFilter = true, legacyOption = "announce1232390target"})
+	--Special Warnings
+	local warnRosesThornsSpell = mod:Warning({type = "spell", spellId = 1232390, color = 2, special = true, optionDefault = "Healer", voiceVersion = 8, voice = "healfull", legacyOption = "SpecWarn1232390spell"})
 	-- Probably a special warning if you are targeted (as you are tanking) TBD
-	local warnBlade = mod:NewTargetNoFilterAnnounce(1232389)
+	local warnBlade = mod:Warning({type = "target", spellId = 1232389, color = 2, noFilter = true, legacyOption = "announce1232389target"})
 	-- Hotfix just says that's it 10 minutes now, I'm just gonna assume it refers to time from ENCOUNTER_START, in the past the enrage was clearly not triggered by this.
 	-- It's impossible to find a log triggering this because there are so many broken logs on warcraftlogs for this fight (also, 10 minutes, how do you even...?)
 	local berserkTimer = mod:NewBerserkTimer(600)
@@ -80,23 +84,23 @@ else
 		if msg == "Froggers1" and self:AntiSpam(30, "Froggers") then
 			timerFroggers:Start(36)
 			warnFroggers:Show()
-			specWarnFroggers:Schedule(6, L.Footmen)
-			specWarnFroggers:ScheduleVoice(6, "watchstep")
+			warnFroggersDodgeLoc:Schedule(6, L.Footmen)
+			warnFroggersDodgeLoc:ScheduleVoice(6, "watchstep")
 		elseif msg == "Froggers2" and self:AntiSpam(25, "Froggers") then
 			timerFroggers:Start(20)
 			warnFroggers:Show()
-			specWarnFroggers:Schedule(6, L.Horses)
-			specWarnFroggers:ScheduleVoice(6, "watchstep")
+			warnFroggersDodgeLoc:Schedule(6, L.Horses)
+			warnFroggersDodgeLoc:ScheduleVoice(6, "watchstep")
 		elseif msg == "Cannons2" and self:AntiSpam(30, "Cannons") then
 			timerCannons:Start()
-			specWarnCannons:Show()
+			warnCannons:Show()
 		elseif msg == "Phase2" and self.vb.phase == 1 then
 			self:SetStage(2)
 			startTimer:Stop()
 		elseif msg == "Meteor" and self:AntiSpam(20, "Meteor") then
 			timerMeteor:Start()
-			specWarnMeteor:Show()
-			specWarnMeteor:Play("helpsoak")
+			warnMeteor:Show()
+			warnMeteor:Play("helpsoak")
 		end
 		selfSync = false
 	end
@@ -112,8 +116,8 @@ else
 		elseif args:IsSpell(1232390) then
 			warnRosesThorns:CombinedShow(0.2, args.destName)
 			if self:AntiSpam(5, "RosesThorns") then
-				specWarnRosesThorns:Show()
-				specWarnRosesThorns:Play("healfull")
+				warnRosesThornsSpell:Show()
+				warnRosesThornsSpell:Play("healfull")
 			end
 		end
 	end

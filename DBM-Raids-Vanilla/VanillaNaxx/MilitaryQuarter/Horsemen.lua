@@ -40,15 +40,17 @@ else
 
 	mod:AddInfoFrameOption()
 
-	local warnMarkSoon				= mod:NewAnnounce("WarningMarkSoon", 2, 28835, false)
-	local warnMeteor				= mod:NewSpellAnnounce(28884, 4)
-	local warnVoidZone				= mod:NewTargetNoFilterAnnounce(28863, 3)--Only warns for nearby targets, to reduce spam
-	local warnHolyWrath				= mod:NewTargetNoFilterAnnounce(28883, 3, nil, false)
-	local warnBoneBarrier			= mod:NewTargetNoFilterAnnounce(29061, 2, nil, "Dps")
-	local warnHorsemanDied			= mod:NewAnnounce("WarnHorsemanDied", 1, "132264")
+	--Regular Warnings
+	local warnMarkSoon				= mod:Warning({type = "text", text = "WarningMarkSoon", color = 1, icon = 28835, optionDefault = false})
+	local warnMeteor				= mod:Warning({type = "spell", spellId = 28884, color = 3, legacyOption = "announce28884spell"})
+	local warnVoidZone				= mod:Warning({type = "target", spellId = 28863, color = 2, noFilter = true, legacyOption = "announce28863target"})--Only warns for nearby targets, to reduce spam
+	local warnHolyWrath				= mod:Warning({type = "target", spellId = 28883, color = 2, optionDefault = false, noFilter = true, legacyOption = "announce28883target"})
+	local warnBoneBarrier			= mod:Warning({type = "target", spellId = 29061, color = 1, optionDefault = "Dps", noFilter = true, legacyOption = "announce29061target"})
+	local warnHorsemanDied			= mod:Warning({type = "text", text = "WarnHorsemanDied", color = 0, icon = "132264"})
 
-	local specWarnMarkOnPlayer		= mod:NewSpecialWarning("SpecialWarningMarkOnPlayer", nil, nil, nil, 1, 6, nil, nil, nil, nil, "stackhigh")
-	local specWarnVoidZone			= mod:NewSpecialWarningYou(28863, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnMarkOnPlayer		= mod:Warning({type = "text", text = "SpecialWarningMarkOnPlayer", color = 1, special = true, voiceVersion = 6, voice = "stackhigh"})
+	local warnVoidZoneYou			= mod:Warning({type = "you", spellId = 28863, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn28863you"})
 	local yellVoidZone				= mod:NewYell(28863)
 
 	local timerMarkCD				= mod:NewTimer(DBM:IsSeasonal("SeasonOfDiscovery") and 13 or 12.9, "timerMark", 28835, nil, nil, 2)
@@ -95,8 +97,8 @@ else
 		elseif args:IsSpell(28863) then
 			timerVoidZoneCD:Start()
 			if args:IsPlayer() then
-				specWarnVoidZone:Show()
-				specWarnVoidZone:Play("targetyou")
+				warnVoidZoneYou:Show()
+				warnVoidZoneYou:Play("targetyou")
 				yellVoidZone:Yell()
 			else
 				warnVoidZone:Show(args.destName)
@@ -114,9 +116,9 @@ else
 	function mod:SPELL_AURA_APPLIED_DOSE(args)
 		if args:IsSpell(28832, 28833, 28834, 28835) and args:IsPlayer() then
 			if args.amount >= 4 then
-				specWarnMarkOnPlayer:UpdateIcon(args.spellId)
-				specWarnMarkOnPlayer:Show(args.spellName, args.amount)
-				specWarnMarkOnPlayer:Play("stackhigh")
+				warnMarkOnPlayer:UpdateIcon(args.spellId)
+				warnMarkOnPlayer:Show(args.spellName, args.amount)
+				warnMarkOnPlayer:Play("stackhigh")
 			end
 		end
 	end

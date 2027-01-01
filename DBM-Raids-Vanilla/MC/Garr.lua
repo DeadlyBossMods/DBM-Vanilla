@@ -40,16 +40,16 @@ else
 		"UNIT_DIED"
 	)
 
-	local warnImmolate			= mod:NewTargetNoFilterAnnounce(15732, 2, nil, false, 3)
-	local warnAntiMagicPulse	= mod:NewSpellAnnounce(19492, 2)
-	local warnMagmaShackles		= mod:NewSpellAnnounce(19496, 2)
+	local warnImmolate			= mod:Warning({type = "target", spellId = 15732, color = 1, optionDefault = false, optionVersion = 3, noFilter = true, legacyOption = "announce15732target3"})
+	local warnAntiMagicPulse	= mod:Warning({type = "spell", spellId = 19492, color = 1, legacyOption = "announce19492spell"})
+	local warnMagmaShackles		= mod:Warning({type = "spell", spellId = 19496, color = 1, legacyOption = "announce19496spell"})
 
 	local timerAntiMagicPulse	= mod:NewVarTimer("v16.2-21.1", 19492, nil, nil, nil, 2)
 	local timerMagmaShackles	= mod:NewVarTimer("v11.3-16.2", 19496, nil, nil, nil, 2)
 
 	local warnMagmakin, timerMagmakinCD
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		warnMagmakin 		= mod:NewSpellAnnounce(20506, 2)
+		warnMagmakin 		= mod:Warning({type = "spell", spellId = 20506, color = 1, legacyOption = "announce20506spell"})
 		timerMagmakinCD 	= mod:NewCDTimer(4.8, 20506, nil, nil, nil, 1)--5-6.5 variation, SoD: 4.8-5.0
 	end
 

@@ -28,13 +28,13 @@ mod:RegisterCombat("combat")
 --   the last Starfall is ignored
 --Timers start to start (1 kill, plus a 44 s pull): Lunar Fire 31.6-32.4, Lunar Mark 21.8-24.2, Starfall 18.2-19.5,
 --Umbral Fire and Umbral Mark 31.6 (one interval each). Lunar Venting (16 hits at 188.7) isn't visible and its trigger unknown.
-local specWarnStarfall			= mod:NewSpecialWarningMoveAway(1286114, nil, nil, nil, 2, 2, nil, nil, "scatter")
-local specWarnLunarFireDispel	= mod:NewSpecialWarningDispel(1270650, "RemoveMagic", nil, nil, 1, 2)
-local specWarnUmbralFireDispel	= mod:NewSpecialWarningDispel(1270651, "RemoveMagic", nil, nil, 1, 2)
-local specWarnLunarMarkDispel	= mod:NewSpecialWarningDispel(1271351, "RemoveMagic", nil, nil, 1, 2)
-local specWarnUmbralMarkDispel	= mod:NewSpecialWarningDispel(1271352, "RemoveMagic", nil, nil, 1, 2)
-local specWarnLunarCascade		= mod:NewSpecialWarningRun(1288388, nil, nil, nil, 4, 2)
-local specWarnSingularity		= mod:NewSpecialWarningRun(1293989, nil, nil, nil, 4, 2)
+local warnStarfall			= mod:Warning({type = "moveaway", spellId = 1286114, color = 2, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn1286114moveaway"})
+local warnLunarFireDispel	= mod:Warning({type = "dispel", spellId = 1270650, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, legacyOption = "SpecWarn1270650dispel"})
+local warnUmbralFireDispel	= mod:Warning({type = "dispel", spellId = 1270651, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, legacyOption = "SpecWarn1270651dispel"})
+local warnLunarMarkDispel	= mod:Warning({type = "dispel", spellId = 1271351, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, legacyOption = "SpecWarn1271351dispel"})
+local warnUmbralMarkDispel	= mod:Warning({type = "dispel", spellId = 1271352, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, legacyOption = "SpecWarn1271352dispel"})
+local warnLunarCascade		= mod:Warning({type = "run", spellId = 1288388, color = 4, special = true, voiceVersion = 2, legacyOption = "SpecWarn1288388run"})
+local warnSingularity		= mod:Warning({type = "run", spellId = 1293989, color = 4, special = true, voiceVersion = 2, legacyOption = "SpecWarn1293989run"})
 
 local timerStarfall				= mod:NewCastTimer(5.5, 1286114, nil, nil, nil, 2)--from the cast start until the stars land
 local timerStarfallCD			= mod:NewVarTimer("v18.2-19.5", 1286114, nil, nil, nil, 2)
@@ -73,8 +73,8 @@ local DISPEL_DELAY = 1
 ---@param self DBMMod
 local function lunarCascade(self, elapsed)
 	cascadeSeen, umbral = true, true
-	specWarnLunarCascade:Show()
-	specWarnLunarCascade:Play("runaway")
+	warnLunarCascade:Show()
+	warnLunarCascade:Play("runaway")
 	timerLunarCascade:Start(5 - elapsed)
 	timerStarfallCD:Stop()
 	timerLunarFireCD:Stop()
@@ -86,8 +86,8 @@ end
 ---@param self DBMMod
 local function singularity(self, elapsed)
 	singularitySeen, umbral, lastStarfall = true, false, nil
-	specWarnSingularity:Show()
-	specWarnSingularity:Play("pullin")
+	warnSingularity:Show()
+	warnSingularity:Play("pullin")
 	timerSingularity:Start(3 - elapsed)
 	timerUmbralMarkCD:Stop()
 	timerUmbralFireCD:Stop()
@@ -112,8 +112,8 @@ local function checkCast(self, started)
 	elseif not castLostTarget and not umbral and (not lastStarfall or GetTime() - lastStarfall > 15) then
 		castKind = "starfall"
 		lastStarfall = GetTime()
-		specWarnStarfall:Show()
-		specWarnStarfall:Play("scatter")
+		warnStarfall:Show()
+		warnStarfall:Play("scatter")
 		timerStarfall:Start(5.5 - elapsed)
 		startVar(timerStarfallCD, 18.2, 19.5, elapsed)
 	end
@@ -157,14 +157,14 @@ end
 function mod:UNIT_SPELLCAST_SUCCEEDED_UNFILTERED(uId)
 	if not castStart or not isBoss(uId) or not self:AntiSpam(3, 2) then return end
 	if castKind == "fire" then
-		local warning, name = umbral and specWarnUmbralFireDispel or specWarnLunarFireDispel, castTargetName
+		local warning, name = umbral and warnUmbralFireDispel or warnLunarFireDispel, castTargetName
 		--the secret name stays in this closure's upvalue, never in a table, and goes through the secret display path
 		self:Schedule(DISPEL_DELAY, function()
 			warning:SecretShowByGUID(false, name)
 			warning:Play("helpdispel")
 		end)
 	elseif castKind == "mark" then
-		local warning = umbral and specWarnUmbralMarkDispel or specWarnLunarMarkDispel
+		local warning = umbral and warnUmbralMarkDispel or warnLunarMarkDispel
 		self:Schedule(DISPEL_DELAY, function()
 			warning:Show(DBM_COMMON_L.ALLIES)
 			warning:Play("helpdispel")

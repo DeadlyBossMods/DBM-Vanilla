@@ -43,11 +43,13 @@ else
 		"SPELL_AURA_REMOVED 18173"
 	)
 
-	local warnBreath			= mod:NewCastAnnounce(23461, 2, nil, nil, "Tank", 2)
-	local warnAdrenaline		= mod:NewTargetNoFilterAnnounce(18173, 2)
+	--Regular Warnings
+	local warnBreath			= mod:Warning({type = "cast", spellId = 23461, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce23461cast2"})
+	local warnAdrenaline		= mod:Warning({type = "target", spellId = 18173, color = 1, noFilter = true, legacyOption = "announce18173target"})
 
-	local specWarnAdrenaline	= mod:NewSpecialWarningYou(18173, nil, nil, nil, 4, 2, nil, nil, "targetyou")
-	local specWarnAdrenalineOut	= mod:NewSpecialWarningMoveAway(18173, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnAdrenalineYou	= mod:Warning({type = "you", spellId = 18173, color = 4, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn18173you"})
+	local warnAdrenalineOut	= mod:Warning({type = "moveaway", spellId = 18173, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn18173moveaway"})
 	local yellAdrenaline		= mod:NewYell(18173, nil, true, 2)
 	local yellAdrenalineFades	= mod:NewShortFadesYell(18173)
 
@@ -85,11 +87,11 @@ else
 				self:SetIcon(args.destName, self.vb.debuffIcon)
 			end
 			if args:IsPlayer() then
-				specWarnAdrenaline:Show()
-				specWarnAdrenaline:Play("targetyou")
+				warnAdrenalineYou:Show()
+				warnAdrenalineYou:Play("targetyou")
 				yellAdrenaline:Yell()
-				specWarnAdrenalineOut:Schedule(15)
-				specWarnAdrenalineOut:ScheduleVoice(15, "runout")
+				warnAdrenalineOut:Schedule(15)
+				warnAdrenalineOut:ScheduleVoice(15, "runout")
 				yellAdrenalineFades:Countdown(20)
 			else
 				warnAdrenaline:Show(args.destName)
@@ -102,14 +104,14 @@ else
 			local amount = args.amount or 1
 			if amount >= 15 and amount % 5 == 0 then -- Warn every 5 stacks at >= 15
 				if args:IsPlayer() then
-					specWarnAdrenalineOut:Show()
-					specWarnAdrenalineOut:Play("runout")
+					warnAdrenalineOut:Show()
+					warnAdrenalineOut:Play("runout")
 					yellAdrenaline:Yell()
 				end
 			elseif amount == 1 then -- Warning when it gets started
 				if args:IsPlayer() then
-					specWarnAdrenaline:Show()
-					specWarnAdrenaline:Play("targetyou")
+					warnAdrenalineYou:Show()
+					warnAdrenalineYou:Play("targetyou")
 				else
 					warnAdrenaline:Show(args.destName)
 				end
@@ -130,8 +132,8 @@ else
 	function mod:SPELL_AURA_REMOVED(args)
 		if args:IsSpell(18173) then
 			if args:IsPlayer() then
-				specWarnAdrenalineOut:Cancel()
-				specWarnAdrenalineOut:CancelVoice()
+				warnAdrenalineOut:Cancel()
+				warnAdrenalineOut:CancelVoice()
 				yellAdrenalineFades:Cancel()
 			end
 			if self.Options.SetIconOnDebuffTarget2 then

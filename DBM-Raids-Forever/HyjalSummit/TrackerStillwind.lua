@@ -15,8 +15,8 @@ mod:RegisterCombat("combat")
 --   her target, unlike a Barb then), the second 20.6-20.7 s later, the next pair 70.8-71.6 s after that (a 92.3 s cycle in the kill),
 --   so all but the first get a pre-warning
 -- - Howling Wind: 3.0 s cast, the only one still running 1.2 s in (Freezing Arrow 1.0 s); the winds appear at its end
-local specWarnMultiShot			= mod:NewSpecialWarningPreWarn(1288961, nil, 3, nil, nil, 2, 2, nil, nil, "frontal")
-local specWarnHowlingWind		= mod:NewSpecialWarningDodge(1285990, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+local warnMultiShot				= mod:Warning({type = "prewarn", spellId = 1288961, color = 2, special = true, preWarnTime = 3, voiceVersion = 2, voice = "frontal", legacyOption = "SpecWarn1288961prewarn"})
+local warnHowlingWind			= mod:Warning({type = "dodge", spellId = 1285990, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1285990dodge"})
 
 local timerMultiShotCD			= mod:NewVarTimer("v20.6-20.7", 1288961, nil, nil, nil, 3)
 
@@ -32,8 +32,8 @@ end
 
 ---@param self DBMMod
 local function multiShotPreWarn(self)
-	specWarnMultiShot:Show()
-	specWarnMultiShot:Play("frontal")
+	warnMultiShot:Show()
+	warnMultiShot:Play("frontal")
 end
 
 local multiShotFallback
@@ -76,8 +76,8 @@ end
 ---@param self DBMMod
 local function checkHowlingWind(self, started)
 	if castStart == started and self:AntiSpam(10, 2) then
-		specWarnHowlingWind:Show()
-		specWarnHowlingWind:Play("watchstep")
+		warnHowlingWind:Show()
+		warnHowlingWind:Play("watchstep")
 	end
 end
 

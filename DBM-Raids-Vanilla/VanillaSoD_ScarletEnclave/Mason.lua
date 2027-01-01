@@ -26,22 +26,22 @@ else
 	)
 
 	-- Mortal Wound, might require a tank swap, but not sure when exactly, for now just a stack warning
-	local warnMortalWoundStack = mod:NewStackAnnounce(1229005)
+	local warnMortalWoundStack = mod:Warning({type = "stack", spellId = 1229005, color = 1, legacyOption = "announce1229005stack"})
 
 	-- Decurse this
-	local warnDrown = mod:NewSpecialWarningDispel(1231592, "RemoveCurse", nil, nil, 2, 8, nil, nil, "helpdispel")
+	local warnDrown = mod:Warning({type = "dispel", spellId = 1231592, color = 2, special = true, optionDefault = "RemoveCurse", voiceVersion = 8, voice = "helpdispel", legacyOption = "SpecWarn1231592dispel"})
 
 	local timerCannons = mod:NewNextTimer(30.5, 1228376)
-	local specWarnCannons = mod:NewSpecialWarningDodge(1228376, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	local warnCannons = mod:Warning({type = "dodge", spellId = 1228376, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn1228376dodge"})
 
 	local timerBossStackCount = mod:NewNextCountTimer(3, 1231587)
 
 	-- Ignite Flesh (cast by adds) can be interrupted, but it's hard because 1 sec cast time
-	local specWarnIgnite = mod:NewSpecialWarningInterrupt(1234347, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnIgnite = mod:Warning({type = "interrupt", spellId = 1234347, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn1234347interrupt"})
 	local timerIgniteCast = mod:NewCastNPTimer(1, 1234347)
 
-	local warnPhase2	= mod:NewPhaseAnnounce(2)
-	local warnPhase2Soon = mod:NewPrePhaseAnnounce(2)
+	local warnPhase2	= mod:Warning({type = "stage", spellId = 2, color = 1, legacyOption = "announce2stage"})
+	local warnPhase2Soon = mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
 
 	local berserkTimer = mod:NewBerserkTimer(600)
 
@@ -78,8 +78,8 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(1234347) then
 			if self:CheckInterruptFilter(args.sourceGUID, true, true) then
-				specWarnIgnite:Show(args.sourceName)
-				specWarnIgnite:Play("kickcast")
+				warnIgnite:Show(args.sourceName)
+				warnIgnite:Play("kickcast")
 			end
 			timerIgniteCast:Start(args.sourceGUID)
 		elseif args:IsSpell(1231585) then
@@ -120,8 +120,8 @@ else
 	function mod:OnSync(msg)
 		if msg == "Cannons" and self:AntiSpam(5, "Cannons") then
 			timerCannons:Start()
-			specWarnCannons:Show()
-			specWarnCannons:Play("watchstep")
+			warnCannons:Show()
+			warnCannons:Play("watchstep")
 		end
 	end
 end

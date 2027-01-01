@@ -42,39 +42,49 @@ else
 	--Ultimates cast every 22 seconds give or take (does energy start on cast finish or cast start, if cast start, 22 for all, if cast finish, it'll be 22-27)
 	--Golem Lord Argelmach
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30783))
-	--local warnPossessed						= mod:NewTargetNoFilterAnnounce(464939, 2)
-	local specWarnChainLightning				= mod:NewSpecialWarningInterrupt(463821, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnGTFO							= mod:NewSpecialWarningGTFO(464473, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Regular Warnings
+	--local warnPossessed						= mod:Warning({type = "target", spellId = 464939, color = 1, noFilter = true, legacyOption = "announce464939target"})
+	--Special Warnings
+	local warnChainLightning				= mod:Warning({type = "interrupt", spellId = 463821, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn463821interrupt"})
+	local warnGTFO							= mod:Warning({type = "gtfo", spellId = 464473, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn464473gtfo"})
 	mod:AddNamePlateOption("NPOnOverdrive", 463852)
 	--Arcanotron Mk. II
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30785))
-	local warnArcaneOvercharge					= mod:NewCountAnnounce(470014, 3)--Fallback if not opted into special warning
-	local specWarnArcaneOvercharge				= mod:NewSpecialWarningCount(470014, "Tank", nil, nil, 1, 2, nil, nil, "catchballs")--Tank default, per journal
-	local specWarnPowerGeneratorSoak			= mod:NewSpecialWarningSoakCount(470073, "Dps", nil, nil, 2, 2, nil, nil, "helpsoak")
+	--Regular Warnings
+	local warnArcaneOvercharge					= mod:Warning({type = "count", spellId = 470014, color = 2, legacyOption = "announce470014count"})--Fallback if not opted into special warning
+	--Special Warnings
+	local warnArcaneOverchargeSoak				= mod:Warning({type = "soakcount", spellId = 470014, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "catchballs", legacyOption = "SpecWarn470014count"})--Tank default, per journal
+	local warnPowerGeneratorSoak			= mod:Warning({type = "soakcount", spellId = 470073, color = 2, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn470073soakcount"})
 	local timerArcaneOverchargeCD				= mod:NewCDCountTimer(51.0, 470014, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)--Set to tank only by default?
 	local timerPowerGeneratorSoakCD				= mod:NewCDCountTimer(22, 470073, nil, nil, nil, 5)
 	--Magmatron Mk. II
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30787))
-	local warnMeltArmor							= mod:NewStackAnnounce(470655, 2)
-	local specWarnFlamethrower					= mod:NewSpecialWarningCount(467919, nil, nil, nil, 1, 2, nil, nil, "frontal")--Not a dodge warning on purpose because you don't always want to dodge it
-	local specWarnIncineration					= mod:NewSpecialWarningCount(463823, nil, nil, nil, 2, 2, nil, nil, "aesoon")
+	--Regular Warnings
+	local warnMeltArmor							= mod:Warning({type = "stack", spellId = 470655, color = 1, legacyOption = "announce470655stack"})
+	--Special Warnings
+	local warnFlamethrower					= mod:Warning({type = "count", spellId = 467919, color = 1, special = true, voiceVersion = 2, voice = "frontal", legacyOption = "SpecWarn467919count"})--Not a dodge warning on purpose because you don't always want to dodge it
+	local warnIncineration					= mod:Warning({type = "count", spellId = 463823, color = 2, special = true, voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn463823count"})
 	local timerFlamethrowerCD					= mod:NewCDCountTimer(21.8, 467919, nil, nil, nil, 3)
 	local timerIncinerationCD					= mod:NewCDCountTimer(22, 463823, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON)
 	--Toxitron Mk. II
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30789))
-	local warnPoisonMist						= mod:NewCountAnnounce(463837, 2)
-	local warnChemicalBomb						= mod:NewCountAnnounce(463829, 2, nil, "Tank", 2)--Really only tanks need to know new puddles up to clear them with magmatron
-	local specWarnPoisonMist					= mod:NewSpecialWarningMoveTo(463837, "-Tank", nil, nil, 1, 2, nil, nil, "movetoflamethrower")
+	--Regular Warnings
+	local warnPoisonMist						= mod:Warning({type = "count", spellId = 463837, color = 1, legacyOption = "announce463837count"})
+	local warnChemicalBomb						= mod:Warning({type = "count", spellId = 463829, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce463829count2"})--Really only tanks need to know new puddles up to clear them with magmatron
+	--Special Warnings
+	local warnPoisonMistMoveTo					= mod:Warning({type = "moveto", spellId = 463837, color = 1, special = true, optionDefault = "-Tank", voiceVersion = 2, voice = "movetoflamethrower", legacyOption = "SpecWarn463837moveto"})
 	local timerChemicalBombCD					= mod:NewCDCountTimer(7, 463829, nil, "Tank", 2, 3)
 	local timerPoisonMistCD						= mod:NewCDCountTimer(22, 463837, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 	--Electron Mk. II
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30792))
-	local warnLiveWire							= mod:NewTargetCountAnnounce(467926, 2)
-	local warnLethalAttraction					= mod:NewCountAnnounce(463847, 2)
-	local warnLethalAttractionOver				= mod:NewFadesAnnounce(463847, 1)
-	local specWarnLiveWire						= mod:NewSpecialWarningMoveAway(467926, nil, nil, nil, 1, 2, nil, nil, "scatter")
+	--Regular Warnings
+	local warnLiveWire							= mod:Warning({type = "targetcount", spellId = 467926, color = 1, legacyOption = "announce467926targetcount"})
+	local warnLethalAttraction					= mod:Warning({type = "count", spellId = 463847, color = 1, legacyOption = "announce463847count"})
+	local warnLethalAttractionOver				= mod:Warning({type = "fades", spellId = 463847, color = 0, legacyOption = "announce463847fades"})
+	--Special Warnings
+	local warnLiveWireMoveAway						= mod:Warning({type = "moveaway", spellId = 467926, color = 1, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn467926moveaway"})
 	local yellLiveWire							= mod:NewShortYell(467926)
-	local specWarnLethalAttraction				= mod:NewSpecialWarningMoveTo(463847, nil, nil, nil, 1, 2, nil, nil, "linegather")
+	local warnLethalAttractionMoveTo				= mod:Warning({type = "moveto", spellId = 463847, color = 1, special = true, voiceVersion = 2, voice = "linegather", legacyOption = "SpecWarn463847moveto"})
 	local yellLethalAttraction					= mod:NewIconRepeatYell(463847, DBM_CORE_L.AUTO_YELL_ANNOUNCE_TEXT.shortyell)
 	local timerLiveWireCD						= mod:NewCDCountTimer(34, 467926, nil, nil, nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerLethalAttractionCD				= mod:NewCDCountTimer(22, 463847, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON)
@@ -117,32 +127,32 @@ else
 	function mod:SPELL_CAST_START(args)
 		local spellId = args.spellId
 		if spellId == 463821 and self:CheckInterruptFilter(args.sourceGUID, nil, true) then
-			specWarnChainLightning:Show(args.sourceName)
-			specWarnChainLightning:Play("kickcast")
+			warnChainLightning:Show(args.sourceName)
+			warnChainLightning:Play("kickcast")
 		elseif spellId == 470014 then
 			self.vb.overchargeCount = self.vb.overchargeCount + 1
-			if self.Options.SpecWarn470014count then
-				specWarnArcaneOvercharge:Show(self.vb.overchargeCount)
-				specWarnArcaneOvercharge:Play("catchballs")
+			if warnArcaneOverchargeSoak.option and self.Options[warnArcaneOverchargeSoak.option] then
+				warnArcaneOverchargeSoak:Show(self.vb.overchargeCount)
+				warnArcaneOverchargeSoak:Play("catchballs")
 			else
 				warnArcaneOvercharge:Show(self.vb.overchargeCount)
 			end
 			timerArcaneOverchargeCD:Start(nil, self.vb.overchargeCount+1)
 		elseif spellId == 470073 then
 			self.vb.generatorCount = self.vb.generatorCount + 1
-			specWarnPowerGeneratorSoak:Show(self.vb.generatorCount)
-			specWarnPowerGeneratorSoak:Play("helpsoak")
+			warnPowerGeneratorSoak:Show(self.vb.generatorCount)
+			warnPowerGeneratorSoak:Play("helpsoak")
 			--Toxitron -- > Electron --> Magmatron --> Arcanotron
 			timerPoisonMistCD:Start(self:IsHeroic() and 32.7 or 34.9, self.vb.mistCount+1)
 		elseif spellId == 467919 then
 			self.vb.flamethrowerCount = self.vb.flamethrowerCount + 1
-			specWarnFlamethrower:Show(self.vb.flamethrowerCount)
-			specWarnFlamethrower:Play("frontal")
+			warnFlamethrower:Show(self.vb.flamethrowerCount)
+			warnFlamethrower:Play("frontal")
 			timerFlamethrowerCD:Start(nil, self.vb.flamethrowerCount+1)
 		elseif spellId == 463823 then
 			self.vb.incinerationCount = self.vb.incinerationCount + 1
-			specWarnIncineration:Show(self.vb.incinerationCount)
-			specWarnIncineration:Play("aesoon")
+			warnIncineration:Show(self.vb.incinerationCount)
+			warnIncineration:Play("aesoon")
 			--Toxitron -- > Electron --> Magmatron --> Arcanotron
 			timerPowerGeneratorSoakCD:Start(self:IsHeroic() and 30.3 or 35, self.vb.generatorCount+1)
 		elseif spellId == 463829 then
@@ -184,12 +194,12 @@ else
 			local icon = self.vb.lastIcon
 			if args:IsPlayer() then
 				playerIsInPair = true
-				specWarnLethalAttraction:Show(args.sourceName)
-				specWarnLethalAttraction:Play("linegather")
+				warnLethalAttractionMoveTo:Show(args.sourceName)
+				warnLethalAttractionMoveTo:Play("linegather")
 			elseif args:IsPlayerSource() then
 				playerIsInPair = true
-				specWarnLethalAttraction:Show(args.destName)
-				specWarnLethalAttraction:Play("linegather")
+				warnLethalAttractionMoveTo:Show(args.destName)
+				warnLethalAttractionMoveTo:Play("linegather")
 			end
 			if playerIsInPair then
 				self:Unschedule(FatalYellRepeater)
@@ -199,8 +209,8 @@ else
 			self.vb.lastIcon = self.vb.lastIcon + 1
 		elseif spellId == 463837 then
 			if args:IsPlayer() then
-				specWarnPoisonMist:Show(flameThrower)
-				specWarnPoisonMist:Play("movetoflamethrower")
+				warnPoisonMistMoveTo:Show(flameThrower)
+				warnPoisonMistMoveTo:Play("movetoflamethrower")
 			end
 		end
 	end
@@ -220,8 +230,8 @@ else
 	end
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 464473 and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE
@@ -266,8 +276,8 @@ else
 	end
 	function mod:RAID_BOSS_WHISPER(msg)
 		if msg:find("467926") then--Eruption Backup (if scan fails)
-			specWarnLiveWire:Show()
-			specWarnLiveWire:Play("scatter")
+			warnLiveWireMoveAway:Show()
+			warnLiveWireMoveAway:Play("scatter")
 			yellLiveWire:Yell()
 		end
 	end

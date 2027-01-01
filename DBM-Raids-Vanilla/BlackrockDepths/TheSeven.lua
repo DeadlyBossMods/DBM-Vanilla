@@ -52,18 +52,20 @@ else
 	--]]
 	--General
 	--mod:AddNamePlateOption("NPOnHoney", 443983)
-	local specWarnGTFO							= mod:NewSpecialWarningGTFO(464350, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	local warnGTFO							= mod:Warning({type = "gtfo", spellId = 464350, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn464350gtfo"})
 
 	local berserkTimer							= mod:NewBerserkTimer(600)
 	mod:AddSetIconOption("SetIconOnCorp", 464371, true, 5, {1, 2, 3})
 	--Anger'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30766))
-	local warnSunderArmor						= mod:NewStackAnnounce(464347, 3, nil, "Tank|Healer")
-	local warnMortalStrike						= mod:NewTargetNoFilterAnnounce(464348, 3, nil, "Tank|Healer")
-	local warnBladestorm						= mod:NewTargetNoFilterAnnounce(465652, 3)
+	--Regular Warnings
+	local warnSunderArmor						= mod:Warning({type = "stack", spellId = 464347, color = 2, optionDefault = "Tank|Healer", legacyOption = "announce464347stack"})
+	local warnMortalStrike						= mod:Warning({type = "target", spellId = 464348, color = 2, optionDefault = "Tank|Healer", noFilter = true, legacyOption = "announce464348target"})
+	local warnBladestorm						= mod:Warning({type = "target", spellId = 465652, color = 2, noFilter = true, legacyOption = "announce465652target"})
 
-	--local specWarnSunderArmor					= mod:NewSpecialWarningTaunt(464347, nil, nil, nil, 1, 2)
-	local specWarnBladestorm					= mod:NewSpecialWarningYou(465652, nil, nil, nil, 1, 2)
+	--Special Warnings
+	--local warnSunderArmorTaunt					= mod:Warning({type = "taunt", spellId = 464347, color = 1, special = true, voiceVersion = 2, legacyOption = "SpecWarn464347taunt"})
+	local warnBladestormYou					= mod:Warning({type = "you", spellId = 465652, color = 1, special = true, voiceVersion = 2, legacyOption = "SpecWarn465652you"})
 	local yellBladestorm						= mod:NewShortYell(465652)
 	--local yellHoneyMarinadeFades				= mod:NewShortFadesYell(438025)
 
@@ -73,10 +75,12 @@ else
 
 	--Gloom'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30769))
-	local warnRend								= mod:NewTargetNoFilterAnnounce(464358, 2, nil, false)
-	local warnRecklessness						= mod:NewTargetNoFilterAnnounce(464361, 3, nil, "Tank|Healer")
+	--Regular Warnings
+	local warnRend								= mod:Warning({type = "target", spellId = 464358, color = 1, optionDefault = false, noFilter = true, legacyOption = "announce464358target"})
+	local warnRecklessness						= mod:Warning({type = "target", spellId = 464361, color = 2, optionDefault = "Tank|Healer", noFilter = true, legacyOption = "announce464361target"})
 
-	local specWarnRampage						= mod:NewSpecialWarningDefensive(464359, nil, nil, nil, 1, 2, nil, nil, "defensive")
+	--Special Warnings
+	local warnRampage						= mod:Warning({type = "defensive", spellId = 464359, color = 1, special = true, voiceVersion = 2, voice = "defensive", legacyOption = "SpecWarn464359defensive"})
 
 	local timerRendCD							= mod:NewCDTimer(17, 464358, nil, false, nil, 3)
 	local timerRampageCD						= mod:NewCDTimer(17, 464359, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -84,19 +88,21 @@ else
 	--Doom'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30767))
 
-	local specWarnShadowBoltVolley				= mod:NewSpecialWarningInterrupt(464331, false, nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnBanish						= mod:NewSpecialWarningDispel(464333, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnSummonFelguard				= mod:NewSpecialWarningInterruptCount(464334, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnShadowBoltVolley				= mod:Warning({type = "interrupt", spellId = 464331, color = 1, special = true, optionDefault = false, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn464331interrupt"})
+	local warnBanish						= mod:Warning({type = "dispel", spellId = 464333, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn464333dispel"})
+	local warnSummonFelguard				= mod:Warning({type = "interruptcount", spellId = 464334, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn464334interruptcount"})
 
 	local timerShadowBoltVolleyCD				= mod:NewCDTimer(6, 464331, nil, false, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)--Spammed except when reset by phasing
 	local timerBanishCD							= mod:NewCDTimer(4.9, 464333, nil, nil, nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)--4.9-12.2
 	local timerSummonFelguardCD					= mod:NewCDTimer(33, 464334, nil, "HasInterrupt", nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 	--Dope'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30768))
-	local warnFanofKnives						= mod:NewSpellAnnounce(464353, 2)
-	local warnSmokeBomb							= mod:NewSpellAnnounce(469628, 2)
+	--Regular Warnings
+	local warnFanofKnives						= mod:Warning({type = "spell", spellId = 464353, color = 1, legacyOption = "announce464353spell"})
+	local warnSmokeBomb							= mod:Warning({type = "spell", spellId = 469628, color = 1, legacyOption = "announce469628spell"})
 
-	local specWarnSmokeBomb						= mod:NewSpecialWarningMove(469628, nil, nil, nil, 1, 2, nil, nil, "moveboss")--Move is for 464356 on a boss
+	--Special Warnings
+	local warnSmokeBombMove						= mod:Warning({type = "move", spellId = 469628, color = 1, special = true, voiceVersion = 2, voice = "moveboss", legacyOption = "SpecWarn469628move"})--Move is for 464356 on a boss
 
 	local timerFanofKnivesCD					= mod:NewCDTimer(10.9, 464353, nil, nil, nil, 3)
 	local timerSmokeBombCD						= mod:NewCDTimer(33, 469628, nil, nil, nil, 5)
@@ -104,10 +110,10 @@ else
 	--Hate'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30770))
 
-	local specWarnMagmaBolt						= mod:NewSpecialWarningInterrupt(464363, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnMagmaBurn						= mod:NewSpecialWarningDispel(464362, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnSummonFireElemental			= mod:NewSpecialWarningSwitch(469636, nil, nil, nil, 1, 2, nil, nil, "killmob")
-	local specWarnFireNova						= mod:NewSpecialWarningInterruptCount(464367, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	local warnMagmaBolt						= mod:Warning({type = "interrupt", spellId = 464363, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn464363interrupt"})
+	local warnMagmaBurn						= mod:Warning({type = "dispel", spellId = 464362, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn464362dispel"})
+	local warnSummonFireElemental			= mod:Warning({type = "switch", spellId = 469636, color = 1, special = true, voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn469636switch"})
+	local warnFireNova						= mod:Warning({type = "interruptcount", spellId = 464367, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn464367interruptcount"})
 
 	--local timerMagmaBoltCD					= mod:NewAITimer(33, 464363, nil, "HasInterrupt", nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 	local timerSummonFireElementalCD			= mod:NewCDTimer(33, 469636, nil, nil, nil, 1, nil, DBM_COMMON_L.DAMAGE_ICON)
@@ -116,12 +122,14 @@ else
 	mod:AddSetIconOption("SetIconOnFireElemental", 469636, true, 5, {4})
 	--Seeth'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30771))
-	local warnBlizzard							= mod:NewTargetAnnounce(464337, 2)
+	--Regular Warnings
+	local warnBlizzard							= mod:Warning({type = "target", spellId = 464337, color = 1, legacyOption = "announce464337target"})
 
-	local specWarnBlizzard						= mod:NewSpecialWarningMoveAway(464337, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnBlizzardMoveAway						= mod:Warning({type = "moveaway", spellId = 464337, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn464337moveaway"})
 	local yellBlizzard							= mod:NewYell(464337)
 	local yellBlizzardFades						= mod:NewShortFadesYell(464337)
-	local specWarnBitterCold					= mod:NewSpecialWarningMoveAway(464341, nil, nil, nil, 3, 2, nil, nil, "scatter")
+	local warnBitterCold					= mod:Warning({type = "moveaway", spellId = 464341, color = 3, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn464341moveaway"})
 	local yellBitterCold						= mod:NewYell(464341, nil, false)
 	local yellBitterColdFades					= mod:NewShortFadesYell(464341, nil, false)
 
@@ -129,12 +137,14 @@ else
 	local timerBitterColdCD						= mod:NewCDTimer(33, 464341, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON)
 	--Vile'rel
 	mod:AddTimerLine(DBM:EJ_GetSectionInfo(30772))
-	local warnTerrify							= mod:NewCastAnnounce(469711, 3)
-	local warnMindTorrent						= mod:NewTargetNoFilterAnnounce(469722, 4)
+	--Regular Warnings
+	local warnTerrify							= mod:Warning({type = "cast", spellId = 469711, color = 2, legacyOption = "announce469711cast"})
+	local warnMindTorrent						= mod:Warning({type = "target", spellId = 469722, color = 3, noFilter = true, legacyOption = "announce469722target"})
 
-	local specWarnRespite						= mod:NewSpecialWarningSwitchCustom(464344, "Dps", nil, nil, 1, 2, nil, nil, "attackshield")
-	local specWarnTerrifyDispel					= mod:NewSpecialWarningDispel(469711, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnMindTorrent					= mod:NewSpecialWarningMoveTo(469722, nil, nil, nil, 1, 2, nil, nil, "gathershare")
+	--Special Warnings
+	local warnRespite						= mod:Warning({type = "switchcustom", spellId = 464344, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "attackshield", legacyOption = "SpecWarn464344switchcustom"})
+	local warnTerrifyDispel					= mod:Warning({type = "dispel", spellId = 469711, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn469711dispel"})
+	local warnMindTorrentMoveTo					= mod:Warning({type = "moveto", spellId = 469722, color = 1, special = true, voiceVersion = 2, voice = "gathershare", legacyOption = "SpecWarn469722moveto"})
 	local yellMindTorrent						= mod:NewYell(469722, DBM_COMMON_L.GROUPSOAK, nil, nil, "YELL")
 
 	local timerRespiteCD						= mod:NewCDTimer(11.6, 464344, nil, "Dps", nil, 1, nil, DBM_COMMON_L.DAMAGE_ICON)
@@ -151,7 +161,7 @@ else
 	function mod:BladestormTarget(targetname, uId)
 		if not targetname then return end
 		if targetname == UnitName("player") then
-			specWarnBladestorm:Show()
+			warnBladestormYou:Show()
 			yellBladestorm:Yell()
 		else
 			warnBladestorm:Show(targetname)
@@ -206,22 +216,22 @@ else
 		elseif spellId == 464359 then
 			timerRampageCD:Start(nil, args.sourceGUID)
 			if self:IsTanking("player", nil, nil, true, args.sourceGUID) then
-				specWarnRampage:Show()
-				specWarnRampage:Play("defensive")
+				warnRampage:Show()
+				warnRampage:Play("defensive")
 			end
 		elseif spellId == 464361 then
 			timerRecklessnessCD:Start(nil, args.sourceGUID)
 		elseif spellId == 464331 and self.vb.activeBossGUID == args.sourceGUID then
 			timerShadowBoltVolleyCD:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then--Count interrupt, so cooldown is not checked
-				specWarnShadowBoltVolley:Show(args.sourceName)
-				specWarnShadowBoltVolley:Play("kickcast")
+				warnShadowBoltVolley:Show(args.sourceName)
+				warnShadowBoltVolley:Play("kickcast")
 			end
 		elseif spellId == 464363 and self.vb.activeBossGUID == args.sourceGUID then
 			--timerMagmaBoltCD:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then--Count interrupt, so cooldown is not checked
-				specWarnMagmaBolt:Show(args.sourceName)
-				specWarnMagmaBolt:Play("kickcast")
+				warnMagmaBolt:Show(args.sourceName)
+				warnMagmaBolt:Play("kickcast")
 			end
 		elseif spellId == 464334 then
 			if not castsPerGUID[args.sourceGUID] then
@@ -236,11 +246,11 @@ else
 				timerShadowBoltVolleyCD:Start(2.4)
 			end
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then--Count interrupt, so cooldown is not checked
-				specWarnSummonFelguard:Show(args.sourceName, count)
+				warnSummonFelguard:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnSummonFelguard:Play("kick"..count.."r")
+					warnSummonFelguard:Play("kick"..count.."r")
 				else
-					specWarnSummonFelguard:Play("kickcast")
+					warnSummonFelguard:Play("kickcast")
 				end
 			end
 		elseif spellId == 464367 then
@@ -252,11 +262,11 @@ else
 			castsPerGUID[args.sourceGUID] = castsPerGUID[args.sourceGUID] + 1
 			local count = castsPerGUID[args.sourceGUID]
 			if self:CheckInterruptFilter(args.sourceGUID, false, false) then--Count interrupt, so cooldown is not checked
-				specWarnFireNova:Show(args.sourceName, count)
+				warnFireNova:Show(args.sourceName, count)
 				if count < 6 then
-					specWarnFireNova:Play("kick"..count.."r")
+					warnFireNova:Play("kick"..count.."r")
 				else
-					specWarnFireNova:Play("kickcast")
+					warnFireNova:Play("kickcast")
 				end
 			end
 		elseif spellId == 464333 then
@@ -265,12 +275,12 @@ else
 			warnSmokeBomb:Show()
 			--timerSmokeBombCD:Start(nil, args.sourceGUID)--Only cast once per rotation
 		elseif spellId == 469636 then
-			specWarnSummonFireElemental:Show()
-			specWarnSummonFireElemental:Play("killmob")
+			warnSummonFireElemental:Show()
+			warnSummonFireElemental:Play("killmob")
 			--timerSummonFireElementalCD:Start(nil, args.sourceGUID)--Only cast once per rotation
 		elseif spellId == 464341 then
-			specWarnBitterCold:Show()
-			specWarnBitterCold:Play("scatter")
+			warnBitterCold:Show()
+			warnBitterCold:Play("scatter")
 			--timerBitterColdCD:Start(nil, args.sourceGUID)--Only cast once per rotation
 		elseif spellId == 469711 then
 			warnTerrify:Show()
@@ -325,8 +335,8 @@ else
 			--	remaining = expireTime-GetTime()
 			--end
 			--if (not remaining or remaining and remaining < 6.1) and not UnitIsDeadOrGhost("player") then
-			--	specWarnSunderArmor:Show(args.destName)
-			--	specWarnSunderArmor:Play("tauntboss")
+			--	warnSunderArmorTaunt:Show(args.destName)
+			--	warnSunderArmorTaunt:Play("tauntboss")
 			--else
 			warnSunderArmor:Show(args.destName, amount)
 			--end
@@ -337,20 +347,20 @@ else
 		elseif spellId == 464361 then
 			warnRecklessness:Show(args.destName)
 		elseif spellId == 464333 and self:CheckDispelFilter("magic") then
-			specWarnBanish:Show(args.destName)
-			specWarnBanish:Play("dispelnow")
+			warnBanish:Show(args.destName)
+			warnBanish:Play("dispelnow")
 		elseif spellId == 464356 and args:IsDestTypeHostile() then
 			if self:IsTanking("player", nil, nil, true, args.destGUID) then
-				specWarnSmokeBomb:Show()
-				specWarnSmokeBomb:Play("moveboss")
+				warnSmokeBombMove:Show()
+				warnSmokeBombMove:Play("moveboss")
 			end
 		elseif spellId == 464362 and self:CheckDispelFilter("magic") then
-			specWarnMagmaBurn:Show(args.destName)
-			specWarnMagmaBurn:Play("dispelnow")
+			warnMagmaBurn:Show(args.destName)
+			warnMagmaBurn:Play("dispelnow")
 		elseif spellId == 464337 then
 			if args:IsPlayer() then
-				specWarnBlizzard:Show()
-				specWarnBlizzard:Play("runout")
+				warnBlizzardMoveAway:Show()
+				warnBlizzardMoveAway:Play("runout")
 				yellBlizzard:Yell()
 				yellBlizzardFades:Countdown(spellId)
 			else
@@ -362,15 +372,15 @@ else
 				yellBitterColdFades:Countdown(spellId)
 			end
 		elseif spellId == 464344 then
-			specWarnRespite:Show(args.destName)
-			specWarnRespite:Play("attackshield")
+			warnRespite:Show(args.destName)
+			warnRespite:Play("attackshield")
 		elseif spellId == 469711 and self:CheckDispelFilter("magic") then
-			specWarnTerrifyDispel:Show(args.destName)
-			specWarnTerrifyDispel:Play("dispelnow")
+			warnTerrifyDispel:Show(args.destName)
+			warnTerrifyDispel:Play("dispelnow")
 		elseif spellId == 469723 then
 			if args:IsPlayer() then
-				specWarnMindTorrent:Show(DBM_COMMON_L.ALLIES)
-				specWarnMindTorrent:Play("gathershare")
+				warnMindTorrentMoveTo:Show(DBM_COMMON_L.ALLIES)
+				warnMindTorrentMoveTo:Play("gathershare")
 				yellMindTorrent:Yell()
 			else
 				warnMindTorrent:Show(args.destName)
@@ -444,8 +454,8 @@ else
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if (spellId == 464350 or spellId == 464339) and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

@@ -35,13 +35,15 @@ else
 	source.id = 15954 and (type = "begincast" or type = "cast")
 	 or (source.type = "NPC" and source.firstSeen = timestamp) or (target.type = "NPC" and target.firstSeen = timestamp)
 	--]]
-	local warnTeleportNow	= mod:NewAnnounce("WarningTeleportNow", 3, "135736")
-	local warnTeleportSoon	= mod:NewAnnounce("WarningTeleportSoon", 2, "135736")
-	local warnBlink			= mod:NewSpellAnnounce(29208, 3)
-	local warnCurse			= mod:NewSpellAnnounce(29213, 2)
+	--Regular Warnings
+	local warnTeleportNow	= mod:Warning({type = "text", text = "WarningTeleportNow", color = 2, icon = "135736"})
+	local warnTeleportSoon	= mod:Warning({type = "text", text = "WarningTeleportSoon", color = 1, icon = "135736"})
+	local warnBlink			= mod:Warning({type = "spell", spellId = 29208, color = 2, legacyOption = "announce29208spell"})
+	local warnCurse			= mod:Warning({type = "spell", spellId = 29213, color = 1, legacyOption = "announce29213spell"})
 
-	local specWarnAdds		= mod:NewSpecialWarningAdds(29252, "-Healer", nil, nil, 1, 2, nil, "136187", "killmob")
-	local specWarnCurse 	= mod:NewSpecialWarningDispel(29213, "RemoveCurse", nil, nil, 1, 2, nil, nil, "dispelnow")
+	--Special Warnings
+	local warnAdds		= mod:Warning({type = "adds", spellId = 29252, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, iconOverride = "136187", voice = "killmob", legacyOption = "SpecWarn29252adds"})
+	local warnCurseDispel 	= mod:Warning({type = "dispel", spellId = 29213, color = 1, special = true, optionDefault = "RemoveCurse", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn29213dispel"})
 
 	local timerTeleport		= mod:NewTimer(90, "TimerTeleport", "135736", nil, nil, 6)
 	local timerTeleportBack	= mod:NewTimer(70, "TimerTeleportBack", "135736", nil, nil, 6)
@@ -163,9 +165,9 @@ else
 		if args:IsSpell(29213) and args:IsDestTypePlayer() then
 			curseTargets[args.destName] = true
 			UpdateCurseFrame()
-			if self.Options.SpecWarn29213dispel then
-				specWarnCurse:CombinedShow(0.5, args.destName)
-				specWarnCurse:ScheduleVoice(0.5, "dispelnow")
+			if (warnCurseDispel.option and self.Options[warnCurseDispel.option]) then
+				warnCurseDispel:CombinedShow(0.5, args.destName)
+				warnCurseDispel:ScheduleVoice(0.5, "dispelnow")
 			end
 		end
 	end
@@ -179,7 +181,7 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(29213) then
-			if not self.Options.SpecWarn29213dispel then
+			if not (warnCurseDispel.option and self.Options[warnCurseDispel.option]) then
 				warnCurse:Show()
 			end
 			timerCurse:Start()
@@ -202,8 +204,8 @@ else
 			self:Balcony()
 		elseif msg == "Adds" then
 			self.vb.addsCount = self.vb.addsCount + 1
-			specWarnAdds:Show()
-			specWarnAdds:Play("killmob")
+			warnAdds:Show()
+			warnAdds:Play("killmob")
 			if self.vb.teleCount == 0 then
 				if self.vb.addsCount < 3 then
 					timerAddsCD:Start("v25.9-42", self.vb.addsCount + 1)

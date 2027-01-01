@@ -36,11 +36,13 @@ else
 		"UNIT_SPELLCAST_SUCCEEDED"
 	)
 
-	local warnMark		= mod:NewTargetNoFilterAnnounce(24210, 3)
-	local warnPain		= mod:NewTargetNoFilterAnnounce(24212, 2, nil, "RemoveMagic")
-	local warnVanish	= mod:NewSpellAnnounce(24223,2)
+	--Regular Warnings
+	local warnMark		= mod:Warning({type = "target", spellId = 24210, color = 2, noFilter = true, legacyOption = "announce24210target"})
+	local warnPain		= mod:Warning({type = "target", spellId = 24212, color = 1, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce24212target"})
+	local warnVanish	= mod:Warning({type = "spell", spellId = 24223, color = 1, legacyOption = "announce24223spell"})
 
-	local specWarnMark	= mod:NewSpecialWarningYou(24210, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnMarkYou	= mod:Warning({type = "you", spellId = 24210, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn24210you"})
 
 	local timerPain		= mod:NewTargetTimer(18, 24212, nil, "RemoveMagic", nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerVanish	= mod:NewBuffActiveTimer("v43.7-61.5", 24223, nil, nil, nil, 6)
@@ -56,8 +58,8 @@ else
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(24210) then
 			if args:IsPlayer() then
-				specWarnMark:Show()
-				specWarnMark:Play("targetyou")
+				warnMarkYou:Show()
+				warnMarkYou:Play("targetyou")
 			else
 				warnMark:Show(args.destName)
 			end

@@ -23,9 +23,9 @@ if DBM:IsRestricted() then
 		"UNIT_SPELLCAST_CHANNEL_START target"
 	)
 	--Deep Breath is a 5 s cast (Breath, 1297517 on Forever). Its emote follows the cast start by 0.20-0.22 s (6 of 6 breaths in 3 logs)
-	local specWarnBreath			= mod:NewSpecialWarningDodgeCount(17086, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
+	local warnBreath				= mod:Warning({type = "dodgecount", spellId = 17086, color = 3, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn17086dodgecount"})
 	local timerBreath				= mod:NewCastTimer(4.8, 17086, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON, nil, 1, 5)
-	local specWarnBlastNova			= mod:NewSpecialWarningSpell(1298428, "Melee", nil, nil, 2, 2, nil, nil, "runout")
+	local warnBlastNova				= mod:Warning({type = "spell", spellId = 1298428, color = 2, special = true, optionDefault = "Melee", voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn1298428spell"})
 
 	mod:AddBoolOption("WarnTargetCasts", true, "announce")
 
@@ -51,8 +51,8 @@ if DBM:IsRestricted() then
 	--castBarID is public; it also tells whether the target is still the same unit
 	local function checkBlastNova(castBarID)
 		if select(10, UnitCastingInfo("target")) == castBarID then
-			specWarnBlastNova:Show()
-			specWarnBlastNova:Play("runout")
+			warnBlastNova:Show()
+			warnBlastNova:Play("runout")
 		end
 	end
 
@@ -61,7 +61,7 @@ if DBM:IsRestricted() then
 		if self.Options.WarnTargetCasts then
 			DBM:AddSecretGenericWarning("target", spellID, nil, true, false)
 		end
-		if self.Options[specWarnBlastNova.option] then
+		if warnBlastNova.option and self.Options[warnBlastNova.option] then
 			local castBarID = select(10, UnitCastingInfo("target"))
 			if not self:issecretvalue(castBarID) and castBarID then
 				self:Schedule(2.1, checkBlastNova, castBarID)
@@ -80,8 +80,8 @@ if DBM:IsRestricted() then
 	function mod:CHAT_MSG_MONSTER_EMOTE()
 		if not self:AntiSpam(10, 1) then return end
 		self.vb.breathCount = self.vb.breathCount + 1
-		specWarnBreath:Show(self.vb.breathCount)
-		specWarnBreath:Play("breathsoon")
+		warnBreath:Show(self.vb.breathCount)
+		warnBreath:Play("breathsoon")
 		timerBreath:Start()
 	end
 else
@@ -101,19 +101,21 @@ else
 	)
 
 	--Todo, adds stuff (if they exist) with classic IDs
-	--local warnWhelpsSoon		= mod:NewAnnounce("WarnWhelpsSoon", 1, 69004)
-	local warnFireball			= mod:NewTargetNoFilterAnnounce(18392, 2, nil, false)
-	local warnWingBuffet		= mod:NewSpellAnnounce(18500, 2, nil, "Tank", 1)
-	local warnKnockAway			= mod:NewTargetNoFilterAnnounce(19633, 2, nil, false)
-	local warnPhase 			= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
-	local warnPhase3Soon		= mod:NewPrePhaseAnnounce(3)
+	--Regular Warnings
+	--local warnWhelpsSoon		= mod:Warning({type = "text", text = "WarnWhelpsSoon", color = 0, icon = 69004})
+	local warnFireball			= mod:Warning({type = "target", spellId = 18392, color = 1, optionDefault = false, noFilter = true, legacyOption = "announce18392target"})
+	local warnWingBuffet		= mod:Warning({type = "spell", spellId = 18500, color = 1, optionDefault = "Tank", optionVersion = 1, legacyOption = "announce18500spell1"})
+	local warnKnockAway			= mod:Warning({type = "target", spellId = 19633, color = 1, optionDefault = false, noFilter = true, legacyOption = "announce19633target"})
+	local warnPhase 			= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase3Soon		= mod:Warning({type = "prestage", spellId = 3, color = 1, legacyOption = "announce3prestage"})
 
-	local specWarnBellowingRoar		= mod:NewSpecialWarningSpell(18431, nil, nil, nil, 2, 2, nil, nil, "fearsoon")
-	local specWarnBreath			= mod:NewSpecialWarningSpell(17086, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
+	--Special Warnings
+	local warnBellowingRoar		= mod:Warning({type = "spell", spellId = 18431, color = 2, special = true, voiceVersion = 2, voice = "fearsoon", legacyOption = "SpecWarn18431spell"})
+	local warnBreath				= mod:Warning({type = "spell", spellId = 17086, color = 3, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn17086spell"})
 	local yellFireball				= mod:NewYell(18392)
-	--local specWarnBlastNova		= mod:NewSpecialWarningRun(68958, "Melee", nil, nil, 4, 2)
-	--local specWarnAdds			= mod:NewSpecialWarningAdds(68959, "-Healer", nil, nil, 1, 2)
+	--local warnBlastNova			= mod:Warning({type = "run", spellId = 68958, color = 4, special = true, optionDefault = "Melee", voiceVersion = 2, legacyOption = "SpecWarn68958run"})
+	--local warnAdds					= mod:Warning({type = "adds", spellId = 68959, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, legacyOption = "SpecWarn68959adds"})
 
 	local timerFlameBreathCD	= mod:NewVarTimer("v9.7-35.6", 18435, nil, "Tank|Healer", 3, 5)
 	local timerBreath			= mod:NewCastTimer(5, 17086, nil, nil, nil, 2)
@@ -124,9 +126,9 @@ else
 	--local timerBigAddCD			= mod:NewAddsTimer(44.9, 68959, nil, "-Healer")
 
 	-- First Deep Breath is on a fixed timer in SoD
-	local specWarnBreathSoon
+	local warnBreathSoon
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnBreathSoon = mod:NewSpecialWarningSoon(17086, nil, nil, nil, 2, 2)
+		warnBreathSoon = mod:Warning({type = "soon", spellId = 17086, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn17086soon"})
 	end
 
 	mod:AddBoolOption("SoundWTF3", true, "sound")
@@ -179,16 +181,16 @@ else
 		if args:IsSpell(17086, 18351, 18564, 18576, 18584, 18596, 18609, 18617) and args:IsSrcTypeHostile() then
 			timerBreath:Start()
 			if self:AntiSpam(8, 1) then
-				specWarnBreath:Show()
-				specWarnBreath:Play("breathsoon")
+				warnBreath:Show()
+				warnBreath:Play("breathsoon")
 			end
 		elseif args:IsSpell(18435) and args:IsSrcTypeHostile() then
 			timerFlameBreathCD:Start()
 		elseif args:IsSpell(18431) and args:IsSrcTypeHostile() then
 			timerRoarCD:Start()
 			if self:AntiSpam(3, 3) then
-				specWarnBellowingRoar:Show()
-				specWarnBellowingRoar:Play("fearsoon")
+				warnBellowingRoar:Show()
+				warnBellowingRoar:Play("fearsoon")
 			end
 		elseif args:IsSpell(18500) and args:IsSrcTypeHostile() then
 			warnWingBuffet:Show()
@@ -278,7 +280,7 @@ else
 						timerBreath:Start(29.1 + 5)
 						-- This is likely going to be the only Deep Breath that happens and the only one where we have an exact timing, so make sure everyone is as prepared as possible
 						-- with an extra special warning before the cast even starts
-						specWarnBreathSoon:Schedule(25)
+						warnBreathSoon:Schedule(25)
 					end
 				elseif phase == 2.5 then
 					warnPhase3Soon:Show()

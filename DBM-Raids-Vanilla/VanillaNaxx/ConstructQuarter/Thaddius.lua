@@ -34,15 +34,17 @@ else
 		"CHAT_MSG_MONSTER_YELL"
 	)
 
-	local warnShiftSoon			= mod:NewSoonAnnounce(28089, 3)
-	local warnShiftCasting		= mod:NewCastAnnounce(28089, 4)
-	local warnThrow				= mod:NewSpellAnnounce(28338, 3)
-	local warnThrowSoon			= mod:NewSoonAnnounce(28338, 2)
-	local warnPhase 			= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
+	--Regular Warnings
+	local warnShiftSoon			= mod:Warning({type = "soon", spellId = 28089, color = 2, legacyOption = "announce28089soon"})
+	local warnShiftCasting		= mod:Warning({type = "cast", spellId = 28089, color = 3, legacyOption = "announce28089cast"})
+	local warnThrow				= mod:Warning({type = "spell", spellId = 28338, color = 2, legacyOption = "announce28338spell"})
+	local warnThrowSoon			= mod:Warning({type = "soon", spellId = 28338, color = 1, legacyOption = "announce28338soon"})
+	local warnPhase 			= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
 
-	local warnChargeChanged		= mod:NewSpecialWarning("WarningChargeChanged", nil, nil, nil, 3, 12, nil, nil, 28089, nil, "movesoon")
-	local warnChargeNotChanged	= mod:NewSpecialWarning("WarningChargeNotChanged", false, nil, nil, 1, 12, nil, nil, 28089, nil, "dontmove")
+	--Special Warnings
+	local warnChargeChanged		= mod:Warning({type = "text", text = "WarningChargeChanged", color = 3, special = true, voiceVersion = 12, spellId = 28089, icon = "136116", voice = "movesoon"})
+	local warnChargeNotChanged	= mod:Warning({type = "text", text = "WarningChargeNotChanged", color = 1, special = true, optionDefault = false, voiceVersion = 12, spellId = 28089, icon = "136116", voice = "dontmove"})
 	local yellShift				= mod:NewShortPosYell(28089, DBM_CORE_L.AUTO_YELL_CUSTOM_POSITION)
 
 	local timerEnrage			= mod:NewBerserkTimer(300)

@@ -34,13 +34,15 @@ else
 	)
 
 	--TODO, enlarge dispel warning valid?
-	local warnSpiders		= mod:NewSpellAnnounce(24083, 2)
-	local warnPoisonVolley 	= mod:NewSpellAnnounce(24099, 2, nil, "RemovePoison")
-	local warnDrain			= mod:NewTargetNoFilterAnnounce(24300, 2, nil, "RemoveMagic|Healer")
-	local warnCorrosive		= mod:NewTargetNoFilterAnnounce(24111, 2, nil, "RemovePoison")
-	local warnEnlarge		= mod:NewTargetNoFilterAnnounce(24109, 3)
+	--Regular Warnings
+	local warnSpiders		= mod:Warning({type = "spell", spellId = 24083, color = 1, legacyOption = "announce24083spell"})
+	local warnPoisonVolley 	= mod:Warning({type = "spell", spellId = 24099, color = 1, optionDefault = "RemovePoison", legacyOption = "announce24099spell"})
+	local warnDrain			= mod:Warning({type = "target", spellId = 24300, color = 1, optionDefault = "RemoveMagic|Healer", noFilter = true, legacyOption = "announce24300target"})
+	local warnCorrosive		= mod:Warning({type = "target", spellId = 24111, color = 1, optionDefault = "RemovePoison", noFilter = true, legacyOption = "announce24111target"})
+	local warnEnlarge		= mod:Warning({type = "target", spellId = 24109, color = 2, noFilter = true, legacyOption = "announce24109target"})
 
-	local specWarnEnlarge	= mod:NewSpecialWarningDispel(24109, "MagicDispeller", nil, nil, 1, 2, nil, nil, "dispelboss")
+	--Special Warnings
+	local warnEnlargeDispel	= mod:Warning({type = "dispel", spellId = 24109, color = 1, special = true, optionDefault = "MagicDispeller", voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn24109dispel"})
 
 	local timerDrain		= mod:NewTargetTimer(7, 24300, nil, "RemoveMagic|Healer", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerCorrosive	= mod:NewTargetTimer(30, 24111, nil, "RemovePoison", nil, 5, nil, DBM_COMMON_L.POISON_ICON)
@@ -53,9 +55,9 @@ else
 			warnDrain:Show(args.destName)
 			timerDrain:Start(args.destName)
 		elseif args:IsSpell(24109) then
-			if self.Options.SpecWarn24109dispel then
-				specWarnEnlarge:Show(args.destName)
-				specWarnEnlarge:Play("dispelboss")
+			if (warnEnlargeDispel.option and self.Options[warnEnlargeDispel.option]) then
+				warnEnlargeDispel:Show(args.destName)
+				warnEnlargeDispel:Play("dispelboss")
 			else
 				warnEnlarge:Show(args.destName)
 			end

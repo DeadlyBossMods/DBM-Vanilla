@@ -32,16 +32,18 @@ else
 		"SPELL_CAST_SUCCESS 26051 26053 1215752 1215755"
 	)
 
-	local warnSting			= mod:NewTargetAnnounce(26180, 2)
-	local warnAcid			= mod:NewStackAnnounce(26050, 3, nil, "Tank", 2)
-	local warnPoison		= mod:NewSpellAnnounce(26053, 3)
-	local warnFrenzy		= mod:NewSpellAnnounce(26051, 3, nil, "Tank|RemoveEnrage|Healer")
-	local warnBerserk		= mod:NewSpellAnnounce(26068, 3)
-	local warnBerserkSoon	= mod:NewSoonAnnounce(26068, 2)
+	--Regular Warnings
+	local warnSting			= mod:Warning({type = "target", spellId = 26180, color = 1, legacyOption = "announce26180target"})
+	local warnAcid			= mod:Warning({type = "stack", spellId = 26050, color = 2, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce26050stack2"})
+	local warnPoison		= mod:Warning({type = "spell", spellId = 26053, color = 2, legacyOption = "announce26053spell"})
+	local warnFrenzy		= mod:Warning({type = "spell", spellId = 26051, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", legacyOption = "announce26051spell"})
+	local warnBerserk		= mod:Warning({type = "spell", spellId = 26068, color = 2, legacyOption = "announce26068spell"})
+	local warnBerserkSoon	= mod:Warning({type = "soon", spellId = 26068, color = 1, legacyOption = "announce26068soon"})
 
-	local specWarnAcid		= mod:NewSpecialWarningStack(26050, "Tank", 10, nil, nil, 1, 6, nil, nil, "stackhigh")
-	local specWarnAcidTaunt	= mod:NewSpecialWarningTaunt(26050, "Tank", nil, nil, 1, 2, nil, nil, "tauntboss")
-	local specWarnFrenzy	= mod:NewSpecialWarningDispel(26051, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "trannow")
+	--Special Warnings
+	local warnAcidStack		= mod:Warning({type = "stackyou", spellId = 26050, color = 1, special = true, optionDefault = "Tank", stacks = 10, voiceVersion = 6, voice = "stackhigh", legacyOption = "SpecWarn26050stack"})
+	local warnAcidTaunt	= mod:Warning({type = "taunt", spellId = 26050, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn26050taunt"})
+	local warnFrenzyDispel	= mod:Warning({type = "dispel", spellId = 26051, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 6, voice = "trannow", legacyOption = "SpecWarn26051dispel"})
 
 
 	local timerSting		= mod:NewBuffFadesTimer(12, 26180, nil, nil, nil, 3, nil, DBM_COMMON_L.POISON_ICON..DBM_COMMON_L.DEADLY_ICON)
@@ -98,9 +100,9 @@ else
 			timerPoison:Start()
 		elseif args:IsSpell(26051, 1215755) then
 			timerFrenzy:Start()
-			if self.Options.SpecWarn26051dispel then
-				specWarnFrenzy:Show(args.destName)
-				specWarnFrenzy:Play("trannow")
+			if (warnFrenzyDispel.option and self.Options[warnFrenzyDispel.option]) then
+				warnFrenzyDispel:Show(args.destName)
+				warnFrenzyDispel:Play("trannow")
 			else
 				warnFrenzy:Show()
 			end
@@ -114,11 +116,11 @@ else
 			timerAcid:Start(args.destName)
 			if amount >= 10 then
 				if args:IsPlayer() then
-					specWarnAcid:Show(amount)
-					specWarnAcid:Play("stackhigh")
+					warnAcidStack:Show(amount)
+					warnAcidStack:Play("stackhigh")
 				elseif not DBM:UnitDebuff("player", args.spellName) and not UnitIsDeadOrGhost("player") then
-					specWarnAcidTaunt:Show(args.destName)
-					specWarnAcidTaunt:Play("tauntboss")
+					warnAcidTaunt:Show(args.destName)
+					warnAcidTaunt:Play("tauntboss")
 				else
 					warnAcid:Show(args.destName, amount)
 				end

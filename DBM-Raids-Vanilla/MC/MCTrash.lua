@@ -29,19 +29,19 @@ else
 		"UNIT_DIED"
 	)
 
-	local warnSmash						= mod:NewSpellAnnounce(18944, 2, nil, false, 2)
-	local warnKnockAway					= mod:NewSpellAnnounce(18945, 2, nil, "Tank")
-	local warnMassiveTremor				= mod:NewSpellAnnounce(19129, 3, nil, false, 2)
-	local warnSurge						= mod:NewSpellAnnounce(19196, 2, nil, "Tank|Healer", 2)
-	local warnLavaBreath				= mod:NewSpellAnnounce(19272, 2, nil, false, 2)
-	local warnSummonLavaSpawn			= mod:NewSpellAnnounce(19392, 3)
-	local warnSoulBurn					= mod:NewTargetNoFilterAnnounce(19393, 3, nil, "RemoveMagic")
-	local warnAncientDread				= mod:NewSpellAnnounce(19365, 3, nil, "RemoveMagic")
-	local warnConeofFire				= mod:NewSpellAnnounce(19630, 3, nil, "Healer", 2)
-	local warnInciteFlames				= mod:NewSpellAnnounce(19635, 2, nil, "RemoveMagic")
-	local warnFireBlossom				= mod:NewSpellAnnounce(19636, 2)
-	local warnPyroclastBarrage			= mod:NewSpellAnnounce(19641, 2)
-	local warnKnockDown					= mod:NewSpellAnnounce(20276, 2, nil, "Tank")
+	local warnSmash						= mod:Warning({type = "spell", spellId = 18944, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce18944spell2"})
+	local warnKnockAway					= mod:Warning({type = "spell", spellId = 18945, color = 1, optionDefault = "Tank", legacyOption = "announce18945spell"})
+	local warnMassiveTremor				= mod:Warning({type = "spell", spellId = 19129, color = 2, optionDefault = false, optionVersion = 2, legacyOption = "announce19129spell2"})
+	local warnSurge						= mod:Warning({type = "spell", spellId = 19196, color = 1, optionDefault = "Tank|Healer", optionVersion = 2, legacyOption = "announce19196spell2"})
+	local warnLavaBreath				= mod:Warning({type = "spell", spellId = 19272, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce19272spell2"})
+	local warnSummonLavaSpawn			= mod:Warning({type = "spell", spellId = 19392, color = 2, legacyOption = "announce19392spell"})
+	local warnSoulBurn					= mod:Warning({type = "target", spellId = 19393, color = 2, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce19393target"})
+	local warnAncientDread				= mod:Warning({type = "spell", spellId = 19365, color = 2, optionDefault = "RemoveMagic", legacyOption = "announce19365spell"})
+	local warnConeofFire				= mod:Warning({type = "spell", spellId = 19630, color = 2, optionDefault = "Healer", optionVersion = 2, legacyOption = "announce19630spell2"})
+	local warnInciteFlames				= mod:Warning({type = "spell", spellId = 19635, color = 1, optionDefault = "RemoveMagic", legacyOption = "announce19635spell"})
+	local warnFireBlossom				= mod:Warning({type = "spell", spellId = 19636, color = 1, legacyOption = "announce19636spell"})
+	local warnPyroclastBarrage			= mod:Warning({type = "spell", spellId = 19641, color = 1, legacyOption = "announce19641spell"})
+	local warnKnockDown					= mod:Warning({type = "spell", spellId = 20276, color = 1, optionDefault = "Tank", legacyOption = "announce20276spell"})
 
 	local timerSmashCD					= mod:NewCDNPTimer(7.2, 18944, nil, "Melee", nil, 2)--7.2-9.9
 	local timerKnockAwayCD				= mod:NewCDNPTimer(10.7, 18945, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--10.7-14.8

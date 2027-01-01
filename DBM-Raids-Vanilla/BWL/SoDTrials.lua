@@ -36,9 +36,11 @@ else
 
 	mod:AddOptionLine(L.BlueTrial)
 	-- Blue Trial
-	local specWarnBlueTrial = mod:NewSpecialWarningTarget(466357, false, nil, nil, 2, 2, nil, nil, "helpsoak") -- Somewhat spammy and mostly not actionable because you are already stacked
-	local specWarnBlueYou	= mod:NewSpecialWarningYou(466357, nil, nil, nil, 3, 2, nil, nil, "gather")
-	local warnBlueTrial		= mod:NewTargetNoFilterAnnounce(466357)
+	--Special Warnings
+	local warnBlueTrialSpecial = mod:Warning({type = "target", spellId = 466357, color = 2, special = true, optionDefault = false, optionVersion = 2, voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn466357target"}) -- Somewhat spammy and mostly not actionable because you are already stacked
+	local warnBlueYou	= mod:Warning({type = "you", spellId = 466357, color = 3, special = true, voiceVersion = 2, voice = "gather", legacyOption = "SpecWarn466357you"})
+	--Regular Warnings
+	local warnBlueTrial		= mod:Warning({type = "target", spellId = 466357, color = 2, noFilter = true, legacyOption = "announce466357target"})
 	local yellBlueTrial     = mod:NewIconTargetYell(466357, nil, nil, nil, "YELL")
 	local yellBlueFades     = mod:NewIconFadesYell(466357, nil, nil, nil, "YELL")
 	mod:AddSetIconOption("SetIconOnBlueBombTarget", 466357, true, 0, {6})
@@ -47,9 +49,12 @@ else
 	-- Green Trial
 	local yellGreenTrial      = mod:NewIconTargetYell(466435)
 	local yellGreenTrialFades = mod:NewIconFadesYell(466435)
-	local specWarnGreenTrial  = mod:NewSpecialWarningMoveAway(466435, nil, nil, nil, 3, 2, nil, nil, "runout")
-	local warnGreenTrial      = mod:NewTargetNoFilterAnnounce(466435)
-	local specWarnGTFO        = mod:NewSpecialWarningGTFO(466448, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnGreenTrialMoveAway  = mod:Warning({type = "moveaway", spellId = 466435, color = 3, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn466435moveaway"})
+	--Regular Warnings
+	local warnGreenTrial      = mod:Warning({type = "target", spellId = 466435, color = 2, noFilter = true, legacyOption = "announce466435target"})
+	--Special Warnings
+	local warnGTFO        = mod:Warning({type = "gtfo", spellId = 466448, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn466448gtfo"})
 	mod:AddSetIconOption("SetIconOnGreenBombTarget", 466435, true, 0, {4})
 
 	mod:AddOptionLine(L.GreenAndBlue)
@@ -57,14 +62,14 @@ else
 	-- FIXME: These yells need to be put into a valid format
 	--local yellBoth			= mod:NewShortYell(CL.BOMBS, "{rt8}{rt8}{rt8} " .. (CL.AND or "&") .. " {rt6}{rt6}{rt6}")
 	--local yellBothFades		= mod:NewFadesYell(CL.BOMBS, "{rt8} " .. (CL.AND or "&") .. " {rt6}: %d")
-	local specWarnBoth		= mod:NewSpecialWarning("SpecWarnBothBombs", nil, "SpecWarnBothBombs", nil, 2, 2, nil, nil, nil, nil, "helpsoak")
-	local specWarnBothYou	= mod:NewSpecialWarning("SpecWarnBothBombsYou", nil, "SpecWarnBothBombsYou", nil, 3, 2, nil, nil, nil, nil, "gather")
+	local warnBoth		= mod:Warning({type = "text", text = "SpecWarnBothBombs", color = 2, special = true, optionName = "SpecWarnBothBombs", voiceVersion = 2, voice = "helpsoak"})
+	local warnBothYou	= mod:Warning({type = "text", text = "SpecWarnBothBombsYou", color = 3, special = true, optionName = "SpecWarnBothBombsYou", voiceVersion = 2, voice = "gather"})
 
 
 	local function gtfo(self, spellName)
 		if self:AntiSpam(3, "GreenTrialGtfo") then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 
@@ -78,14 +83,14 @@ else
 		local hasGreen = GetTime() - greenTargetTime < 1
 		if hasBlue and hasGreen and blueTarget == greenTarget then
 			if blueTarget == UnitName("player") then -- You got both, you do not want to run out 'cause you would die
-				specWarnBothYou:Show()
-				specWarnBothYou:Play("gather") -- Just use gather, more clear than "bomb on you" without the "run"
+				warnBothYou:Show()
+				warnBothYou:Play("gather") -- Just use gather, more clear than "bomb on you" without the "run"
 	--			yellBoth:Yell()
 	--			yellBoth:Schedule(2) -- Doesn't hurt to repeat the "long" message for the special case
 	--			yellBothFades:Countdown(8, 4)
 			else
-				specWarnBoth:Show(blueTarget)
-				specWarnBoth:Play("helpsoak")
+				warnBoth:Show(blueTarget)
+				warnBoth:Play("helpsoak")
 			end
 		else -- Not both on the same
 			if hasBlue then
@@ -93,13 +98,13 @@ else
 					-- Blue square because it's the blue trial
 					yellBlueTrial:Yell(6)
 					yellBlueFades:Countdown(8, 4, 6)
-					specWarnBlueYou:Show()
-					specWarnBlueYou:Play("gather")
+					warnBlueYou:Show()
+					warnBlueYou:Play("gather")
 				else
 					-- Don't tell to soak if you have the bomb
 					if not (hasGreen and greenTarget == UnitName("player")) then
-						specWarnBlueTrial:Show(blueTarget)
-						specWarnBlueTrial:Play("helpsoak")
+						warnBlueTrialSpecial:Show(blueTarget)
+						warnBlueTrialSpecial:Play("helpsoak")
 					end
 					warnBlueTrial:Show(blueTarget)
 				end
@@ -108,8 +113,8 @@ else
 				if greenTarget == UnitName("player") then
 					yellGreenTrial:Yell(8) -- Skull to make it clear that this is a "go away" thing (could also use the green triangle)
 					yellGreenTrialFades:Countdown(8, 3, 8)
-					specWarnGreenTrial:Show()
-					specWarnGreenTrial:Play("runout")
+					warnGreenTrialMoveAway:Show()
+					warnGreenTrialMoveAway:Play("runout")
 				end
 				warnGreenTrial:Show(greenTarget)
 			end

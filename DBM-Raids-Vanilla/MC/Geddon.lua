@@ -44,14 +44,16 @@ else
 	--[[
 	(ability.id = 19695 or ability.id = 19659 or ability.id = 20478 or ability.id = 461090 or ability.id = 461105 or ability.id = 462402 or ability.id = 461110 or ability.id = 461121) and type = "cast"
 	--]]
-	local warnIgnite		= mod:NewSpellAnnounce(19659, 3, nil, "ManaUser")
-	local warnInferno		= mod:NewSpellAnnounce(19695, 3)
-	local warnBomb			= mod:NewTargetNoFilterAnnounce(20475, 4)
+	--Regular Warnings
+	local warnIgnite		= mod:Warning({type = "spell", spellId = 19659, color = 2, optionDefault = "ManaUser", legacyOption = "announce19659spell"})
+	local warnInferno		= mod:Warning({type = "spell", spellId = 19695, color = 2, legacyOption = "announce19695spell"})
+	local warnBomb			= mod:Warning({type = "target", spellId = 20475, color = 3, noFilter = true, legacyOption = "announce20475target"})
 
-	local specWarnArma		= mod:NewSpecialWarningSpell(20478)
-	local specWarnIgnite	= mod:NewSpecialWarningDispel(19659, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnInferno	= mod:NewSpecialWarningRun(19695, "Melee", nil, nil, 4, 2, nil, nil, "aesoon")
-	local specWarnBomb		= mod:NewSpecialWarningYou(20475, nil, nil, nil, 3, 2, nil, nil, "bombyou")
+	--Special Warnings
+	local warnArma		= mod:Warning({type = "spell", spellId = 20478, color = 1, special = true, legacyOption = "SpecWarn20478spell"})
+	local warnIgniteDispel	= mod:Warning({type = "dispel", spellId = 19659, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn19659dispel"})
+	local warnInfernoRun	= mod:Warning({type = "run", spellId = 19695, color = 4, special = true, optionDefault = "Melee", voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn19695run"})
+	local warnBombYou		= mod:Warning({type = "you", spellId = 20475, color = 3, special = true, voiceVersion = 2, voice = "bombyou", legacyOption = "SpecWarn20475you"})
 	local yellBomb			= mod:NewYell(20475)
 	local yellBombFades		= mod:NewShortFadesYell(20475)
 
@@ -132,8 +134,8 @@ else
 	function mod:OnCombatEnd()
 		table.wipe(igniteTargets)
 		if DBM:UnitDebuff("player", 20475) then
-			specWarnBomb:Show()
-			specWarnBomb:Play("bombyou")
+			warnBombYou:Show()
+			warnBombYou:Play("bombyou")
 			yellBomb:Yell()
 		end
 	end
@@ -162,8 +164,8 @@ else
 				bombIcon = bombIcon - 1
 			end
 			if args:IsPlayer() then
-				specWarnBomb:Show()
-				specWarnBomb:Play("bombyou")
+				warnBombYou:Show()
+				warnBombYou:Play("bombyou")
 				if self:IsEvent() or not self:IsTrivial() then
 					yellBomb:Yell()
 					yellBombFades:Countdown(8)
@@ -173,9 +175,9 @@ else
 		elseif args:IsSpell(19659) and args:IsDestTypePlayer() and isIgniteRelevant(args) then
 			igniteTargets[args.destName] = true
 			UpdateIgniteFrame()
-			if self.Options.SpecWarn19659dispel then
-				specWarnIgnite:CombinedShow(0.5, args.destName)
-				specWarnIgnite:ScheduleVoice(0.5, "dispelnow")
+			if (warnIgniteDispel.option and self.Options[warnIgniteDispel.option]) then
+				warnIgniteDispel:CombinedShow(0.5, args.destName)
+				warnIgniteDispel:ScheduleVoice(0.5, "dispelnow")
 			end
 		end
 	end
@@ -198,20 +200,20 @@ else
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(19695, 461110, 461087) then
 			if self:IsEvent() or not self:IsTrivial() then
-				specWarnInferno:Show()
-				specWarnInferno:Play("aesoon")
+				warnInfernoRun:Show()
+				warnInfernoRun:Play("aesoon")
 			else
 				warnInferno:Show()
 			end
 			timerInferno:Start()
 			timerInfernoCD:Start()
 		elseif args:IsSpell(19659) then
-			if not self.Options.SpecWarn19659dispel then
+			if not (warnIgniteDispel.option and self.Options[warnIgniteDispel.option]) then
 				warnIgnite:Show()
 			end
 			timerIgniteManaCD:Start()
 		elseif args:IsSpell(20478, 461121) then
-			specWarnArma:Show()
+			warnArma:Show()
 			timerArmageddon:Start(nil, args.sourceGUID)
 		elseif args:IsSpell(20475, 461090, 461105, 462402, 465725) then
 			bombIcon = 8

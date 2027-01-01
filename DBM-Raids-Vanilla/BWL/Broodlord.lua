@@ -41,16 +41,18 @@ else
 	)
 
 	--(ability.id = 18670 or ability.id = 23331 or ability.id = 24573) and type = "cast"
-	local warnBlastWave		= mod:NewSpellAnnounce(23331, 2)
-	local warnKnockAway		= mod:NewSpellAnnounce(18670, 3, nil, "Melee")
-	local warnMortal		= mod:NewTargetNoFilterAnnounce(24573, 2, nil, "Tank|Healer", 3)
+	local warnBlastWave		= mod:Warning({type = "spell", spellId = 23331, color = 1, legacyOption = "announce23331spell"})
+	local warnKnockAway		= mod:Warning({type = "spell", spellId = 18670, color = 2, optionDefault = "Melee", legacyOption = "announce18670spell"})
+	local warnMortal		= mod:Warning({type = "target", spellId = 24573, color = 1, optionDefault = "Tank|Healer", optionVersion = 3, noFilter = true, legacyOption = "announce24573target3"})
 
-	local warnPhase2Soon, yellCharge, warnCharge, specWarnCharge
+	local warnPhase2Soon, yellCharge, warnCharge, warnChargeYou
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		 warnPhase2Soon	= mod:NewPrePhaseAnnounce(2)
+		 warnPhase2Soon	= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
 		 yellCharge = mod:NewYell(367369)
-		 warnCharge = mod:NewTargetNoFilterAnnounce(367369, 2)
-		 specWarnCharge = mod:NewSpecialWarningYou(367369, nil, nil, nil, 3, 2)
+		 --Regular Warnings
+		 warnCharge = mod:Warning({type = "target", spellId = 367369, color = 1, noFilter = true, legacyOption = "announce367369target"})
+		 --Special Warnings
+		 warnChargeYou = mod:Warning({type = "you", spellId = 367369, color = 3, special = true, voiceVersion = 2, legacyOption = "SpecWarn367369you"})
 	end
 
 	local timerMortal		= mod:NewTargetTimer(5, 24573, nil, "Tank|Healer", 3, 5, nil, DBM_COMMON_L.TANK_ICON..DBM_COMMON_L.HEALER_ICON)
@@ -83,7 +85,7 @@ else
 		elseif args:IsSpell(367369) and warnCharge then
 			if args:IsPlayer() then
 				yellCharge:Yell()
-				specWarnCharge:Show()
+				warnChargeYou:Show()
 			end
 			warnCharge:Show(args.destName)
 		end

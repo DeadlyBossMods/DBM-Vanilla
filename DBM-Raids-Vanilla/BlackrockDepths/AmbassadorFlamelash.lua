@@ -28,20 +28,22 @@ else
 	(ability.id = 470203 or ability.id = 470164 and source.id = 226302 or ability.id = 470244 or ability.id = 464378  or ability.id = 464372) and type = "begincast"
 	or (ability.id = 464379 or ability.id = 470330) and type = "begincast"
 	--]]
-	local warnMagmaInfusion						= mod:NewCountAnnounce(470164, 2)
-	local warnMagmaSweep						= mod:NewCountAnnounce(464379, 3, nil, nil, nil, nil, nil, 17)
-	local warnSummonFirestarters				= mod:NewCountAnnounce(470244, 3)
-	local warnExplosiveDemise					= mod:NewCastAnnounce(470330, 4)
-	local warnAnchorsRemaining					= mod:NewAddsLeftAnnounce(464771, 2)
+	--Regular Warnings
+	local warnMagmaInfusion						= mod:Warning({type = "count", spellId = 470164, color = 1, legacyOption = "announce470164count"})
+	local warnMagmaSweep						= mod:Warning({type = "count", spellId = 464379, color = 2, voiceVersion = 17, legacyOption = "announce464379count"})
+	local warnSummonFirestarters				= mod:Warning({type = "count", spellId = 470244, color = 2, legacyOption = "announce470244count"})
+	local warnExplosiveDemise					= mod:Warning({type = "cast", spellId = 470330, color = 3, legacyOption = "announce470330cast"})
+	local warnAnchorsRemaining					= mod:Warning({type = "addsleft", spellId = 464771, color = 1, legacyOption = "announce464771addsleft"})
 
-	local specWarnCremate						= mod:NewSpecialWarningMoveTo(470203, nil, nil, nil, 1, 2, nil, nil, "helpsoak")
+	--Special Warnings
+	local warnCremate						= mod:Warning({type = "moveto", spellId = 470203, color = 1, special = true, voiceVersion = 2, voice = "helpsoak", legacyOption = "SpecWarn470203moveto"})
 	local yellCremate							= mod:NewShortYell(470203)
 	local yellCremateFades						= mod:NewShortFadesYell(470203)
-	local specWarnFlamelash						= mod:NewSpecialWarningTaunt(470207, nil, nil, nil, 1, 2, nil, nil, "tauntboss")
+	local warnFlamelash						= mod:Warning({type = "taunt", spellId = 470207, color = 1, special = true, voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn470207taunt"})
 	local yellSweep								= mod:NewShortYell(464379, DBM_COMMON_L.FRONTAL)
-	local specWarnFixate						= mod:NewSpecialWarningYou(464981, nil, nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnSummonFlamewalker				= mod:NewSpecialWarningSwitchCount(464378, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
-	local specWarnPortalAnchors					= mod:NewSpecialWarningSwitchCount(464771, nil, nil, nil, 1, 2, nil, nil, "targetchange")
+	local warnFixate						= mod:Warning({type = "you", spellId = 464981, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn464981you"})
+	local warnSummonFlamewalker				= mod:Warning({type = "switchcount", spellId = 464378, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn464378switchcount"})
+	local warnPortalAnchors					= mod:Warning({type = "switchcount", spellId = 464771, color = 1, special = true, voiceVersion = 2, voice = "targetchange", legacyOption = "SpecWarn464771switchcount"})
 
 	local timerCremateCD						= mod:NewCDCountTimer(33, 470203, DBM_COMMON_L.GROUPSOAK.." (%s)", nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON)
 	local timerMagmaInfusionCD					= mod:NewCDCountTimer(33, 470164, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -167,8 +169,8 @@ else
 			end
 		elseif spellId == 464378 then
 			self.vb.flamewalkerCount = self.vb.flamewalkerCount + 1
-			specWarnSummonFlamewalker:Show(self.vb.flamewalkerCount)
-			specWarnSummonFlamewalker:Play("killmob")
+			warnSummonFlamewalker:Show(self.vb.flamewalkerCount)
+			warnSummonFlamewalker:Play("killmob")
 			local timer = self:GetFromTimersTable(allTimers, difficulty, false, spellId, self.vb.flamewalkerCount+1)
 			if timer and timer > 0 then
 				timerSummonFlamewalkerCD:Start(timer, self.vb.flamewalkerCount+1)
@@ -178,8 +180,8 @@ else
 		elseif spellId == 464372 then
 			self.vb.portalCount = self.vb.portalCount + 1
 			self.vb.anchorCount = 12
-			specWarnPortalAnchors:Show(self.vb.portalCount)
-			specWarnPortalAnchors:Play("targetchange")
+			warnPortalAnchors:Show(self.vb.portalCount)
+			warnPortalAnchors:Play("targetchange")
 			local timer = self:GetFromTimersTable(allTimers, difficulty, false, spellId, self.vb.portalCount+1)
 			if timer and timer > 0 then
 				timerPortalAnchorsCD:Start(timer, self.vb.portalCount+1)
@@ -191,21 +193,21 @@ else
 		local spellId = args.spellId
 		if spellId == 470203 then
 			if args:IsPlayer() then
-				specWarnCremate:Show(DBM_COMMON_L.EDGE)
-				specWarnCremate:Play("runtoedge")
+				warnCremate:Show(DBM_COMMON_L.EDGE)
+				warnCremate:Play("runtoedge")
 				yellCremate:Yell()
 				yellCremateFades:Countdown(spellId)
 			else
-				specWarnCremate:Show(args.destName)
-				specWarnCremate:Play("helpsoak")
+				warnCremate:Show(args.destName)
+				warnCremate:Play("helpsoak")
 			end
 		elseif spellId == 470207 and not args:IsPlayer() then
-			specWarnFlamelash:Show(args.destName)
-			specWarnFlamelash:Play("tauntboss")
+			warnFlamelash:Show(args.destName)
+			warnFlamelash:Play("tauntboss")
 		elseif spellId == 464981 then
 			if args:IsPlayer() then
-				specWarnFixate:Show()
-				specWarnFixate:Play("targetyou")
+				warnFixate:Show()
+				warnFixate:Play("targetyou")
 				if self.Options.NPOnFixate then
 					DBM.Nameplate:Show(true, args.sourceGUID, spellId)
 				end

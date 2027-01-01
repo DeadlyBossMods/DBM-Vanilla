@@ -32,25 +32,25 @@ else
 	-- 1226282 Just some new Shadow Bolt
 
 	--(source.type = "NPC" and source.firstSeen = timestamp) or (target.type = "NPC" and target.firstSeen = timestamp)
-	local warnWaveNow		= mod:NewAnnounce("WarningWaveSpawned", 3, nil, false)
-	local warnWaveSoon		= mod:NewAnnounce("WarningWaveSoon", 2)
-	local warnRiderDown		= mod:NewAnnounce("WarningRiderDown", 4)
-	local warnKnightDown	= mod:NewAnnounce("WarningKnightDown", 2)
-	local warnPhase 		= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
+	local warnWaveNow		= mod:Warning({type = "text", text = "WarningWaveSpawned", color = 2, optionDefault = false})
+	local warnWaveSoon		= mod:Warning({type = "text", text = "WarningWaveSoon", color = 1})
+	local warnRiderDown		= mod:Warning({type = "text", text = "WarningRiderDown", color = 3})
+	local warnKnightDown	= mod:Warning({type = "text", text = "WarningKnightDown", color = 1})
+	local warnPhase 		= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
 
 	local timerPhase2		= mod:NewStageCountTimer(270)
 	local timerWave			= mod:NewTimer(20, "TimerWave", "135974", nil, nil, 1)
 
 	local timerTeleport, warnTeleportSoon, warnTeleportLive, warnTeleportLiveSoon, timerTeleportLive, warnTeleportDead, warnTeleportDeadSoon, timerTeleportDead
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		warnTeleportSoon	= mod:NewSoonAnnounce(1222332, 3)
+		warnTeleportSoon	= mod:Warning({type = "soon", spellId = 1222332, color = 2, legacyOption = "announce1222332soon"})
 		timerTeleport		= mod:NewNextTimer(20, 1222332, nil, nil, nil, 6) -- TODO: might warrant a short countdown, but confirm exactness of this first due to lack of good trigger
 	else
-		warnTeleportLive		= mod:NewSpellAnnounce(28025, 3, "135736")
-		warnTeleportLiveSoon	= mod:NewSoonAnnounce(28025, 2, "135736")
+		warnTeleportLive		= mod:Warning({type = "spell", spellId = 28025, color = 2, icon = "135736", legacyOption = "announce28025spell"})
+		warnTeleportLiveSoon	= mod:Warning({type = "soon", spellId = 28025, color = 1, icon = "135736", legacyOption = "announce28025soon"})
 		timerTeleportLive		= mod:NewNextTimer("v19.4-21", 28025, nil, nil, nil, 6, "135736")
-		warnTeleportDead		= mod:NewSpellAnnounce(28026, 3, "135736")
-		warnTeleportDeadSoon	= mod:NewSoonAnnounce(28026, 2, "135736")
+		warnTeleportDead		= mod:Warning({type = "spell", spellId = 28026, color = 2, icon = "135736", legacyOption = "announce28026spell"})
+		warnTeleportDeadSoon	= mod:Warning({type = "soon", spellId = 28026, color = 1, icon = "135736", legacyOption = "announce28026soon"})
 		timerTeleportDead		= mod:NewNextTimer("v19.4-21", 28026, nil, nil, nil, 6, "135736")
 	end
 

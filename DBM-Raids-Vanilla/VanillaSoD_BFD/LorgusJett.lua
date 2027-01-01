@@ -34,14 +34,16 @@ else
 	--TODO, Triple Puncture stacks 407794?
 	--TODO, find a way to detect stage 2 start in cleaner better way
 	--NOTE, New Totem every 9.5 seconds. Windfury 414691 -- > Lighting Shield 414763 -- > Molten Fury 419636 -- > repeat.
-	local warnPriestRemaining			= mod:NewAnnounce("warnPriestRemaining", 2)
-	local warnPhase2					= mod:NewPhaseAnnounce(2, 2, nil, nil, nil, nil, nil, 2)
-	local warnBlackfathomMurloc			= mod:NewSpellAnnounce(419649, 2)
-	local warnWindfuryTotem				= mod:NewSpellAnnounce(414691, 2)
-	local warnMoltenFuryTotem			= mod:NewSpellAnnounce(419636, 2)
+	--Regular Warnings
+	local warnPriestRemaining			= mod:Warning({type = "text", text = "warnPriestRemaining", color = 1})
+	local warnPhase2					= mod:Warning({type = "stage", spellId = 2, color = 1, voiceVersion = 2, legacyOption = "announce2stage"})
+	local warnBlackfathomMurloc			= mod:Warning({type = "spell", spellId = 419649, color = 1, legacyOption = "announce419649spell"})
+	local warnWindfuryTotem				= mod:Warning({type = "spell", spellId = 414691, color = 1, legacyOption = "announce414691spell"})
+	local warnMoltenFuryTotem			= mod:Warning({type = "spell", spellId = 419636, color = 1, legacyOption = "announce419636spell"})
 
-	local specWarnLightningShield		= mod:NewSpecialWarningSwitch(414763, nil, nil, nil, 1, 2, nil, nil, "attacktotem")
-	local specWarnHeal					= mod:NewSpecialWarningInterrupt(407568, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnLightningShield		= mod:Warning({type = "switch", spellId = 414763, color = 1, special = true, voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn414763switch"})
+	local warnHeal					= mod:Warning({type = "interrupt", spellId = 407568, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn407568interrupt"})
 
 	local timerTriplePunctureCD			= mod:NewCDNPTimer(10.9, 407794, nil, nil, nil, 5)
 	local timerHealCD					= mod:NewCDNPTimer(10.9, 22883, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)--10.9+
@@ -67,8 +69,8 @@ else
 		if args:IsSpell(22883) and args:IsSrcTypeHostile() then
 			timerHealCD:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHeal:Show(args.sourceName)
-				specWarnHeal:Play("kickcast")
+				warnHeal:Show(args.sourceName)
+				warnHeal:Play("kickcast")
 			end
 		end
 	end
@@ -88,8 +90,8 @@ else
 			warnWindfuryTotem:Show()
 			timerLightningShieldTotemCD:Start()
 		elseif args:IsSpell(414763) then--Lighting Shield totem
-			specWarnLightningShield:Show()
-			specWarnLightningShield:Play("attacktotem")
+			warnLightningShield:Show()
+			warnLightningShield:Play("attacktotem")
 			timerMoltenFuryTotemCD:Start()
 		elseif args:IsSpell(419636) then--Molten Fury totem
 			warnMoltenFuryTotem:Show()

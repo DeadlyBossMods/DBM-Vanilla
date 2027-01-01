@@ -36,14 +36,16 @@ else
 		"UNIT_SPELLCAST_SUCCEEDED"
 	)
 
-	local warnSerpent		= mod:NewTargetNoFilterAnnounce(23865, 2)
-	local warnCloud			= mod:NewSpellAnnounce(23861)
-	local warnRenew			= mod:NewTargetNoFilterAnnounce(23895, 3, nil, "MagicDispeller")
-	local warnFire			= mod:NewTargetNoFilterAnnounce(23860, 2, nil, "RemoveMagic|Healer")
-	local warnPhase2Soon	= mod:NewPrePhaseAnnounce(2)
-	local warnPhase 		= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
+	--Regular Warnings
+	local warnSerpent		= mod:Warning({type = "target", spellId = 23865, color = 1, noFilter = true, legacyOption = "announce23865target"})
+	local warnCloud			= mod:Warning({type = "spell", spellId = 23861, color = 1, legacyOption = "announce23861spell"})
+	local warnRenew			= mod:Warning({type = "target", spellId = 23895, color = 2, optionDefault = "MagicDispeller", noFilter = true, legacyOption = "announce23895target"})
+	local warnFire			= mod:Warning({type = "target", spellId = 23860, color = 1, optionDefault = "RemoveMagic|Healer", noFilter = true, legacyOption = "announce23860target"})
+	local warnPhase2Soon	= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase 		= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
 
-	local specWarnRenew		= mod:NewSpecialWarningDispel(23895, "MagicDispeller", nil, nil, 1, 2, nil, nil, "dispelboss")
+	--Special Warnings
+	local warnRenewDispel		= mod:Warning({type = "dispel", spellId = 23895, color = 1, special = true, optionDefault = "MagicDispeller", voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn23895dispel"})
 
 	local timerCloud		= mod:NewBuffActiveTimer(10, 23861, nil, nil, nil, 3)
 	local timerRenew		= mod:NewTargetTimer(15, 23895, nil, "MagicDispeller", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
@@ -70,9 +72,9 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(23895) and args:IsDestTypeHostile() then
-			if self.Options.SpecWarn23895dispel then
-				specWarnRenew:Show(args.destName)
-				specWarnRenew:Play("dispelboss")
+			if (warnRenewDispel.option and self.Options[warnRenewDispel.option]) then
+				warnRenewDispel:Show(args.destName)
+				warnRenewDispel:Play("dispelboss")
 			else
 				warnRenew:Show(args.destName)
 			end

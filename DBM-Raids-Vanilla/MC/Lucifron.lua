@@ -39,14 +39,16 @@ else
 	--[[
 	(ability.id = 19702 or ability.id = 19703 or ability.id = 20604 or ability.id = 460931 or ability.id = 460932) and type = "cast"
 	--]]
-	local warnDoom		= mod:NewSpellAnnounce(19702, 2)
-	local warnCurse		= mod:NewSpellAnnounce(19703, 3)
-	local warnMC		= mod:NewTargetNoFilterAnnounce(20604, 4)
-	local warnGuardDied	= mod:NewAnnounce("WarnGuardDied", 1, "132093")
+	--Regular Warnings
+	local warnDoom		= mod:Warning({type = "spell", spellId = 19702, color = 1, legacyOption = "announce19702spell"})
+	local warnCurse		= mod:Warning({type = "spell", spellId = 19703, color = 2, legacyOption = "announce19703spell"})
+	local warnMC		= mod:Warning({type = "target", spellId = 20604, color = 3, noFilter = true, legacyOption = "announce20604target"})
+	local warnGuardDied	= mod:Warning({type = "text", text = "WarnGuardDied", color = 0, icon = "132093"})
 
-	local specWarnMC	= mod:NewSpecialWarningYou(20604, nil, nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnDoom	= mod:NewSpecialWarningDispel(19702, "RemoveMagic", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnCurse	= mod:NewSpecialWarningDispel(19703, "RemoveCurse", nil, nil, 1, 2, nil, nil, "dispelnow")
+	--Special Warnings
+	local warnMCYou	= mod:Warning({type = "you", spellId = 20604, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn20604you"})
+	local warnDoomDispel	= mod:Warning({type = "dispel", spellId = 19702, color = 1, special = true, optionDefault = "RemoveMagic", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn19702dispel"})
+	local warnCurseDispel	= mod:Warning({type = "dispel", spellId = 19703, color = 1, special = true, optionDefault = "RemoveCurse", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn19703dispel"})
 	local yellMC		= mod:NewYell(20604)
 
 	local timerDoom		= mod:NewBuffFadesTimer(10, 19702, nil, "RemoveMagic", nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)
@@ -101,8 +103,8 @@ else
 		end
 		warnMC:CombinedShow(0.3, targetname)
 		if targetname == UnitName("player") then
-			specWarnMC:Show()
-			specWarnMC:Play("targetyou")
+			warnMCYou:Show()
+			warnMCYou:Play("targetyou")
 			yellMC:Yell()
 		end
 		-- Up to 4 targets can be active in SoD if you mess up
@@ -134,14 +136,14 @@ else
 		if args:IsSpell(19702, 460931) and args:IsDestTypePlayer() then
 			doomTargets[args.destName] = true
 			UpdateDoomFrame()
-			if self.Options.SpecWarn19702dispel then
-				specWarnDoom:CombinedShow(0.5, args.destName)
-				specWarnDoom:ScheduleVoice(0.5, "dispelnow")
+			if (warnDoomDispel.option and self.Options[warnDoomDispel.option]) then
+				warnDoomDispel:CombinedShow(0.5, args.destName)
+				warnDoomDispel:ScheduleVoice(0.5, "dispelnow")
 			end
 		elseif args:IsSpell(19703, 460932) and args:IsDestTypePlayer() then
-			if self.Options.SpecWarn19703dispel then
-				specWarnCurse:CombinedShow(0.5, args.destName)
-				specWarnCurse:ScheduleVoice(0.5, "dispelnow")
+			if (warnCurseDispel.option and self.Options[warnCurseDispel.option]) then
+				warnCurseDispel:CombinedShow(0.5, args.destName)
+				warnCurseDispel:ScheduleVoice(0.5, "dispelnow")
 			end
 		elseif args:IsSpell(20604) then
 			self:MCTarget(args.destName)
@@ -164,7 +166,7 @@ else
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(19702, 460931) then
 			timerDoom:Start()
-			if not self.Options.SpecWarn19702dispel then
+			if not (warnDoomDispel.option and self.Options[warnDoomDispel.option]) then
 				warnDoom:Show()
 			end
 			if DBM:IsSeasonal("SeasonOfDiscovery") then
@@ -173,7 +175,7 @@ else
 				timerDoomCD:Start()
 			end
 		elseif args:IsSpell(19703, 460932) then
-			if not self.Options.SpecWarn19703dispel then
+			if not (warnCurseDispel.option and self.Options[warnCurseDispel.option]) then
 				warnCurse:Show()
 			end
 			timerCurseCD:Start()

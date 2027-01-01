@@ -38,20 +38,22 @@ else
 		"UNIT_DIED"
 	)
 
-	local warnShadowPain	= mod:NewTargetAnnounce(19776, 2, nil, false, 2)
-	local warnInspire		= mod:NewTargetNoFilterAnnounce(19779, 2, nil, "Tank|Healer")
-	local warnHandRagnaros	= mod:NewTargetAnnounce(19780, 2, nil, false, 2)
-	local warnImmolate		= mod:NewTargetAnnounce(20294, 2, nil, false, 2)
-	local warnGuardDied		= mod:NewAnnounce("WarnGuardDied", 1, "626004")
+	--Regular Warnings
+	local warnShadowPain	= mod:Warning({type = "target", spellId = 19776, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce19776target2"})
+	local warnInspire		= mod:Warning({type = "target", spellId = 19779, color = 1, optionDefault = "Tank|Healer", noFilter = true, legacyOption = "announce19779target"})
+	local warnHandRagnaros	= mod:Warning({type = "target", spellId = 19780, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce19780target2"})
+	local warnImmolate		= mod:Warning({type = "target", spellId = 20294, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce20294target2"})
+	local warnGuardDied		= mod:Warning({type = "text", text = "WarnGuardDied", color = 0, icon = "626004"})
 
-	local specWarnHeal		= mod:NewSpecialWarningInterrupt(19775, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnHeal		= mod:Warning({type = "interrupt", spellId = 19775, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn19775interrupt"})
 
 	local timerHeal			= mod:NewCastNPTimer(2, 19775, nil, "HasInterrupt", 2, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 	local timerInspire		= mod:NewTargetTimer(10, 19779, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON..DBM_COMMON_L.HEALER_ICON)
 
-	local specWarnGTFO
+	local warnGTFO
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnGTFO		= mod:NewSpecialWarningGTFO(461103, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+		warnGTFO		= mod:Warning({type = "gtfo", spellId = 461103, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn461103gtfo"})
 	end
 
 	mod.vb.guardsRemaining = 4
@@ -76,16 +78,16 @@ else
 			warnShadowPain:CombinedShow(0.3, args.destName)
 		elseif args:IsSpell(20294) and args:IsDestTypePlayer() then
 			warnImmolate:CombinedShow(0.3, args.destName)
-		elseif args:IsSpell(461103) and args:IsPlayer() and self:AntiSpam(3, "gtfo") and specWarnGTFO then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+		elseif args:IsSpell(461103) and args:IsPlayer() and self:AntiSpam(3, "gtfo") and warnGTFO then
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
-		if spellId == 461103 and destGUID == UnitGUID("player") and self:AntiSpam(3, "gtfo") and specWarnGTFO then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+		if spellId == 461103 and destGUID == UnitGUID("player") and self:AntiSpam(3, "gtfo") and warnGTFO then
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE
@@ -100,8 +102,8 @@ else
 		if args:IsSpell(19775) and args:IsSrcTypeHostile() then--Only show warning/timer for your own target.
 			timerHeal:Start(nil, args.sourceGUID)
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHeal:Show(args.sourceName)
-				specWarnHeal:Play("kickcast")
+				warnHeal:Show(args.sourceName)
+				warnHeal:Play("kickcast")
 			end
 		end
 	end

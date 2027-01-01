@@ -28,12 +28,14 @@ else
 	 or ability.id = 433398 and type = "cast"
 	 or ability.name = "Magnetic Pulse" and type = "applydebuff"
 	--]]
-	--local warnCorrosion				= mod:NewStackAnnounce(427625, 2, nil, "Tank|Healer")
-	local warnStaticArc					= mod:NewCountAnnounce(433251, 3)
+	--Regular Warnings
+	--local warnCorrosion				= mod:Warning({type = "stack", spellId = 427625, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce427625stack"})
+	local warnStaticArc					= mod:Warning({type = "count", spellId = 433251, color = 2, legacyOption = "announce433251count"})
 
-	local specWarnMagneticPulse			= mod:NewSpecialWarningMoveAway(433359, nil, nil, nil, 1, 2, nil, nil, "runout")
+	--Special Warnings
+	local warnMagneticPulse			= mod:Warning({type = "moveaway", spellId = 433359, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn433359moveaway"})
 	local yellMagneticPulse				= mod:NewYell(433359)
-	local specWarnDiscombobulation		= mod:NewSpecialWarningSpell(433398, nil, nil, nil, 2, 2, nil, nil, "carefly")
+	local warnDiscombobulation		= mod:Warning({type = "spell", spellId = 433398, color = 2, special = true, voiceVersion = 2, voice = "carefly", legacyOption = "SpecWarn433398spell"})
 
 	local timerStaticArcCD				= mod:NewCDCountTimer(14.5, 433251, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON)--14.5-16.2 (might also be as low as 12.9)
 	local timerMagneticPulseCD			= mod:NewCDTimer(12.9, 433359, nil, nil, nil, 3)--12.9-16.2
@@ -50,8 +52,8 @@ else
 		timerMagneticPulseCD:Start(12.6)
 		timerDiscombobulationCD:Start(30)
 		--Since it's incast cast and an aoe knockback, we pre schedule it to warn 2.5 seconds before initial cast
-		specWarnDiscombobulation:Schedule(27.5)
-		specWarnDiscombobulation:ScheduleVoice(27.5, "carefly")
+		warnDiscombobulation:Schedule(27.5)
+		warnDiscombobulation:ScheduleVoice(27.5, "carefly")
 		if self.Options.InfoFrame then
 			DBM.InfoFrame:SetHeader(DBM:GetSpellName(433251))
 			DBM.InfoFrame:Show(10, "playerdebuffremaining", 433251)
@@ -69,8 +71,8 @@ else
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(433398) then
 			--Since it's incast cast and an aoe knockback, we pre schedule it to warn 2.5 seconds before next cast
-			specWarnDiscombobulation:Schedule(27.5)
-			specWarnDiscombobulation:ScheduleVoice(27.5, "carefly")
+			warnDiscombobulation:Schedule(27.5)
+			warnDiscombobulation:ScheduleVoice(27.5, "carefly")
 			timerDiscombobulationCD:Start()
 		end
 	end
@@ -81,8 +83,8 @@ else
 				timerMagneticPulseCD:Start()
 			end
 			if args:IsPlayer() then
-				specWarnMagneticPulse:Show()
-				specWarnMagneticPulse:Play("runout")
+				warnMagneticPulse:Show()
+				warnMagneticPulse:Play("runout")
 				yellMagneticPulse:Yell()
 			end
 		end

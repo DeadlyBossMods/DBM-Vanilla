@@ -41,23 +41,25 @@ else
 	ability.id = 461343 and type = "begincast"
 	or (ability.id = 19713 or ability.id = 19715 or ability.id = 23138 or ability.id = 19714) and type = "cast"
 	--]]
-	local warnCurse					= mod:NewSpellAnnounce(19713, 3)
-	local warnDeadenMagic			= mod:NewTargetNoFilterAnnounce(19714, 2, nil, "CasterDps", 2)
-	local warnCounterSpell			= mod:NewSpellAnnounce(19715, 3, nil, "SpellCaster", 2)
-	local warnGate					= mod:NewSpellAnnounce(23138, 2)
+	--Regular Warnings
+	local warnCurse					= mod:Warning({type = "spell", spellId = 19713, color = 2, legacyOption = "announce19713spell"})
+	local warnDeadenMagic			= mod:Warning({type = "target", spellId = 19714, color = 1, optionDefault = "CasterDps", optionVersion = 2, noFilter = true, legacyOption = "announce19714target2"})
+	local warnCounterSpell			= mod:Warning({type = "spell", spellId = 19715, color = 2, optionDefault = "SpellCaster", optionVersion = 2, legacyOption = "announce19715spell2"})
+	local warnGate					= mod:Warning({type = "spell", spellId = 23138, color = 1, legacyOption = "announce23138spell"})
 
-	local specWarnDeadenMagic		= mod:NewSpecialWarningDispel(19714, "MagicDispeller", nil, 2, 1, 2, nil, nil, "dispelboss")
-	local specWarnGate				= mod:NewSpecialWarningTaunt(23138, "Tank", nil, nil, 1, 2, nil, nil, "tauntboss")--aggro wipe, needs fresh taunt
+	--Special Warnings
+	local warnDeadenMagicDispel		= mod:Warning({type = "dispel", spellId = 19714, color = 1, special = true, optionDefault = "MagicDispeller", optionVersion = 2, voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn19714dispel2"})
+	local warnGateTaunt				= mod:Warning({type = "taunt", spellId = 23138, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn23138taunt"})--aggro wipe, needs fresh taunt
 
 	local timerCurseCD           	= mod:NewVarTimer("v21-26.4", 19713, nil, "RemoveCurse", nil, 2, nil, DBM_COMMON_L.CURSE_ICON)
 	local timerDeadenMagic       	= mod:NewBuffActiveTimer(30, 19714, nil, "MagicDispeller", 3, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerCounterSpellCD    	= mod:NewVarTimer(DBM:IsSeasonal("SeasonOfDiscovery") and 9.6 or "v15.7-21.1", 19715, nil, "SpellCaster", nil, 2)
 	local timerGateCD            	= mod:NewVarTimer(DBM:IsSeasonal("SeasonOfDiscovery") and 25.8 or "v42.1-48.6", 23138, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 
-	local specWarnReflectMagic, specWarnReflectMagicDispel, timerReflectMagicCD
+	local warnReflectMagic, warnReflectMagicDispel, timerReflectMagicCD
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnReflectMagic		= mod:NewSpecialWarningCast(460856, "SpellCaster", nil, nil, 1, 2, nil, nil, "stopcast")
-		specWarnReflectMagicDispel	= mod:NewSpecialWarningDispel(460856, false, nil, 2, 1, 2, nil, nil, "dispelboss")
+		warnReflectMagic		= mod:Warning({type = "stopcast", spellId = 460856, color = 1, special = true, optionDefault = "SpellCaster", voiceVersion = 2, voice = "stopcast", legacyOption = "SpecWarn460856cast"})
+		warnReflectMagicDispel	= mod:Warning({type = "dispel", spellId = 460856, color = 1, special = true, optionDefault = false, optionVersion = 2, voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn460856dispel2"})
 		timerReflectMagicCD			= mod:NewCDTimer(22.6, 460856, nil, nil, nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	end
 
@@ -74,25 +76,25 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(460856) then
-			specWarnReflectMagic:Show()
-			specWarnReflectMagic:Play("stopcast")
+			warnReflectMagic:Show()
+			warnReflectMagic:Play("stopcast")
 			timerReflectMagicCD:Start()
 		end
 	end
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(19714) and not args:IsDestTypePlayer() then
-			if self.Options.SpecWarn19714dispel2 then
-				specWarnDeadenMagic:Show(args.destName)
-				specWarnDeadenMagic:Play("dispelboss")
+			if (warnDeadenMagicDispel.option and self.Options[warnDeadenMagicDispel.option]) then
+				warnDeadenMagicDispel:Show(args.destName)
+				warnDeadenMagicDispel:Play("dispelboss")
 			else
 				warnDeadenMagic:Show(args.destName)
 			end
 			timerDeadenMagic:Start()
 		elseif args:IsSpell(460856) and not args:IsDestTypePlayer() then
-			if self.Options.SpecWarn19714dispel2 then
-				specWarnReflectMagicDispel:Show(args.destName)
-				specWarnReflectMagicDispel:Play("dispelboss")
+			if (warnDeadenMagicDispel.option and self.Options[warnDeadenMagicDispel.option]) then
+				warnReflectMagicDispel:Show(args.destName)
+				warnReflectMagicDispel:Play("dispelboss")
 			end
 			timerDeadenMagic:Start()
 		end
@@ -112,9 +114,9 @@ else
 			warnCounterSpell:Show()
 			timerCounterSpellCD:Start()
 		elseif args:IsSpell(23138) then
-			if self.Options.SpecWarn23138taunt then
-				specWarnGate:Show(args.sourceName)
-				specWarnGate:Play("tauntboss")
+			if (warnGateTaunt.option and self.Options[warnGateTaunt.option]) then
+				warnGateTaunt:Show(args.sourceName)
+				warnGateTaunt:Play("tauntboss")
 			else
 				warnGate:Show()
 			end

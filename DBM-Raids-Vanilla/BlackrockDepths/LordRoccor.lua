@@ -34,14 +34,16 @@ else
 	--]]
 	--auto mark igneous based on add power using https://www.wowhead.com/ptr-2/spell=462330/igneous-crystallization or https://www.wowhead.com/ptr-2/spell=462329/igneous-crystallization or https://www.wowhead.com/ptr-2/spell=462328/igneous-crystallization or https://www.wowhead.com/ptr-2/spell=462326/igneous-crystallization
 	--NOTE: This boss has disasterous spell queuing issues that can delay spells up to 40 full seconds
-	local warnRoilingMagma						= mod:NewCountAnnounce(462351, 3)
-	local warnCrystallize						= mod:NewCountAnnounce(463674, 2)
-	local warnSlagArmorStack					= mod:NewStackAnnounce(400279, 2, nil, "Tank|Healer")
+	--Regular Warnings
+	local warnRoilingMagma						= mod:Warning({type = "count", spellId = 462351, color = 2, legacyOption = "announce462351count"})
+	local warnCrystallize						= mod:Warning({type = "count", spellId = 463674, color = 1, legacyOption = "announce463674count"})
+	local warnSlagArmorStack					= mod:Warning({type = "stack", spellId = 400279, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce400279stack"})
 
-	local specWarnEruption						= mod:NewSpecialWarningSwitchCount(462319, nil, nil, nil, 1, 17, nil, nil, "runovermobs")
-	local specWarnVolcanicUpheaval				= mod:NewSpecialWarningCount(462317, nil, nil, nil, 2, 2, nil, nil, "aesoon")
-	--local specWarnLivingMagma					= mod:NewSpecialWarningStack(462348, nil, 12, nil, nil, 1, 6)
-	local specWarnGTFO							= mod:NewSpecialWarningGTFO(462352, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnEruption						= mod:Warning({type = "switchcount", spellId = 462319, color = 1, special = true, voiceVersion = 17, voice = "runovermobs", legacyOption = "SpecWarn462319switchcount"})
+	local warnVolcanicUpheaval				= mod:Warning({type = "count", spellId = 462317, color = 2, special = true, voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn462317count"})
+	--local warnLivingMagma						= mod:Warning({type = "stackyou", spellId = 462348, color = 1, special = true, stacks = 12, voiceVersion = 6, legacyOption = "SpecWarn462348stack"})
+	local warnGTFO							= mod:Warning({type = "gtfo", spellId = 462352, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn462352gtfo"})
 
 	local timerRoilingMagmaCD					= mod:NewCDCountTimer(19.4, 462351, nil, nil, nil, 3)--13.3(19.4)-41.3
 	local timerCrystallizeCD					= mod:NewCDCountTimer(64.3, 463674, nil, nil, nil, 1)--40.1(64.3)-96.1
@@ -127,8 +129,8 @@ else
 			timerCrystallizeCD:Start(self:IsHeroic() and 40.1 or 64.3, self.vb.CrystallizeCount+1)
 		elseif spellId == 462319 then
 			self.vb.EruptionCount = self.vb.EruptionCount + 1
-			specWarnEruption:Show(self.vb.EruptionCount)
-			specWarnEruption:Play("runovermobs")
+			warnEruption:Show(self.vb.EruptionCount)
+			warnEruption:Play("runovermobs")
 			timerEruptionCD:Start(nil, self.vb.EruptionCount+1)
 			updateAllTimers(self, 5)
 		elseif spellId == 462320 then
@@ -136,8 +138,8 @@ else
 			updateAllTimers(self, 12.0)
 		elseif spellId == 462317 then
 			self.vb.VolcanicUpheavalCount = self.vb.VolcanicUpheavalCount + 1
-			specWarnVolcanicUpheaval:Show(self.vb.VolcanicUpheavalCount)
-			specWarnVolcanicUpheaval:Play("aesoon")
+			warnVolcanicUpheaval:Show(self.vb.VolcanicUpheavalCount)
+			warnVolcanicUpheaval:Play("aesoon")
 			timerVolcanicUpheavalCD:Start(nil, self.vb.VolcanicUpheavalCount+1)
 			updateAllTimers(self, 9.7)
 		end
@@ -158,8 +160,8 @@ else
 			local amount = args.amount or 1
 			MagmaStacks[args.destName] = amount
 			--if args:IsPlayer() and (amount == 12 or amount >= 15 and amount % 2 == 1) then--12, 15, 17, 19
-			--	specWarnLivingMagma:Show(amount)
-			--	specWarnLivingMagma:Play("stackhigh")
+			--	warnLivingMagma:Show(amount)
+			--	warnLivingMagma:Play("stackhigh")
 			--end
 			if self.Options.InfoFrame then
 				DBM.InfoFrame:UpdateTable(MagmaStacks)
@@ -191,8 +193,8 @@ else
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 462352 and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

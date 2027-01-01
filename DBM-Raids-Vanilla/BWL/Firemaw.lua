@@ -38,17 +38,19 @@ else
 	)
 
 	--(ability.id = 23339 or ability.id = 22539) and type = "begincast" or ability.id = 23341 and type = "cast"
-	local warnWingBuffet		= mod:NewCastAnnounce(23339, 2, nil, nil, "Tank")
-	local warnShadowFlame		= mod:NewCastAnnounce(22539, 2, nil, nil, "Tank|Healer")
-	local warnFlameBuffet		= mod:NewStackAnnounce(23341, 3)
-	local specWarnWingBuffet	= mod:NewSpecialWarningSpell(23339, "Tank")
+	--Regular Warnings
+	local warnWingBuffet		= mod:Warning({type = "cast", spellId = 23339, color = 1, optionDefault = "Tank", legacyOption = "announce23339cast"})
+	local warnShadowFlame		= mod:Warning({type = "cast", spellId = 22539, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce22539cast"})
+	local warnFlameBuffet		= mod:Warning({type = "stack", spellId = 23341, color = 2, legacyOption = "announce23341stack"})
+	--Special Warnings
+	local warnWingBuffetSpell	= mod:Warning({type = "spell", spellId = 23339, color = 1, special = true, optionDefault = "Tank", legacyOption = "SpecWarn23339spell"})
 
 	local timerWingBuffetCD		= mod:NewVarTimer("v31.6-42.1", 23339, nil, "Tank", nil, 2)
 	local timerShadowFlameCD	= mod:NewVarTimer("v13-25.9", 22539, nil, false)
 
-	local specWarnStatic, yellStaticHigh
+	local warnStatic, yellStaticHigh
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		specWarnStatic		= mod:NewSpecialWarningMoveAway(366305, nil, nil, nil, 1, 2, nil, nil, "runout")
+		warnStatic		= mod:Warning({type = "moveaway", spellId = 366305, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn366305moveaway"})
 		yellStaticHigh		= mod:NewCountYell(366305)
 	end
 
@@ -59,11 +61,11 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(23339) then
-			if not self.Options[specWarnWingBuffet.option] then -- Don't show warning as both normal and special
+			if not self.Options[warnWingBuffetSpell.option] then -- Don't show warning as both normal and special
 				warnWingBuffet:Show()
 			end
 			timerWingBuffetCD:Start()
-			specWarnWingBuffet:Show()
+			warnWingBuffetSpell:Show()
 		elseif args:IsSpell(22539) then
 			warnShadowFlame:Show()
 			timerShadowFlameCD:Start()
@@ -79,8 +81,8 @@ else
 		elseif args:IsSpell(366305) then -- Stacks up to 10 then explode, good idea to spread at ~7
 			local amount = args.amount or 1
 			if (amount == 7 or amount == 9) and args:IsPlayer() then
-				specWarnStatic:Show()
-				specWarnStatic:Play("runout")
+				warnStatic:Show()
+				warnStatic:Play("runout")
 			end
 			if amount >= 7 and args:IsPlayer() then
 				yellStaticHigh:Show(amount)

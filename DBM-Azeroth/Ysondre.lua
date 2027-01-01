@@ -26,22 +26,26 @@ else
 	)
 
 	--TODO, maybe taunt special warnings for classic version when it matters more.
-	local warnNoxiousBreath			= mod:NewStackAnnounce(24818, 2, nil, "Tank", 2)
-	local warningLightningWave		= mod:NewSpellAnnounce(24819, 3)
+	--Regular Warnings
+	local warnNoxiousBreath			= mod:Warning({type = "stack", spellId = 24818, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce24818stack2"})
+	local warningLightningWave		= mod:Warning({type = "spell", spellId = 24819, color = 2, legacyOption = "announce24819spell"})
 
-	local specWarnSleepingFog		= mod:NewSpecialWarningDodge(24814, nil, nil, nil, 2, 2, nil, nil, "watchstep")
+	--Special Warnings
+	local warnSleepingFog		= mod:Warning({type = "dodge", spellId = 24814, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn24814dodge"})
 
 	--local timerNoxiousBreathCD		= mod:NewCDTimer(19.4, 24818, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)--Iffy
 	local timerSleepingFogCD		= mod:NewCDTimer(16.0, 24814, nil, nil, nil, 3)
 	local timerLightningWaveCD		= mod:NewCDTimer(13.4, 24819, nil, nil, nil, 3)
 
-	local timerSoak, warnSoakTargets, specWarnSoak, yellSoakFades, yellSoak
+	local timerSoak, warnSoakTargets, warnSoak, yellSoakFades, yellSoak
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
 		mod:AddSetIconOption("SetIconOnBombTarget", 1214136, true, 0, {8, 7, 6})
 
 		timerSoak       = mod:NewCastTimer(1214136)
-		warnSoakTargets = mod:NewTargetNoFilterAnnounce(1214136, 4)
-		specWarnSoak    = mod:NewSpecialWarningSoak(1214136)
+		--Regular Warnings
+		warnSoakTargets = mod:Warning({type = "target", spellId = 1214136, color = 3, noFilter = true, legacyOption = "announce1214136target"})
+		--Special Warnings
+		warnSoak    = mod:Warning({type = "soak", spellId = 1214136, color = 1, special = true, legacyOption = "SpecWarn1214136soak"})
 		yellSoakFades	  = mod:NewShortFadesYell(1214136)
 		yellSoak        = mod:NewYell(1214136)
 	end
@@ -70,14 +74,14 @@ else
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(24813, 24814) then
 			if self:AntiSpam(600, "SpecWarnFog") then -- It's more active than inactive, only warn for the initial one
-				specWarnSleepingFog:Show()
-				specWarnSleepingFog:Play("watchstep")
+				warnSleepingFog:Show()
+				warnSleepingFog:Play("watchstep")
 			end
 			timerSleepingFogCD:Start()
 		--elseif args.spellId == 24818 and self:AntiSpam(3, 1) then
 			--timerNoxiousBreathCD
 		elseif args:IsSpell(1214136) then
-			specWarnSoak:Show()
+			warnSoak:Show()
 			timerSoak:Start()
 		end
 	end

@@ -30,14 +30,14 @@ else
 	-- Lots of people get it, so likely everyone needs to switch. Is 2 a good treshold? Probably
 	-- Using "Mark" terminology as people just did Naxx and are used to that from 4HM
 
-	local specWarnEnkindleStack1	= mod:NewSpecialWarningStack(1230242, nil, 1, nil, nil, 1, 6, nil, nil, "swapsoon")
-	local specWarnEnkindleStack2	= mod:NewSpecialWarningStack(1230242, nil, 2, nil, nil, 1, 6, nil, nil, "stackhigh")
-	local specWarnEnervateStack1	= mod:NewSpecialWarningStack(1230200, nil, 1, nil, nil, 1, 6, nil, nil, "swapsoon")
-	local specWarnEnervateStack2	= mod:NewSpecialWarningStack(1230200, nil, 2, nil, nil, 1, 6, nil, nil, "stackhigh")
+	local warnEnkindleStack		= mod:Warning({type = "stackyou", spellId = 1230242, color = 1, special = true, stacks = 2, voiceVersion = 6, voice = "swapsoon", legacyOption = "SpecWarn1230242stack"})
+	local warnEnervateStack		= mod:Warning({type = "stackyou", spellId = 1230200, color = 1, special = true, stacks = 2, voiceVersion = 6, voice = "swapsoon", legacyOption = "SpecWarn1230200stack"})
 	local timerMark					= mod:NewTimer(16.2, "TimerMark", 1230200, nil, nil, 2)
-	local warnMark					= mod:NewAnnounce("WarnMark", 3, 1230200, false)
+	--Regular Warnings
+	local warnMark					= mod:Warning({type = "text", text = "WarnMark", color = 2, optionDefault = false, icon = 1230200})
 
-	local specWarnAperture		= mod:NewSpecialWarningDodge(1230105, nil, nil, nil, 2, 2, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnAperture			= mod:Warning({type = "dodge", spellId = 1230105, color = 2, special = true, voiceVersion = 2, voice = "watchfeet", legacyOption = "SpecWarn1230105dodge"})
 	local timerAperture			= mod:NewVarTimer("v17.4-24.5", 1230105) -- this one sometimes (<10% has huge outliers raning from 27-38 seconds, not clue why and how)
 
 	-- Simple CD abilities
@@ -60,22 +60,22 @@ else
 			local amount = args.amount or 1
 			if args:IsPlayer() then
 				if amount == 1 then
-					specWarnEnkindleStack1:Play("swapsoon")
-					specWarnEnkindleStack1:Show(amount)
+					warnEnkindleStack:Play("swapsoon")
+					warnEnkindleStack:Show(amount)
 				else
-					specWarnEnkindleStack2:Play("stackhigh")
-					specWarnEnkindleStack2:Show(amount)
+					warnEnkindleStack:Play("stackhigh")
+					warnEnkindleStack:Show(amount)
 				end
 			end
 		elseif args:IsSpell(1230200) then
 			local amount = args.amount or 1
 			if args:IsPlayer() then
 				if amount == 1 then
-					specWarnEnervateStack1:Play("swapsoon")
-					specWarnEnervateStack1:Show(amount)
+					warnEnervateStack:Play("swapsoon")
+					warnEnervateStack:Show(amount)
 				else
-					specWarnEnervateStack2:Play("stackhigh")
-					specWarnEnervateStack2:Show(amount)
+					warnEnervateStack:Play("stackhigh")
+					warnEnervateStack:Show(amount)
 				end
 			end
 		end
@@ -93,8 +93,8 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(1230105) then
-			specWarnAperture:Show()
-			specWarnAperture:Play("watchfeet")
+			warnAperture:Show()
+			warnAperture:Play("watchfeet")
 			timerAperture:Start()
 		elseif args:IsSpell(1230099) then
 			timerRendingSlash:Start(nil, args.sourceGUID)

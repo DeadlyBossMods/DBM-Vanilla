@@ -15,11 +15,14 @@ else
 		"SPELL_SUMMON 28294"
 	)
 
-	local warnIntimidatingShout		= mod:NewSpellAnnounce(19134, 2)
-	local warnFear					= mod:NewSpellAnnounce(27990, 2)
-	local specWarnLightningTotem	= mod:NewSpecialWarningSwitch(28294, "Dps", nil, nil, 3, 2, nil, nil, "attacktotem")
-	local warnPoisonCharge			= mod:NewSpellAnnounce(28431, 2)
-	local warnVeilofShadow			= mod:NewSpellAnnounce(28440, 2, nil, "RemoveCurse|Healer")
+	--Regular Warnings
+	local warnIntimidatingShout		= mod:Warning({type = "spell", spellId = 19134, color = 1, legacyOption = "announce19134spell"})
+	local warnFear					= mod:Warning({type = "spell", spellId = 27990, color = 1, legacyOption = "announce27990spell"})
+	--Special Warnings
+	local warnLightningTotem	= mod:Warning({type = "switch", spellId = 28294, color = 3, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn28294switch"})
+	--Regular Warnings
+	local warnPoisonCharge			= mod:Warning({type = "spell", spellId = 28431, color = 1, legacyOption = "announce28431spell"})
+	local warnVeilofShadow			= mod:Warning({type = "spell", spellId = 28440, color = 1, optionDefault = "RemoveCurse|Healer", legacyOption = "announce28440spell"})
 
 	mod:AddSpeedClearOption("Naxx", true)
 
@@ -31,8 +34,8 @@ else
 
 	function mod:SPELL_SUMMON(args)
 		if args:IsSpell(28294) then -- Happens ~1 time per trash pack, no antispam in case you pull two packs and both summon shortly after each other
-			specWarnLightningTotem:Show()
-			specWarnLightningTotem:Play("attacktotem")
+			warnLightningTotem:Show()
+			warnLightningTotem:Play("attacktotem")
 		end
 	end
 

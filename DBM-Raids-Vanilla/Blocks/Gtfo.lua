@@ -12,7 +12,7 @@ local bossMod = getmetatable(DBM:GetModByName("PolyfillDummy")).__index
 ---@field spellDamage number|string|false?: Override spell ID for SPELL_DAMAGE/MISSED
 ---@field spellPeriodicDamage number|string|false?: Override spell ID for SPELL_PERIOD_DAMAGE/MISSED
 ---@field voice string|false?: Voice pack to play, default: "watchfeet"
----@field specWarn SpecAnnounce1str?: Special warning, defaults to a GTFO special warning
+---@field specWarn? SpecAnnounce1str|DBMWarningGTFO Special warning, defaults to a GTFO warning
 ---@field antiSpam number?: AntiSpam delay, default: 2.5
 ---@field antiSpamId string|number?: ID to share AntiSpam across warnings, default: "gtfo"
 ---@field filter DBMBlockEventFilter?: Function that can return false to filter out a warning
@@ -20,16 +20,20 @@ local bossMod = getmetatable(DBM:GetModByName("PolyfillDummy")).__index
 ---@param config GtfoBlockConfig
 function bossMod:NewGtfo(config)
 	local optionSpellId = type(config.spell) == "string" and tonumber(config.spell:match("(%d+)")) or config.spell
-	local specWarn = config.specWarn or self.mergedGtfoWarning or self:NewSpecialWarningGTFO(optionSpellId, nil, nil, nil, 1, 8)
-	self.mergedGtfoWarning = specWarn
+	local warn = config.specWarn or self.mergedGtfoWarning
+	if not warn then
+		assert(optionSpellId, "NewGtfo requires a numeric spell ID")
+		warn = self:Warning({type = "gtfo", spellId = optionSpellId, color = 1, special = true, voiceVersion = 8, legacyOption = "SpecWarn" .. optionSpellId .. "gtfo"})
+	end
+	self.mergedGtfoWarning = warn
 	local function show(spellId, spellName, srcGuid, destGuid)
 		if config.filter and not config.filter(spellName, spellId, srcGuid, destGuid) then
 			return
 		end
 		if self:AntiSpam(config.antiSpam or 2.5, "gtfo") then
-			specWarn:Show(spellName)
+			warn:Show(spellName)
 			if config.voice ~= false then
-				specWarn:Play(config.voice or "watchfeet")
+				warn:Play(config.voice or "watchfeet")
 			end
 		end
 	end

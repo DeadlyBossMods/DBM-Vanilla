@@ -38,12 +38,14 @@ else
 
 
 
-	local warnGunk						= mod:NewCountAnnounce(438142, 3)
-	local warnNauseousGas				= mod:NewCountAnnounce(438130, 2, nil, false, 2)
-	local warnSlimeTime					= mod:NewCountAnnounce(446311, 4, nil, nil, DBM_CORE_L.AUTO_ANNOUNCE_OPTIONS.stack:format(446311))
+	--Regular Warnings
+	local warnGunk						= mod:Warning({type = "count", spellId = 438142, color = 2, legacyOption = "announce438142count"})
+	local warnNauseousGas				= mod:Warning({type = "count", spellId = 438130, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce438130count2"})
+	local warnSlimeTime					= mod:Warning({type = "count", spellId = 446311, color = 3, optionName = DBM_CORE_L.AUTO_ANNOUNCE_OPTIONS.stack:format(446311)})
 
-	local specWarnGTFO					= mod:NewSpecialWarningGTFO(438136, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-	local specWarnSlimeTimeFades		= mod:NewSpecialWarningFades(446311, nil, nil, nil, nil, 16, nil, nil, "dpshard")
+	--Special Warnings
+	local warnGTFO					= mod:Warning({type = "gtfo", spellId = 438136, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn438136gtfo"})
+	local warnSlimeTimeFades		= mod:Warning({type = "fades", spellId = 446311, color = 1, special = true, voiceVersion = 16, voice = "dpshard", legacyOption = "SpecWarn446311fades"})
 	local devourPlayerYell				= mod:NewYell(448824)
 
 
@@ -69,8 +71,8 @@ else
 
 	function mod:SPELL_AURA_REMOVED(args)
 		if args:IsSpell(446311) then
-			specWarnSlimeTimeFades:Show()
-			specWarnSlimeTimeFades:Play("dpshard")
+			warnSlimeTimeFades:Show()
+			warnSlimeTimeFades:Play("dpshard")
 		end
 	end
 
@@ -108,8 +110,8 @@ else
 
 	function mod:SPELL_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 438136 and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_MISSED = mod.SPELL_DAMAGE

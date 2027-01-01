@@ -39,14 +39,16 @@ else
 	--[[
 	(ability.id = 24324 or ability.id = 24686 or ability.id = 24687 or ability.id = 24688 or ability.id = 24689 or ability.id = 24690) and type = "cast"
 	--]]
-	local warnSiphonSoon			= mod:NewSoonAnnounce(24324, 3)
-	local warnInsanity				= mod:NewTargetNoFilterAnnounce(24327, 4)
-	local warnBlood					= mod:NewTargetAnnounce(24328, 2)--Not excempt from filter since it could be spammy
-	local warnAspectOfMarli			= mod:NewTargetNoFilterAnnounce(24686, 2)
-	local warnAspectOfThekal		= mod:NewSpellAnnounce(24689, 3, nil, "Tank|RemoveEnrage|Healer", 4)
-	local warnAspectOfArlokk		= mod:NewTargetNoFilterAnnounce(24690, 3)
+	--Regular Warnings
+	local warnSiphonSoon			= mod:Warning({type = "soon", spellId = 24324, color = 2, legacyOption = "announce24324soon"})
+	local warnInsanity				= mod:Warning({type = "target", spellId = 24327, color = 3, noFilter = true, legacyOption = "announce24327target"})
+	local warnBlood					= mod:Warning({type = "target", spellId = 24328, color = 1, legacyOption = "announce24328target"})--Not excempt from filter since it could be spammy
+	local warnAspectOfMarli			= mod:Warning({type = "target", spellId = 24686, color = 1, noFilter = true, legacyOption = "announce24686target"})
+	local warnAspectOfThekal		= mod:Warning({type = "spell", spellId = 24689, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", optionVersion = 4, legacyOption = "announce24689spell4"})
+	local warnAspectOfArlokk		= mod:Warning({type = "target", spellId = 24690, color = 2, noFilter = true, legacyOption = "announce24690target"})
 
-	local specWarnAspectOfThekal	= mod:NewSpecialWarningDispel(24689, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
+	--Special Warnings
+	local warnAspectOfThekalDispel	= mod:Warning({type = "dispel", spellId = 24689, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 6, voice = "enrage", legacyOption = "SpecWarn24689dispel"})
 
 	local timerSiphon				= mod:NewNextTimer(90, 24324, nil, nil, nil, 2)
 	local timerAspectOfMarli
@@ -191,9 +193,9 @@ else
 		elseif args:IsSpell(24687) then
 			timerAspectOfJeklik:Start(args.destName)
 		elseif (args:IsSpell(24689) or args:IsSpell(468408)) and args:IsDestTypeHostile() then
-			if self.Options.SpecWarn24689dispel then
-				specWarnAspectOfThekal:Show(args.destName)
-				specWarnAspectOfThekal:Play("enrage")
+			if (warnAspectOfThekalDispel.option and self.Options[warnAspectOfThekalDispel.option]) then
+				warnAspectOfThekalDispel:Show(args.destName)
+				warnAspectOfThekalDispel:Play("enrage")
 			else
 				warnAspectOfThekal:Show()
 			end

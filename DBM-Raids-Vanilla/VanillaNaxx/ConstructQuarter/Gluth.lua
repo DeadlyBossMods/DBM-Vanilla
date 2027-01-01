@@ -30,12 +30,14 @@ else
 	)
 
 	--TODO, is it really nessesarly to use SPELL_DAMAGE here?
-	local warnEnrage		= mod:NewSpellAnnounce(26662, 4)
-	local warnFrenzy		= mod:NewSpellAnnounce(28371, 3, nil, "Tank|RemoveEnrage|Healer", 2)
-	local warnDecimate		= mod:NewCountAnnounce(28374, 3, "136075") -- Retail uses this icon for Decimate
-	local warnRoar			= mod:NewSpellAnnounce(29685, 2)
+	--Regular Warnings
+	local warnEnrage		= mod:Warning({type = "spell", spellId = 26662, color = 3, legacyOption = "announce26662spell"})
+	local warnFrenzy		= mod:Warning({type = "spell", spellId = 28371, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", optionVersion = 2, legacyOption = "announce28371spell2"})
+	local warnDecimate		= mod:Warning({type = "count", spellId = 28374, color = 2, icon = "136075", legacyOption = "announce28374count"}) -- Retail uses this icon for Decimate
+	local warnRoar			= mod:Warning({type = "spell", spellId = 29685, color = 1, legacyOption = "announce29685spell"})
 
-	local specwarnFrenzy	= mod:NewSpecialWarningDispel(28371, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
+	--Special Warnings
+	local warnFrenzyDispel	= mod:Warning({type = "dispel", spellId = 28371, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 6, voice = "enrage", legacyOption = "SpecWarn28371dispel"})
 
 	local timerFrenzy		= mod:NewBuffActiveTimer(8, 28371, nil, "Tank|RemoveEnrage|Healer", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
 	local timerFrenzyCD		= mod:NewVarTimer("v8.1-11.4", 28371, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
@@ -60,9 +62,9 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(28371) and args:IsDestTypeHostile() then
-			if self.Options.SpecWarn19451dispel then
-				specwarnFrenzy:Show(args.destName)
-				specwarnFrenzy:Play("enrage")
+			if warnFrenzyDispel.option and self.Options[warnFrenzyDispel.option] then
+				warnFrenzyDispel:Show(args.destName)
+				warnFrenzyDispel:Play("enrage")
 			else
 				warnFrenzy:Show()
 			end

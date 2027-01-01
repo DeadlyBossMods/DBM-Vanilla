@@ -29,13 +29,15 @@ else
 	)
 
 	--Add warning for classic to actually swap for strike? boss taunt immune though.
-	local warnStrike			= mod:NewTargetAnnounce(26613, 3, nil, "Tank|Healer")
-	local warnTeleport			= mod:NewSpellAnnounce(800, 3)
-	local warnMutateBug			= mod:NewSpellAnnounce(802, 2, nil, false)
+	--Regular Warnings
+	local warnStrike			= mod:Warning({type = "target", spellId = 26613, color = 2, optionDefault = "Tank|Healer", legacyOption = "announce26613target"})
+	local warnTeleport			= mod:Warning({type = "spell", spellId = 800, color = 2, legacyOption = "announce800spell"})
+	local warnMutateBug			= mod:Warning({type = "spell", spellId = 802, color = 1, optionDefault = false, legacyOption = "announce802spell"})
 
-	local specWarnStrike		= mod:NewSpecialWarningDefensive(26613, "Tank", nil, nil, 1, 2, nil, nil, "defensive")
-	local specWarnExplodeBug	= mod:NewSpecialWarningMove(804, nil, nil, nil, 1, 2, nil, nil, "runaway")
-	local specWarnGTFO			= mod:NewSpecialWarningGTFO(26607, nil, nil, nil, 1, 2, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnStrikeDefensive		= mod:Warning({type = "defensive", spellId = 26613, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "defensive", legacyOption = "SpecWarn26613defensive"})
+	local warnExplodeBug	= mod:Warning({type = "move", spellId = 804, color = 1, special = true, voiceVersion = 2, voice = "runaway", legacyOption = "SpecWarn804move"})
+	local warnGTFO			= mod:Warning({type = "gtfo", spellId = 26607, color = 1, special = true, voiceVersion = 2, voice = "watchfeet", legacyOption = "SpecWarn26607gtfo"})
 
 	local timerTeleportCD		= DBM:IsSeasonal("SeasonOfDiscovery")
 		and mod:NewCDTimer(29.2, 800, nil, nil, nil, 6, nil, nil, true, 1, 4)
@@ -69,14 +71,14 @@ else
 			timerTeleportCD:Start()
 		elseif args:IsSpell(26613) and not self:IsTrivial() then
 			if args:IsPlayer() then
-				specWarnStrike:Show()
-				specWarnStrike:Play("defensive")
+				warnStrikeDefensive:Show()
+				warnStrikeDefensive:Play("defensive")
 			else
 				warnStrike:Show(args.destName)
 			end
 		elseif args:IsSpell(26607) and args:IsPlayer() and args:IsSrcTypeHostile() and not self:IsTrivial() then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		elseif args:IsSpell(804) then
 			if self.Options.NPAuraOnMutateBug then
 				DBM.Nameplate:Show(true, args.destGUID, 804, 135826, 4)
@@ -85,8 +87,8 @@ else
 				for i = 1, 40 do
 					local GUID = UnitGUID("nameplate"..i)
 					if GUID and GUID == args.destGUID then--Bug is in nameplate range
-						specWarnExplodeBug:Show()
-						specWarnExplodeBug:Play("runaway")
+						warnExplodeBug:Show()
+						warnExplodeBug:Play("runaway")
 						break
 					end
 				end

@@ -31,14 +31,16 @@ else
 		"UNIT_SPELLCAST_CHANNEL_STOP"
 	)
 
-	local warnDance			= mod:NewSpellAnnounce(29350, 3)
-	local warnEruptionSoon	= mod:NewSoonCountAnnounce(29371, 3, nil, false)
-	local warnFever			= mod:NewSpellAnnounce(29998, 2)
-	local warnTeleport		= mod:NewSpellAnnounce(30211, 3, "135736")
-	local warnTeleportSoon	= mod:NewSoonAnnounce(30211, 2, "135736")
+	--Regular Warnings
+	local warnDance			= mod:Warning({type = "spell", spellId = 29350, color = 2, legacyOption = "announce29350spell"})
+	local warnEruptionSoon	= mod:Warning({type = "sooncount", spellId = 29371, color = 2, optionDefault = false, legacyOption = "announce29371sooncount"})
+	local warnFever			= mod:Warning({type = "spell", spellId = 29998, color = 1, legacyOption = "announce29998spell"})
+	local warnTeleport		= mod:Warning({type = "spell", spellId = 30211, color = 2, icon = "135736", legacyOption = "announce30211spell"})
+	local warnTeleportSoon	= mod:Warning({type = "soon", spellId = 30211, color = 1, icon = "135736", legacyOption = "announce30211soon"})
 
-	local specWarnFever		= mod:NewSpecialWarningDispel(29998, "RemoveDisease", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specWarnGTFO		= mod:NewSpecialWarningGTFO(29371, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnFeverDispel		= mod:Warning({type = "dispel", spellId = 29998, color = 1, special = true, optionDefault = "RemoveDisease", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn29998dispel"})
+	local warnGTFO		= mod:Warning({type = "gtfo", spellId = 29371, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn29371gtfo"})
 
 	local timerEruption		= mod:NewNextCountTimer(3, 29371, nil, nil, nil, 2, nil, DBM_COMMON_L.DEADLY_ICON)
 	local timerFever		= mod:NewVarTimer("v21-34", 29998, nil, "RemoveDisease", nil, 3, nil, DBM_COMMON_L.DISEASE_ICON)
@@ -124,9 +126,9 @@ else
 		if args:IsSpell(29998) and args:IsDestTypePlayer() then
 			feverTargets[args.destName] = true
 			UpdateFeverFrame()
-			if self.Options.SpecWarn29998dispel then
-				specWarnFever:CombinedShow(0.5, args.destName)
-				specWarnFever:ScheduleVoice(0.5, "dispelnow")
+			if (warnFeverDispel.option and self.Options[warnFeverDispel.option]) then
+				warnFeverDispel:CombinedShow(0.5, args.destName)
+				warnFeverDispel:ScheduleVoice(0.5, "dispelnow")
 			end
 		end
 	end
@@ -140,7 +142,7 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(29998) then
-			if not self.Options.SpecWarn29998dispel then
+			if not (warnFeverDispel.option and self.Options[warnFeverDispel.option]) then
 				warnFever:Show()
 			end
 			timerFever:Start()
@@ -167,8 +169,8 @@ else
 		local Eruption = DBM:GetSpellName(29371)
 		function mod:SPELL_DAMAGE(_, _, _, _, destGUID, destName, _, _, spellId, spellName)
 			if (spellId == 29371 or spellName == Eruption) and destGUID == UnitGUID("player") and self:AntiSpam(3, 2) then
-				specWarnGTFO:Show(spellName)
-				specWarnGTFO:Play("watchfeet")
+				warnGTFO:Show(spellName)
+				warnGTFO:Play("watchfeet")
 			end
 		end
 	end

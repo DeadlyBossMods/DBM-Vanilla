@@ -27,12 +27,14 @@ else
 	--TODO, https://www.wowhead.com/classic/npc=209773/dream-copy , spawned from https://www.wowhead.com/classic/spell=423135/sleep
 	--TODO, invading Nightmares cast Shadow form 426223  on spawn, useful info?
 	--NOTE, Sleep seems either health based or just a massively random timer.
-	local warnShadowyChains			= mod:NewTargetNoFilterAnnounce(426495, 2, nil, "RemoveMagic|Healer")--Failed Interrupt
-	local warnSleep					= mod:NewTargetNoFilterAnnounce(423135, 2)--No consistent timing found so no timer
-	local warnShadowCrash			= mod:NewSpellAnnounce(426069, 3)
-	local warnDreamEater			= mod:NewTargetNoFilterAnnounce(425460, 2)--Not sure what it does, so don't know what else to do with it yet
+	--Regular Warnings
+	local warnShadowyChains			= mod:Warning({type = "target", spellId = 426495, color = 1, optionDefault = "RemoveMagic|Healer", noFilter = true, legacyOption = "announce426495target"})--Failed Interrupt
+	local warnSleep					= mod:Warning({type = "target", spellId = 423135, color = 1, noFilter = true, legacyOption = "announce423135target"})--No consistent timing found so no timer
+	local warnShadowCrash			= mod:Warning({type = "spell", spellId = 426069, color = 2, legacyOption = "announce426069spell"})
+	local warnDreamEater			= mod:Warning({type = "target", spellId = 425460, color = 1, noFilter = true, legacyOption = "announce425460target"})--Not sure what it does, so don't know what else to do with it yet
 
-	local specWarnShadowyChains		= mod:NewSpecialWarningInterrupt(425265, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnShadowyChainsInterrupt		= mod:Warning({type = "interrupt", spellId = 425265, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn425265interrupt"})
 
 	local timerShadowyChainsCD		= mod:NewCDTimer(11.3, 425265, nil, nil, nil, 4)--Remove interrupt icon since timer is used for stage 2 as well, CD affected by spell lockouts, so if shadow school locked out from pain kick, delayed
 	--local timerSleepCD				= mod:NewCDTimer(40, 423135, nil, nil, nil, 3)
@@ -49,8 +51,8 @@ else
 		if args:IsSpell(425265) then--426494 is non interruptable version in stage 2
 			timerShadowyChainsCD:Start()--11.3
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnShadowyChains:Show(args.sourceName)
-				specWarnShadowyChains:Play("kickcast")
+				warnShadowyChainsInterrupt:Show(args.sourceName)
+				warnShadowyChainsInterrupt:Play("kickcast")
 			end
 		elseif args:IsSpell(426494) then
 			timerShadowyChainsCD:Start(9.7)

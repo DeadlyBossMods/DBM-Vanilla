@@ -31,14 +31,16 @@ else
 		"SPELL_AURA_REMOVED 25646"
 	)
 
-	local warnWound			= mod:NewStackAnnounce(25646, 2, nil, "Tank")
-	local warnSandTrap		= mod:NewTargetNoFilterAnnounce(25656, 3)
-	local warnFrenzy		= mod:NewSpellAnnounce(26527, 3)
+	--Regular Warnings
+	local warnWound			= mod:Warning({type = "stack", spellId = 25646, color = 1, optionDefault = "Tank", legacyOption = "announce25646stack"})
+	local warnSandTrap		= mod:Warning({type = "target", spellId = 25656, color = 2, noFilter = true, legacyOption = "announce25656target"})
+	local warnFrenzy		= mod:Warning({type = "spell", spellId = 26527, color = 2, legacyOption = "announce26527spell"})
 
-	local specWarnSandTrap	= mod:NewSpecialWarningYou(25656, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnSandTrapYou	= mod:Warning({type = "you", spellId = 25656, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn25656you"})
 	local yellSandTrap		= mod:NewYell(25656)
-	local specWarnWound		= mod:NewSpecialWarningStack(25646, "Tank", 5, nil, nil, 1, 6, nil, nil, "stackhigh")
-	local specWarnWoundTaunt= mod:NewSpecialWarningTaunt(25646, "Tank", nil, nil, 1, 2, nil, nil, "tauntboss")
+	local warnWoundStack		= mod:Warning({type = "stackyou", spellId = 25646, color = 1, special = true, optionDefault = "Tank", stacks = 5, voiceVersion = 6, voice = "stackhigh", legacyOption = "SpecWarn25646stack"})
+	local warnWoundTaunt= mod:Warning({type = "taunt", spellId = 25646, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn25646taunt"})
 
 	local timerWound		= mod:NewTargetTimer(15, 25646, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerSandTrapCD	= mod:NewCDTimer(8, 25656, nil, nil, nil, 3)
@@ -51,8 +53,8 @@ else
 		if args:IsSpell(25648) then
 			timerSandTrapCD:Start()
 			if args:IsPlayerSource() then
-				specWarnSandTrap:Show()
-				specWarnSandTrap:Play("targetyou")
+				warnSandTrapYou:Show()
+				warnSandTrapYou:Play("targetyou")
 				yellSandTrap:Yell()
 			else
 				warnSandTrap:Show(args.sourceName)
@@ -66,11 +68,11 @@ else
 			timerWound:Start(args.destName)
 			if amount >= 5 then
 				if args:IsPlayer() then
-					specWarnWound:Show(amount)
-					specWarnWound:Play("stackhigh")
+					warnWoundStack:Show(amount)
+					warnWoundStack:Play("stackhigh")
 				elseif not DBM:UnitDebuff("player", args.spellName) and not UnitIsDeadOrGhost("player") then
-					specWarnWoundTaunt:Show(args.destName)
-					specWarnWoundTaunt:Play("tauntboss")
+					warnWoundTaunt:Show(args.destName)
+					warnWoundTaunt:Play("tauntboss")
 				else
 					warnWound:Show(args.destName, amount)
 				end

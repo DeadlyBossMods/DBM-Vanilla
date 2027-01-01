@@ -13,12 +13,14 @@ mod:RegisterCombat("combat")
 --Spell IDs and cast times are secret, so each cast start is named by its place in the cycle, counted from the end of the last 3 s cast, and checked
 --by its length when it succeeds. The boss yells 0.2 after each 3 s cast ends (also when a player dies, so only a yell at the expected time counts);
 --that, and failing it a timed fallback, keeps the cycle going while no unit shows the boss.
-local warnGeodePulse				= mod:NewCountAnnounce(1305867, 2)
-local warnAttunement				= mod:NewCastAnnounce(1304518, 3)
-local warnExpulsion					= mod:NewCastAnnounce(1305127, 3)
+--Regular Warnings
+local warnGeodePulse				= mod:Warning({type = "count", spellId = 1305867, color = 1, legacyOption = "announce1305867count"})
+local warnAttunement				= mod:Warning({type = "cast", spellId = 1304518, color = 2, legacyOption = "announce1304518cast"})
+local warnExpulsion					= mod:Warning({type = "cast", spellId = 1305127, color = 2, legacyOption = "announce1305127cast"})
 
-local specWarnCrystalBreaker		= mod:NewSpecialWarningDefensive(1322304, "Tank", nil, nil, 1, 2)
-local specWarnUnstableAmethyst		= mod:NewSpecialWarningDodge(1306262, nil, nil, nil, 2, 2)
+--Special Warnings
+local warnCrystalBreaker		= mod:Warning({type = "defensive", spellId = 1322304, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, legacyOption = "SpecWarn1322304defensive"})
+local warnUnstableAmethyst		= mod:Warning({type = "dodge", spellId = 1306262, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1306262dodge"})
 
 local timerGeodePulseCD				= mod:NewCDCountTimer(12.1, 1305867, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 local timerAttunementCD				= mod:NewCDCountTimer(27.3, 1304518, nil, nil, nil, 3)
@@ -54,8 +56,8 @@ local function anchor(self, kind, late)
 	pulseInHalf, breakerInHalf = 0, 0
 	self:Unschedule(anchorFallback)
 	if kind ~= "pull" then
-		specWarnUnstableAmethyst:Show()
-		specWarnUnstableAmethyst:Play("watchstep")
+		warnUnstableAmethyst:Show()
+		warnUnstableAmethyst:Play("watchstep")
 		timerUnstableAmethyst:Start(3.9 - late)
 	end
 	if kind == "attunement" then
@@ -129,8 +131,8 @@ function mod:UNIT_SPELLCAST_START_UNFILTERED(uId)
 	elseif castKind == "breaker" then
 		self.vb.breakerCount = self.vb.breakerCount + 1
 		breakerInHalf = breakerInHalf + 1
-		specWarnCrystalBreaker:Show()
-		specWarnCrystalBreaker:Play("defensive")
+		warnCrystalBreaker:Show()
+		warnCrystalBreaker:Play("defensive")
 		timerCrystalBreakerCD:Stop()
 		if breakerInHalf < 3 then
 			timerCrystalBreakerCD:Start(9.7, self.vb.breakerCount + 1)

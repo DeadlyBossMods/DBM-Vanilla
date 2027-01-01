@@ -25,12 +25,14 @@ else
 		"SPELL_AURA_APPLIED_DOSE 24818"
 	)
 
-	local warnNoxiousBreath			= mod:NewStackAnnounce(24818, 2, nil, "Tank", 2)
-	local warnVolatileInfection		= mod:NewTargetNoFilterAnnounce(24928, 2)
+	--Regular Warnings
+	local warnNoxiousBreath			= mod:Warning({type = "stack", spellId = 24818, color = 1, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce24818stack2"})
+	local warnVolatileInfection		= mod:Warning({type = "target", spellId = 24928, color = 1, noFilter = true, legacyOption = "announce24928target"})
 
-	local specWarnCorruption		= mod:NewSpecialWarningSpell(24910, "Healer", nil, nil, 1, 2, nil, nil, "healall")
-	local specWarnSleepingFog		= mod:NewSpecialWarningDodge(24814, nil, nil, nil, 2, 2, nil, nil, "watchstep")
-	local specWarnVolatileInfection	= mod:NewSpecialWarningYou(24928, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Special Warnings
+	local warnCorruption		= mod:Warning({type = "spell", spellId = 24910, color = 1, special = true, optionDefault = "Healer", voiceVersion = 2, voice = "healall", legacyOption = "SpecWarn24910spell"})
+	local warnSleepingFog		= mod:Warning({type = "dodge", spellId = 24814, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn24814dodge"})
+	local warnVolatileInfectionYou	= mod:Warning({type = "you", spellId = 24928, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn24928you"})
 
 	local timerNoxiousBreathCD		= mod:NewVarTimer("v9.6-11.4", 24818, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerVolatileInfectionCD	= mod:NewVarTimer("v6.5-19.5", 24928, nil, "RemoveDisease", nil, 3, nil, DBM_COMMON_L.DISEASE_ICON)
@@ -52,12 +54,12 @@ else
 		elseif args:IsSpell(24928) then
 			timerVolatileInfectionCD:Start()
 		elseif args:IsSpell(24910) then
-			specWarnCorruption:Show()
-			specWarnCorruption:Play("healall")
+			warnCorruption:Show()
+			warnCorruption:Play("healall")
 		elseif args:IsSpell(24813, 24814) then
 			if self:AntiSpam(600, "SpecWarnFog") then -- It's more active than inactive, only warn for the initial one
-				specWarnSleepingFog:Show()
-				specWarnSleepingFog:Play("watchstep")
+				warnSleepingFog:Show()
+				warnSleepingFog:Play("watchstep")
 			end
 			timerSleepingFogCD:Start()
 		end
@@ -70,8 +72,8 @@ else
 			end
 		elseif args:IsSpell(24928) then
 			if args:IsPlayer() then
-				specWarnVolatileInfection:Show()
-				specWarnVolatileInfection:Play("targetyou")
+				warnVolatileInfectionYou:Show()
+				warnVolatileInfectionYou:Play("targetyou")
 			else
 				warnVolatileInfection:Show(args.destName)
 			end

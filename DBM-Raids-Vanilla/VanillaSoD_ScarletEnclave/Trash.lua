@@ -33,10 +33,10 @@ else
 	flightTimer.startLarge = true
 
 	-- Damage reflect
-	local specWarnShield			= mod:NewSpecialWarningReflect(1232703, nil, nil, nil, 1, 2, nil, nil, "stopattack")
+	local warnShield				= mod:Warning({type = "reflect", spellId = 1232703, color = 1, special = true, voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn1232703reflect"})
 
 	-- Whirlwind, important for melees
-	local specWarnWhirlwind			= mod:NewSpecialWarningDodge(1232678, nil, nil, 2, 1, 8, nil, nil, "whirlwind")
+	local warnWhirlwind				= mod:Warning({type = "dodge", spellId = 1232678, color = 1, special = true, optionVersion = 2, voiceVersion = 8, voice = "whirlwind", legacyOption = "SpecWarn1232678dodge2"})
 	local timerWhirlwindCast		= mod:NewCastNPTimer(6, 1232678) -- 2 sec cast, 4 sec active, just stay away the whole time
 
 	-- Balnazzar kill RP, this starts a ~2.5 seconds after ENCOUNTER_END fires so don't move this to the Balnazzar mod, otherwise it gets caught by delayed stop
@@ -47,12 +47,12 @@ else
 	--mod:NewGtfo{antiSpam = 5, spell = 1233069}
 	-- Blizzard, uses old spell ID from Sapphiron
 	--mod:NewGtfo{antiSpam = 5, spell = 28547}
-	local specWarnGTFO	= mod:NewSpecialWarningGTFO(28547, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	local warnGTFO	= mod:Warning({type = "gtfo", spellId = 28547, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn28547gtfo"})
 
 	function mod:ShowGtfo(spellName)
 		if self:AntiSpam(3, "GTFO", spellName) then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 
@@ -65,8 +65,8 @@ else
 
 	function mod:WarnReflect(name)
 		if self:AntiSpam(10, "Shield") then
-			specWarnShield:Show(name)
-			specWarnShield:Play("stopattack")
+			warnShield:Show(name)
+			warnShield:Play("stopattack")
 		end
 	end
 
@@ -91,8 +91,8 @@ else
 	function mod:UNIT_SPELLCAST_START_UNFILTERED(uId, _, spellId)
 		if spellId == 1232678 and uId:match("^nameplate") then
 			if self:AntiSpam(3, "Whirlwind") then
-				specWarnWhirlwind:Show()
-				specWarnWhirlwind:Play("whirlwind")
+				warnWhirlwind:Show()
+				warnWhirlwind:Play("whirlwind")
 			end
 			timerWhirlwindCast:Start(nil, UnitGUID(uId))
 		end

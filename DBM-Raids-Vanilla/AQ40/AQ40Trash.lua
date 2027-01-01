@@ -38,22 +38,22 @@ else
 	)
 
 	--TODO, meteor those big guys use, maybe some other stuff
-	--local specWarnPrimalRampage			= mod:NewSpecialWarningDodge(198379, "Melee", nil, nil, 1, 2)
+	--local warnPrimalRampage				= mod:Warning({type = "dodge", spellId = 198379, color = 1, special = true, optionDefault = "Melee", voiceVersion = 2, legacyOption = "SpecWarn198379dodge"})
 
 	-- Anubisath Plague/Explode - keep in sync - AQ40/AQ40Trash.lua AQ20/AQ20Trash.lua
-	local warnPlague                    = mod:NewTargetNoFilterAnnounce(26556, 2)
-	local warnCauseInsanity             = mod:NewTargetNoFilterAnnounce(26079, 2)
-	local warnIntimidatingShout			= mod:NewSpellAnnounce(19134, 2)
+	local warnPlague                    = mod:Warning({type = "target", spellId = 26556, color = 1, noFilter = true, legacyOption = "announce26556target"})
+	local warnCauseInsanity             = mod:Warning({type = "target", spellId = 26079, color = 1, noFilter = true, legacyOption = "announce26079target"})
+	local warnIntimidatingShout			= mod:Warning({type = "spell", spellId = 19134, color = 1, legacyOption = "announce19134spell"})
 	-- Not sure if both can happen in AQ40
-	local warnAdd1						= mod:NewSpellAnnounce(17430, 1, 802, "Dps")
-	local warnAdd2						= mod:NewSpellAnnounce(17431, 1, 802, "Dps")
+	local warnAdd1						= mod:Warning({type = "spell", spellId = 17430, color = 0, icon = 802, optionDefault = "Dps", legacyOption = "announce17430spell"})
+	local warnAdd2						= mod:Warning({type = "spell", spellId = 17431, color = 0, icon = 802, optionDefault = "Dps", legacyOption = "announce17431spell"})
 
 	-- Anubisath Reflect - keep in sync - AQ40/AQ40Trash.lua AQ20/AQ20Trash.lua
-	local specWarnShadowFrostReflect	= mod:NewSpecialWarningReflect(19595, "SpellCaster", nil, nil, 1, 2, nil, nil, "stopattack")
-	local specWarnFireArcaneReflect		= mod:NewSpecialWarningReflect(13022, "SpellCaster", nil, nil, 1, 2, nil, nil, "stopattack")
-	local specWarnShadowStorm			= mod:NewSpecialWarningMoveTo(26555, nil, nil, nil, 1, 2, nil, nil, "findshelter")
-	local specWarnPlague                = mod:NewSpecialWarningMoveAway(26556, nil, nil, nil, 1, 2, nil, nil, "runout")
-	local specWarnExplode               = mod:NewSpecialWarningRun(25698, "Melee", nil, 3, 4, 2, nil, nil, "justrun")
+	local warnShadowFrostReflect	= mod:Warning({type = "reflect", spellId = 19595, color = 1, special = true, optionDefault = "SpellCaster", voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn19595reflect"})
+	local warnFireArcaneReflect		= mod:Warning({type = "reflect", spellId = 13022, color = 1, special = true, optionDefault = "SpellCaster", voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn13022reflect"})
+	local warnShadowStorm			= mod:Warning({type = "moveto", spellId = 26555, color = 1, special = true, voiceVersion = 2, voice = "findshelter", legacyOption = "SpecWarn26555moveto"})
+	local warnPlagueMoveAway                = mod:Warning({type = "moveaway", spellId = 26556, color = 1, special = true, voiceVersion = 2, voice = "runout", legacyOption = "SpecWarn26556moveaway"})
+	local warnExplode               = mod:Warning({type = "run", spellId = 25698, color = 4, special = true, optionDefault = "Melee", optionVersion = 3, voiceVersion = 2, voice = "justrun", legacyOption = "SpecWarn25698run3"})
 
 	local timerSpecWarnExplode			= mod:NewCastTimer(6, 25698, nil, nil, nil, 2) -- Duration is 7s but it expires after 6s
 	local timerCauseInsanity			= mod:NewTargetTimer(10, 26079, nil, nil, nil, 3)
@@ -61,15 +61,15 @@ else
 
 	local yellPlague                    = mod:NewYell(26556)
 
-	local warnExplosion, yellBurst, specWarnBurst, specWarnExplosion, timerExplosion, timerBurst, specWarnGTFO
+	local warnExplosion, yellBurst, warnBurst, warnExplosionSpecial, timerExplosion, timerBurst, warnGTFO
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-	warnExplosion				= mod:NewAnnounce("WarnExplosion", 3, nil, false)
+	warnExplosion				= mod:Warning({type = "text", text = "WarnExplosion", color = 2, optionDefault = false})
 	yellBurst					= mod:NewIconTargetYell(1215202)
-	specWarnBurst				= mod:NewSpecialWarningDodge(1215202, nil, nil, nil, 2, 2)
+	warnBurst				= mod:Warning({type = "dodge", spellId = 1215202, color = 2, special = true, voiceVersion = 2, legacyOption = "SpecWarn1215202dodge"})
 	-- Toxic Pool, not using the new NewGtfo() thing because it uses the new event handler type that currently only supports combat-only events
 	-- This is a problem out of combat often enough
-	specWarnGTFO 				= mod:NewSpecialWarningGTFO(1215421, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-	specWarnExplosion			= mod:NewSpecialWarning("SpecWarnExplosion", nil, nil, nil, 1, 8)
+	warnGTFO 				= mod:Warning({type = "gtfo", spellId = 1215421, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn1215421gtfo"})
+	warnExplosionSpecial			= mod:Warning({type = "text", text = "SpecWarnExplosion", color = 1, special = true, voiceVersion = 8})
 	timerExplosion				= mod:NewTimer(30, "TimerExplosion") -- Default icon looks good cause they cast Arcane Explosion
 	timerBurst					= mod:NewNextTimer(30, 1215202)
 	end
@@ -109,28 +109,28 @@ else
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(26556) and not self:IsTrivial() then
 			if args:IsPlayer() then
-				specWarnPlague:Show()
-				specWarnPlague:Play("runout")
+				warnPlagueMoveAway:Show()
+				warnPlagueMoveAway:Play("runout")
 				yellPlague:Yell()
 			elseif UnitGUID("pet") and UnitGUID("pet") == args.destGUID then
-				specWarnPlague:Show()
-				specWarnPlague:Play("runout")
+				warnPlagueMoveAway:Show()
+				warnPlagueMoveAway:Play("runout")
 			elseif args.destName then -- I've seen events without a target for some reason, avoid the "on unknown" warning in this case
 				warnPlague:Show(args.destName)
 			end
 			self:TrackTrashAbility(args.sourceGUID, "Plague", args.sourceRaidFlags, args.sourceName)
 		elseif args:IsSpell(25698) and not self:IsTrivial() then
-			specWarnExplode:Show()
-			specWarnExplode:Play("justrun")
+			warnExplode:Show()
+			warnExplode:Play("justrun")
 			timerSpecWarnExplode:Start(nil, args.sourceGUID)
 		elseif args:IsSpell(26079) then
 			warnCauseInsanity:CombinedShow(0.75, args.destName)
 			timerCauseInsanity:Start(args.destName)
 		elseif args:IsSpell(1215202) then
-			self:NoxiousBurst(args, specWarnBurst, yellBurst, timerBurst)
+			self:NoxiousBurst(args, warnBurst, yellBurst, timerBurst)
 		elseif args:IsSpell(1215421) and args:IsPlayer() and self:AntiSpam(4, "ToxicPool") then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		elseif args:IsSpell(24573) and args:IsDestTypePlayer() then
 			self:TrackTrashAbility(args.sourceGUID, "MortalStrike", args.sourceRaidFlags, args.sourceName)
 		elseif args:IsSpell(2855) and not args:IsDestTypePlayer() then
@@ -145,7 +145,7 @@ else
 	function mod:SPELL_CAST_SUCCESS(args)
 		-- 26586 (Birth) is used by a lot, here it indicates that Eye Tentacles (ghosts that don't look like Eye Tentacles at all) spawned that explode if they walk into you
 		if args:IsSpell(26586) and (DBM:GetCIDFromGUID(args.sourceGUID) == 235668 or DBM:GetCIDFromGUID(args.sourceGUID) == 235528) then
-			self:ExplodingGhost(warnExplosion, specWarnExplosion, timerExplosion)
+			self:ExplodingGhost(warnExplosion, warnExplosionSpecial, timerExplosion)
 		elseif args:IsSpell(26073) then
 			self:TrackTrashAbility(args.sourceGUID, "FireNova", args.sourceRaidFlags, args.sourceName)
 		elseif args:IsSpell(19134) and self:AntiSpam(3) then
@@ -164,8 +164,8 @@ else
 	function mod:SPELL_DAMAGE(sourceGUID, sourceName, _, sourceRaidFlags, destGUID, _, _, _, spellId, spellName)
 		if spellId == 26555 or spellId == 26546 then
 			if destGUID == playerGUID and self:AntiSpam(3, 3) then
-				specWarnShadowStorm:Show(sourceName)
-				specWarnShadowStorm:Play("findshelter")
+				warnShadowStorm:Show(sourceName)
+				warnShadowStorm:Play("findshelter")
 			end
 			self:TrackTrashAbility(sourceGUID, "ShadowStorm", sourceRaidFlags, sourceName)
 		elseif spellId == 26558 or spellId == 24340 then
@@ -183,14 +183,14 @@ else
 		if missType == "REFLECT" or missType == "DEFLECT" then
 			if spellSchool == 32 or spellSchool == 16 then
 				if sourceGUID == playerGUID and self:AntiSpam(3, 1) then
-					specWarnShadowFrostReflect:Show(destName)
-					specWarnShadowFrostReflect:Play("stopattack")
+					warnShadowFrostReflect:Show(destName)
+					warnShadowFrostReflect:Play("stopattack")
 				end
 				self:TrackTrashAbility(destGUID, "ShadowFrostReflect", destRaidFlags, destName)
 			elseif spellSchool == 4 or spellSchool == 64 then
 				if sourceGUID == playerGUID and self:AntiSpam(3, 2) then
-					specWarnFireArcaneReflect:Show(destName)
-					specWarnFireArcaneReflect:Play("stopattack")
+					warnFireArcaneReflect:Show(destName)
+					warnFireArcaneReflect:Play("stopattack")
 				end
 				self:TrackTrashAbility(destGUID, "FireArcaneReflect", destRaidFlags, destName)
 			end
@@ -199,8 +199,8 @@ else
 
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 1215421 and destGUID == UnitGUID("player") and self:AntiSpam(4, "ToxicPool") then
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 

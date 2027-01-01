@@ -28,14 +28,16 @@ else
 		"SPELL_AURA_REMOVED 26476",
 		"UNIT_DIED"
 	)
-	local warnEyeTentacle			= mod:NewAnnounce("WarnEyeTentacle", 2, 126)
-	local warnClawTentacle			= mod:NewAnnounce("WarnClawTentacle2", 2, 26391, false)
-	local warnGiantEyeTentacle		= mod:NewAnnounce("WarnGiantEyeTentacle", 3, 126)
-	local warnGiantClawTentacle		= mod:NewAnnounce("WarnGiantClawTentacle", 3, 26391)
-	local warnPhase 				= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local specWarnDarkGlare			= mod:NewSpecialWarningDodge(26029, nil, nil, nil, 3, 2, nil, nil, "laserrun")
-	local specWarnWeakened			= mod:NewSpecialWarning("SpecWarnWeakened", nil, nil, nil, 2, 2, nil, "132212", nil, nil, "targetchange")
-	local specWarnEyeBeam			= mod:NewSpecialWarningYou(26134, nil, nil, nil, 1, 2, nil, nil, "targetyou")
+	--Regular Warnings
+	local warnEyeTentacle			= mod:Warning({type = "text", text = "WarnEyeTentacle", color = 1, icon = 126})
+	local warnClawTentacle			= mod:Warning({type = "text", text = "WarnClawTentacle2", color = 1, icon = 26391, optionDefault = false})
+	local warnGiantEyeTentacle		= mod:Warning({type = "text", text = "WarnGiantEyeTentacle", color = 2, icon = 126})
+	local warnGiantClawTentacle		= mod:Warning({type = "text", text = "WarnGiantClawTentacle", color = 2, icon = 26391})
+	local warnPhase 				= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	--Special Warnings
+	local warnDarkGlare			= mod:Warning({type = "dodge", spellId = 26029, color = 3, special = true, voiceVersion = 2, voice = "laserrun", legacyOption = "SpecWarn26029dodge"})
+	local warnWeakened			= mod:Warning({type = "text", text = "SpecWarnWeakened", color = 2, special = true, voiceVersion = 2, icon = "132212", voice = "targetchange"})
+	local warnEyeBeam			= mod:Warning({type = "you", spellId = 26134, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn26134you"})
 	local yellEyeBeam				= mod:NewYell(26134)
 	local timerDarkGlareCD			= mod:NewNextTimer(86, 26029, nil, nil, nil, nil, nil, DBM_COMMON_L.DEADLY_ICON)
 	local timerDarkGlare			= mod:NewBuffActiveTimer(39, 26029, nil, nil, nil, nil, nil, DBM_COMMON_L.DEADLY_ICON)
@@ -116,8 +118,8 @@ else
 		--ghost check, because if someone releases during encounter, this loop continues until they zone back in
 		--We don't want to spam dark glare warnings while they are a ghost outside running back on a wipe
 		if not UnitIsDeadOrGhost("player") then
-			specWarnDarkGlare:Show()
-			specWarnDarkGlare:Play("laserrun")--Or "watchstep" ?
+			warnDarkGlare:Show()
+			warnDarkGlare:Play("laserrun")--Or "watchstep" ?
 		end
 		timerDarkGlare:Start()
 		timerDarkGlareCD:Start()
@@ -127,8 +129,8 @@ else
 		function mod:EyeBeamTarget(targetname, uId)
 			if not targetname then return end
 			if targetname == UnitName("player") then
-				specWarnEyeBeam:Show()
-				specWarnEyeBeam:Play("targetyou")
+				warnEyeBeam:Show()
+				warnEyeBeam:Play("targetyou")
 				yellEyeBeam:Yell()
 			end
 			if self.Options.SetIconOnEyeBeam then
@@ -203,8 +205,8 @@ else
 			if fleshTentacleDeaths >= 2 then
 				fleshTentacleDeaths = 0
 				table.wipe(fleshTentacles)
-				specWarnWeakened:Show()
-				specWarnWeakened:Play("targetchange")
+				warnWeakened:Show()
+				warnWeakened:Play("targetchange")
 				timerEyeTentacle:Stop()
 				timerGiantClawTentacle:Stop()
 				timerGiantEyeTentacle:Stop()

@@ -38,12 +38,14 @@ else
 	(ability.id = 19716 or ability.id = 19717 or ability.id = 461232) and type = "cast"
 	 or ability.id = 365100 and type = "summon"
 	--]]
-	local warnCurse			= mod:NewSpellAnnounce(19716, 3, nil, "RemoveCurse|Healer")
-	local warnRainFire		= mod:NewSpellAnnounce(19717, 2, nil, false)
-	local warnFist			= mod:NewTargetAnnounce(20277, 2, nil, false, 2)
-	local warnGuardDied		= mod:NewAnnounce("WarnGuardDied", 1, "132093")
+	--Regular Warnings
+	local warnCurse			= mod:Warning({type = "spell", spellId = 19716, color = 2, optionDefault = "RemoveCurse|Healer", legacyOption = "announce19716spell"})
+	local warnRainFire		= mod:Warning({type = "spell", spellId = 19717, color = 1, optionDefault = false, legacyOption = "announce19717spell"})
+	local warnFist			= mod:Warning({type = "target", spellId = 20277, color = 1, optionDefault = false, optionVersion = 2, legacyOption = "announce20277target2"})
+	local warnGuardDied		= mod:Warning({type = "text", text = "WarnGuardDied", color = 0, icon = "132093"})
 
-	local specWarnGTFO		= mod:NewSpecialWarningGTFO(19717, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnGTFO		= mod:Warning({type = "gtfo", spellId = 19717, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn19717gtfo"})
 
 	local timerCurseCD		= mod:NewVarTimer("v25.9-35.6", 19716, nil, "RemoveCurse|Healer", nil, 5, nil, DBM_COMMON_L.HEALER_ICON..DBM_COMMON_L.CURSE_ICON)
 	local timerRoF			= mod:NewCDTimer(4.8, 19717, nil, false, nil, 3)
@@ -113,8 +115,8 @@ else
 		local RainofFire = DBM:GetSpellName(19717)--Classic Note
 		function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, destName, _, _, spellId, spellName)
 			if (spellId == 19717 or spellName == RainofFire) and destGUID == UnitGUID("player") and self:AntiSpam() then
-				specWarnGTFO:Show(spellName)
-				specWarnGTFO:Play("watchfeet")
+				warnGTFO:Show(spellName)
+				warnGTFO:Play("watchfeet")
 			end
 		end
 		mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE

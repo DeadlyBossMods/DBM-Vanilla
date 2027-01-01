@@ -39,11 +39,13 @@ else
 		"UNIT_SPELLCAST_SUCCEEDED"
 	)
 
-	local warnPoisonBoltVolley 		= mod:NewCountAnnounce(25991, 3)
-	local warnFreeze 				= mod:NewAnnounce("WarnFreeze", 2, 16350)
-	local warnShatter 				= mod:NewAnnounce("WarnShatter", 2, 12982)
+	--Regular Warnings
+	local warnPoisonBoltVolley 		= mod:Warning({type = "count", spellId = 25991, color = 2, legacyOption = "announce25991count"})
+	local warnFreeze 				= mod:Warning({type = "text", text = "WarnFreeze", color = 1, icon = 16350})
+	local warnShatter 				= mod:Warning({type = "text", text = "WarnShatter", color = 1, icon = 12982})
 
-	local specWarnGTFO 				= mod:NewSpecialWarningGTFO(25989, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnGTFO 				= mod:Warning({type = "gtfo", spellId = 25989, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn25989gtfo"})
 
 	local timerPoisonBoltVolleyCD 	= mod:NewCDCountTimer(11.3, 25991, nil, nil, nil, 2, nil, DBM_COMMON_L.POISON_ICON)
 	local timerRejoin				= mod:NewNextTimer(16.5, 25896, nil, nil, nil, 6, 355365) -- Using icon for Spirit of Zandalar
@@ -135,8 +137,8 @@ else
 
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(25989) and args:IsPlayer() and self:AntiSpam(3, 2) then
-			specWarnGTFO:Show(args.spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(args.spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 

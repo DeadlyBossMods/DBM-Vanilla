@@ -34,11 +34,13 @@ else
 	)
 
 	--TODO, actual timer for abilities. Tank swap for mortal?
-	local warnEnrage	= mod:NewSpellAnnounce(24318, 3, nil, "Tank|Healer", 2)
-	local warnGaze		= mod:NewTargetNoFilterAnnounce(24314, 4)
-	local warnMortal	= mod:NewTargetNoFilterAnnounce(16856, 2, nil, "Tank|Healer", 2)
+	--Regular Warnings
+	local warnEnrage	= mod:Warning({type = "spell", spellId = 24318, color = 2, optionDefault = "Tank|Healer", optionVersion = 2, legacyOption = "announce24318spell2"})
+	local warnGaze		= mod:Warning({type = "target", spellId = 24314, color = 3, noFilter = true, legacyOption = "announce24314target"})
+	local warnMortal	= mod:Warning({type = "target", spellId = 16856, color = 1, optionDefault = "Tank|Healer", optionVersion = 2, noFilter = true, legacyOption = "announce16856target2"})
 
-	local specWarnGaze	= mod:NewSpecialWarningCast(24314, nil, nil, nil, 3, 2, nil, nil, "stopcast")
+	--Special Warnings
+	local warnGazeCast	= mod:Warning({type = "stopcast", spellId = 24314, color = 3, special = true, voiceVersion = 2, voice = "stopcast", legacyOption = "SpecWarn24314cast"})
 
 	local timerGaze 	= mod:NewTargetTimer(6, 24314, nil, nil, nil, 3)
 	local timerMortal	= mod:NewTargetTimer(5, 16856, nil, "Tank|Healer", 2, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -60,8 +62,8 @@ else
 		if msg:find(L.GazeYell) and targetName then
 			if self:AntiSpam(3, targetName) then
 				if targetName == UnitName("player") then
-					specWarnGaze:Show()
-					specWarnGaze:Play("stopcast")
+					warnGazeCast:Show()
+					warnGazeCast:Play("stopcast")
 				else
 					warnGaze:Show(targetName)
 				end

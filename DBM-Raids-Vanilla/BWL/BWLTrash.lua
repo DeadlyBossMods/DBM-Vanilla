@@ -32,13 +32,15 @@ else
 
 	--TODO, keep warlocks alive longer to pull more portal timer data
 	--"Demon Portal-22372-npc:12459-0000BDADC5 = pull:54.5, 32.7",
-	local warnVuln					= mod:NewAnnounce("WarnVulnerable", 1, nil, false)
-	local warnEnrage				= mod:NewTargetNoFilterAnnounce(22428, 2, nil, "Tank|RemoveEnrage|Healer")
-	local warnFlamestrike			= mod:NewSpellAnnounce(22275, 2)
-	local warnRainofFire			= mod:NewSpellAnnounce(19717, 2)
-	local warnBroodBronze			= mod:NewTargetNoFilterAnnounce(22291, 2, nil, "Melee")
+	--Regular Warnings
+	local warnVuln					= mod:Warning({type = "text", text = "WarnVulnerable", color = 0, optionDefault = false})
+	local warnEnrage				= mod:Warning({type = "target", spellId = 22428, color = 1, optionDefault = "Tank|RemoveEnrage|Healer", noFilter = true, legacyOption = "announce22428target"})
+	local warnFlamestrike			= mod:Warning({type = "spell", spellId = 22275, color = 1, legacyOption = "announce22275spell"})
+	local warnRainofFire			= mod:Warning({type = "spell", spellId = 19717, color = 1, legacyOption = "announce19717spell"})
+	local warnBroodBronze			= mod:Warning({type = "target", spellId = 22291, color = 1, optionDefault = "Melee", noFilter = true, legacyOption = "announce22291target"})
 
-	local specWarnGTFO				= mod:NewSpecialWarningGTFO(19717, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	--Special Warnings
+	local warnGTFO				= mod:Warning({type = "gtfo", spellId = 19717, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn19717gtfo"})
 
 	local timerFlameStrikeCD		= mod:NewCDNPTimer(8.1, 22275, nil, nil, nil, 2)--8.1-10.9, often it can be 10.9 repeating
 	local timerBroodBronze			= mod:NewTargetTimer(5, 22291, nil, "Melee", nil, 3)
@@ -129,9 +131,9 @@ else
 			timerBroodBronze:Start(args.destName)
 		elseif args:IsSpell(19717, 22275) then
 			if args:IsPlayer() and self:AntiSpam(3, 1) then
-				specWarnGTFO:UpdateKey(args.spellId)
-				specWarnGTFO:Show(args.spellName)
-				specWarnGTFO:Play("watchfeet")
+				warnGTFO:UpdateKey(args.spellId)
+				warnGTFO:Show(args.spellName)
+				warnGTFO:Play("watchfeet")
 			end
 		end
 	end

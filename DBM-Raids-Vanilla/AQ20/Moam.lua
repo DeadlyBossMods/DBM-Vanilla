@@ -33,7 +33,7 @@ else
 	--TODO, update timrs on mana drains/etc
 	--TODO, verify if arcane eruption wll always be the same
 	--"Arcane Eruption-25672-npc:15340 = pull:325.8", -- [1]
-	local warnStoneform		= mod:NewSpellAnnounce(25685, 3)
+	local warnStoneform		= mod:Warning({type = "spell", spellId = 25685, color = 2, legacyOption = "announce25685spell"})
 
 	local timerStoneform	= mod:NewNextTimer(90, 25685, nil, nil, nil, 6)
 	local timerStoneformDur	= mod:NewBuffActiveTimer(90, 25685, nil, nil, nil, 6)

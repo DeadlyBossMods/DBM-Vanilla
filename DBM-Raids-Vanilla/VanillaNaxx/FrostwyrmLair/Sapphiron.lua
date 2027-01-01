@@ -34,17 +34,19 @@ else
 	--]]
 	local airPhaseTimer = "v54.3-70.8"
 
-	local warnDrainLifeNow	= mod:NewSpellAnnounce(28542, 3)
-	local warnDrainLifeSoon	= mod:NewSoonAnnounce(28542, 2, nil, "RemoveCurse")
-	local warnIceBlock		= mod:NewTargetCountAnnounce(28522, 2)
+	local warnDrainLifeNow	= mod:Warning({type = "spell", spellId = 28542, color = 2, legacyOption = "announce28542spell"})
+	local warnDrainLifeSoon	= mod:Warning({type = "soon", spellId = 28542, color = 1, optionDefault = "RemoveCurse", legacyOption = "announce28542soon"})
+	local warnIceBlock		= mod:Warning({type = "targetcount", spellId = 28522, color = 1, legacyOption = "announce28522targetcount"})
 		warnIceBlock.noFilter = true
 
-	local warnAirPhaseSoon	= mod:NewAnnounce("WarningAirPhaseSoon", 3, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp")
-	local warnAirPhaseNow	= mod:NewAnnounce("WarningAirPhaseNow", 4, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp")
-	local warnLanded		= mod:NewAnnounce("WarningLanded", 4, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp")
+	--Regular Warnings
+	local warnAirPhaseSoon	= mod:Warning({type = "text", text = "WarningAirPhaseSoon", color = 2, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp"})
+	local warnAirPhaseNow	= mod:Warning({type = "text", text = "WarningAirPhaseNow", color = 3, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp"})
+	local warnLanded		= mod:Warning({type = "text", text = "WarningLanded", color = 3, icon = "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp"})
 
-	local warnBlizzard		= mod:NewSpecialWarningGTFO(28547, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
-	local warnFrostBreath	= mod:NewSpecialWarningSpell(28524, nil, nil, nil, 3, 2, nil, "135833", "findshelter")
+	--Special Warnings
+	local warnBlizzard		= mod:Warning({type = "gtfo", spellId = 28547, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn28547gtfo"})
+	local warnFrostBreath	= mod:Warning({type = "spell", spellId = 28524, color = 3, special = true, voiceVersion = 2, iconOverride = "135833", voice = "findshelter", legacyOption = "SpecWarn28524spell"})
 	local yellIceBlock		= mod:NewYell(28522)
 
 	local timerDrainLife	= mod:NewVarTimer("v21.1-27.5", 28542, nil, "RemoveCurse", nil, 3, nil, DBM_COMMON_L.CURSE_ICON)
@@ -52,11 +54,11 @@ else
 	local timerLanding		= mod:NewTimer(DBM:IsSeasonal("SeasonOfDiscovery") and 36 or 28.5, "TimerLanding", "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp", nil, nil, 6)
 	local timerFrostBreath 	= mod:NewCastTimer(7, 28524, nil, nil, nil, 2, "135833", DBM_COMMON_L.DEADLY_ICON, nil, 1, 5) -- Using the icon for Frost Breath for later expansions since Era default is Samwise icon
 
-	local timerBomb, specWarnBomb, specWarnBombSoak, yellBomb, yellBombFades
+	local timerBomb, warnBomb, warnBombSoak, yellBomb, yellBombFades
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
 		timerBomb			= mod:NewNextTimer(30.75, 1219729)
-		specWarnBomb		= mod:NewSpecialWarningYou(1219729, nil, nil, nil, 3, 12, nil, nil, "bombyou")
-		specWarnBombSoak	= mod:NewSpecialWarningSoak(1219729, nil, nil, nil, 2, 12, nil, nil, "helpsoak")
+		warnBomb		= mod:Warning({type = "you", spellId = 1219729, color = 3, special = true, voiceVersion = 12, voice = "bombyou", legacyOption = "SpecWarn1219729you"})
+		warnBombSoak	= mod:Warning({type = "soak", spellId = 1219729, color = 2, special = true, voiceVersion = 12, voice = "helpsoak", legacyOption = "SpecWarn1219729soak"})
 		yellBomb			= mod:NewYell(1219729)
 		yellBombFades		= mod:NewShortFadesYell(1219729)
 	mod:AddSetIconOption("SetIconOnBombTarget", 1219729, true, 0, {3, 6})
@@ -161,13 +163,13 @@ else
 		elseif args:IsSpell(1219729, 1219732) then -- Both trigger at the same time, it's just an odd implementation of a multi-target bomb
 			timerBomb:Start()
 			if args:IsPlayer() then
-				specWarnBomb:Show()
-				specWarnBomb:Play("bombyou")
+				warnBomb:Show()
+				warnBomb:Play("bombyou")
 				yellBomb:Yell()
 				yellBombFades:Countdown(8, 5)
 			elseif self:AntiSpam(1, "Bomb") then
-				specWarnBombSoak:Show()
-				specWarnBombSoak:Play("helpsoak")
+				warnBombSoak:Show()
+				warnBombSoak:Play("helpsoak")
 			end
 			if self.Options.SetIconOnBombTarget then
 				self:SetIcon(args.destName, args:IsSpell(1219729) and 3 or 6)

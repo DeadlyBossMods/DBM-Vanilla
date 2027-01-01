@@ -33,12 +33,14 @@ else
 	--TODO, Maybe add taunt warning. Have to see how often people swap
 	--TODO, auto mark flame adds with SPELL_CAST_SUCCESS 446420?
 	--TODO, a good way to detect if players have clicked a portal to escape eternal slumber. Cannot find any buff or debuff player gains in combat log. Probably hidden aura
-	local warnDreamersLament			= mod:NewCountAnnounce(446468, 3)
-	local warnCorruptedBreath			= mod:NewStackAnnounce(446487, 2, nil, "Tank|Healer")
-	local warnAnimateFlame				= mod:NewSpellAnnounce(446661, 3)
+	--Regular Warnings
+	local warnDreamersLament			= mod:Warning({type = "count", spellId = 446468, color = 2, legacyOption = "announce446468count"})
+	local warnCorruptedBreath			= mod:Warning({type = "stack", spellId = 446487, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce446487stack"})
+	local warnAnimateFlame				= mod:Warning({type = "spell", spellId = 446661, color = 2, legacyOption = "announce446661spell"})
 
-	local specWarnBackfire				= mod:NewSpecialWarningCount(446489, nil, nil, nil, 2, 2, nil, nil, "carefly")
-	--local specWarnTheClaw				= mod:NewSpecialWarningYou(432062, nil, nil, nil, 1, 2)
+	--Special Warnings
+	local warnBackfire				= mod:Warning({type = "count", spellId = 446489, color = 2, special = true, voiceVersion = 2, voice = "carefly", legacyOption = "SpecWarn446489count"})
+	--local warnTheClaw					= mod:Warning({type = "you", spellId = 432062, color = 1, special = true, voiceVersion = 2, legacyOption = "SpecWarn432062you"})
 	--local yellTheClaw					= mod:NewYell(432062)
 
 	--local timerBackfireCD				= mod:NewCDCountTimer(19.5, 446489, nil, nil, nil, 2)--19.5-38
@@ -56,8 +58,8 @@ else
 	function mod:ClawTarget(targetname, uId)
 		if not targetname then return end
 		if targetname == UnitName("player") then
-			specWarnTheClaw:Show()
-			specWarnTheClaw:Play("runout")
+			warnTheClaw:Show()
+			warnTheClaw:Play("runout")
 			yellTheClaw:Yell()
 		else
 			warnTheClaw:Show(targetname)
@@ -82,8 +84,8 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(446489) then
 			self.vb.backfireCount = self.vb.backfireCount + 1
-			specWarnBackfire:Show(self.vb.backfireCount)
-			specWarnBackfire:Play("carefly")
+			warnBackfire:Show(self.vb.backfireCount)
+			warnBackfire:Play("carefly")
 	--		timerBackfireCD:Start(nil, self.vb.backfireCount+1)
 		elseif args:IsSpell(446468) then
 			self.vb.lamentCount = self.vb.lamentCount + 1

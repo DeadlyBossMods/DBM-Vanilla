@@ -27,24 +27,26 @@ else
 	 or ability.id = 443964 and type = "cast"
 	 or (source.type = "NPC" and source.firstSeen = timestamp) or (target.type = "NPC" and target.firstSeen = timestamp)
 	--]]
-	local warnBubblingBlood				= mod:NewSpellAnnounce(443940, 2)
-	local warnSpiritChains				= mod:NewTargetNoFilterAnnounce(443975, 3)
-	local warnBloodNova					= mod:NewCountAnnounce(444050, 2, nil, false)--Every 8 seconds, opt in instead of opt out
-	local warnInsanity					= mod:NewTargetNoFilterAnnounce(444039, 3)
-	local warnCorruptedBlood			= mod:NewTargetNoFilterAnnounce(444253, 4)--Initial Boss application
-	local warnCorruptedBloodSpread		= mod:NewTargetSourceAnnounce(444253, 4, nil, nil, nil, nil, nil, nil, true)--Jumps between players
-	local warnCurseofTongues			= mod:NewTargetNoFilterAnnounce(444046, 3, nil, "RemoveCurse")
-	local warnDrainBlood				= mod:NewCountAnnounce(444132, 3)--Cast
-	local warnSkeletal					= mod:NewTargetNoFilterAnnounce(444165, 3, nil, false, 2)--Drain Blood Targets
-	local specWarnSpiritChains			= mod:NewSpecialWarningMoveAway(443975, nil, nil, nil, 1, 2, nil, nil, "scatter")
+	--Regular Warnings
+	local warnBubblingBlood				= mod:Warning({type = "spell", spellId = 443940, color = 1, legacyOption = "announce443940spell"})
+	local warnSpiritChains				= mod:Warning({type = "target", spellId = 443975, color = 2, noFilter = true, legacyOption = "announce443975target"})
+	local warnBloodNova					= mod:Warning({type = "count", spellId = 444050, color = 1, optionDefault = false, legacyOption = "announce444050count"})--Every 8 seconds, opt in instead of opt out
+	local warnInsanity					= mod:Warning({type = "target", spellId = 444039, color = 2, noFilter = true, legacyOption = "announce444039target"})
+	local warnCorruptedBlood			= mod:Warning({type = "target", spellId = 444253, color = 3, noFilter = true, legacyOption = "announce444253target"})--Initial Boss application
+	local warnCorruptedBloodSpread		= mod:Warning({type = "targetsource", spellId = 444253, color = 3, noFilter = true, legacyOption = "announce444253targetsource"})--Jumps between players
+	local warnCurseofTongues			= mod:Warning({type = "target", spellId = 444046, color = 2, optionDefault = "RemoveCurse", noFilter = true, legacyOption = "announce444046target"})
+	local warnDrainBlood				= mod:Warning({type = "count", spellId = 444132, color = 2, legacyOption = "announce444132count"})--Cast
+	local warnSkeletal					= mod:Warning({type = "target", spellId = 444165, color = 2, optionDefault = false, optionVersion = 2, noFilter = true, legacyOption = "announce444165target2"})--Drain Blood Targets
+	--Special Warnings
+	local warnSpiritChainsMoveAway			= mod:Warning({type = "moveaway", spellId = 443975, color = 1, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn443975moveaway"})
 	local yellSpiritChains				= mod:NewYell(443975)
-	local specWarnFrightsomeHowl		= mod:NewSpecialWarningInterrupt(443990, nil, nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnCorruptedBlood		= mod:NewSpecialWarningMoveAway(444253, nil, nil, nil, 1, 2, nil, nil, "scatter")
+	local warnFrightsomeHowl		= mod:Warning({type = "interrupt", spellId = 443990, color = 1, special = true, voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn443990interrupt"})
+	local warnCorruptedBloodMoveAway		= mod:Warning({type = "moveaway", spellId = 444253, color = 1, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn444253moveaway"})
 	local yellCorruptedBlood			= mod:NewYell(444253)
-	local specWarnCurseofTongues		= mod:NewSpecialWarningYou(444046, false, nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnDrainBlood			= mod:NewSpecialWarningMoveTo(444132, nil, nil, nil, 1, 2, nil, nil, "movetotank")
-	local specWarnSkeletal				= mod:NewSpecialWarningYou(444165, false, nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnGTFO					= mod:NewSpecialWarningGTFO(443953, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	local warnCurseofTonguesYou		= mod:Warning({type = "you", spellId = 444046, color = 1, special = true, optionDefault = false, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn444046you"})
+	local warnDrainBloodMoveTo			= mod:Warning({type = "moveto", spellId = 444132, color = 1, special = true, voiceVersion = 2, voice = "movetotank", legacyOption = "SpecWarn444132moveto"})
+	local warnSkeletalYou				= mod:Warning({type = "you", spellId = 444165, color = 1, special = true, optionDefault = false, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn444165you"})
+	local warnGTFO					= mod:Warning({type = "gtfo", spellId = 443953, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn443953gtfo"})
 	local timerBubblingBloodCD			= mod:NewCDTimer(9.7, 443940, nil, nil, nil, 3)
 	local timerSpiritChainsCD			= mod:NewCDTimer(16.2, 443975, nil, nil, nil, 3)
 	local timerFrightsomeHowlCD			= mod:NewCDTimer(16.2, 443990, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
@@ -75,8 +77,8 @@ else
 			timerBubblingBloodCD:Start()
 		elseif args:IsSpell(443990) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnFrightsomeHowl:Show(args.sourceName)
-				specWarnFrightsomeHowl:Play("kickcast")
+				warnFrightsomeHowl:Show(args.sourceName)
+				warnFrightsomeHowl:Play("kickcast")
 			end
 		elseif args:IsSpell(444050) then
 			self.vb.novaCount = self.vb.novaCount + 1
@@ -94,8 +96,8 @@ else
 		elseif args:IsSpell(444132) then
 			self.vb.drainCount = self.vb.drainCount + 1
 			if DBM:UnitDebuff("player", 444255) then
-				specWarnDrainBlood:Show(DBM_COMMON_L.FRONT)--Or also say "tank?" (DBM_COMMON_L.TANK)
-				specWarnDrainBlood:Play("movetotank")
+				warnDrainBloodMoveTo:Show(DBM_COMMON_L.FRONT)--Or also say "tank?" (DBM_COMMON_L.TANK)
+				warnDrainBloodMoveTo:Play("movetotank")
 			else
 				warnDrainBlood:Show(self.vb.drainCount)
 			end
@@ -121,8 +123,8 @@ else
 		if args:IsSpell(443964) then
 			warnSpiritChains:Show(args.destName)
 			if args:IsPlayer() then
-				specWarnSpiritChains:Show()
-				specWarnSpiritChains:Play("scatter")
+				warnSpiritChainsMoveAway:Show()
+				warnSpiritChainsMoveAway:Play("scatter")
 				yellSpiritChains:Yell()
 			end
 		elseif args:IsSpell(444039) then
@@ -137,27 +139,27 @@ else
 				end
 			end
 			if args:IsPlayer() then
-				specWarnCorruptedBlood:Show()
-				specWarnCorruptedBlood:Play("scatter")
+				warnCorruptedBloodMoveAway:Show()
+				warnCorruptedBloodMoveAway:Play("scatter")
 				yellCorruptedBlood:Yell()
 			end
 		elseif args:IsSpell(444046) then
 			warnCurseofTongues:CombinedShow(0.3, args.destName)
 			if args:IsPlayer() then
-				specWarnCurseofTongues:Show()
-				specWarnCurseofTongues:Play("targetyou")
+				warnCurseofTonguesYou:Show()
+				warnCurseofTonguesYou:Play("targetyou")
 			end
 		elseif args:IsSpell(444165) then
 			-- This can be spread across ~0.6 seconds if it hits the tank
 			warnSkeletal:CombinedShow(0.7, args.destName)
 			if args:IsPlayer() then
-				specWarnSkeletal:Show()
-				specWarnSkeletal:Play("targetyou")
+				warnSkeletalYou:Show()
+				warnSkeletalYou:Play("targetyou")
 			end
 		elseif args:IsSpell(443953) then
 			if args:IsPlayer() and self:AntiSpam(3, 1) then
-				specWarnGTFO:Show(args.spellName)
-				specWarnGTFO:Play("watchfeet")
+				warnGTFO:Show(args.spellName)
+				warnGTFO:Play("watchfeet")
 			end
 		end
 	end

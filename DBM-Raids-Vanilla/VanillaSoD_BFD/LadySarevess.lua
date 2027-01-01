@@ -26,13 +26,15 @@ else
 	--TODO, add spawns/timings?
 	--TODO, tank stack/swap alerts?
 	--TODO, add cleave at all? 407811
-	local warningAkumaisRage		= mod:NewTargetNoFilterAnnounce(407791, 3, nil, "Healer|Tank|RemoveEnrage")
-	local warningForkedLightning	= mod:NewTargetNoFilterAnnounce(407653, 3)
-	local warningFreezingArrowStun	= mod:NewTargetNoFilterAnnounce(407546, 2)
+	--Regular Warnings
+	local warningAkumaisRage		= mod:Warning({type = "target", spellId = 407791, color = 2, optionDefault = "Healer|Tank|RemoveEnrage", noFilter = true, legacyOption = "announce407791target"})
+	local warningForkedLightning	= mod:Warning({type = "target", spellId = 407653, color = 2, noFilter = true, legacyOption = "announce407653target"})
+	local warningFreezingArrowStun	= mod:Warning({type = "target", spellId = 407546, color = 1, noFilter = true, legacyOption = "announce407546target"})
 
-	local specWarnForkedLightning	= mod:NewSpecialWarningMoveAway(407653, nil, nil, nil, 1, 2, nil, nil, "scatter")
+	--Special Warnings
+	local warnForkedLightning	= mod:Warning({type = "moveaway", spellId = 407653, color = 1, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn407653moveaway"})
 	local yellnForkedLightning		= mod:NewYell(407653)
-	local specWarnFreezingArrow		= mod:NewSpecialWarningGTFO(407568, nil, nil, nil, 1, 8, nil, nil, "watchfeet")
+	local warnFreezingArrow		= mod:Warning({type = "gtfo", spellId = 407568, color = 1, special = true, voiceVersion = 8, voice = "watchfeet", legacyOption = "SpecWarn407568gtfo"})
 
 	local timerForkedLightningCD	= mod:NewCDTimer(20.6, 407653, nil, nil, nil, 3)
 	local timerFreezingArrowCD		= mod:NewCDTimer(22.9, 407568, nil, nil, nil, 3)
@@ -62,16 +64,16 @@ else
 			warningAkumaisRage:Show(args.destName)
 		elseif args:IsSpell(407653) then
 			if args:IsPlayer() then
-				specWarnForkedLightning:Show()
-				specWarnForkedLightning:Play("scatter")
+				warnForkedLightning:Show()
+				warnForkedLightning:Play("scatter")
 				yellnForkedLightning:Yell()
 			else
 				warningForkedLightning:Show(args.destName)
 			end
 		elseif args:IsSpell(407548) then
 			if args:IsPlayer() and self:AntiSpam(3, 2) then
-				specWarnFreezingArrow:Show(args.spellName)
-				specWarnFreezingArrow:Play("watchfeet")
+				warnFreezingArrow:Show(args.spellName)
+				warnFreezingArrow:Play("watchfeet")
 			end
 		elseif args:IsSpell(407546) then
 			if args:IsDestTypeHostile() then--Add, without aggregation

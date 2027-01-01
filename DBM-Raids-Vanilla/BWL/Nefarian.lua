@@ -40,16 +40,18 @@ else
 		"NAME_PLATE_UNIT_ADDED",
 		"UNIT_DIED"
 	)
-	local WarnAddsLeft			= mod:NewAnnounce("WarnAddsLeft", 2, "134154")
-	local warnClassCall			= mod:NewAnnounce("WarnClassCall", 3, "136116")
-	local warnPhase 			= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
-	local warnPhase3Soon		= mod:NewPrePhaseAnnounce(3)
-	local warnShadowFlame		= mod:NewCastAnnounce(22539, 2, nil, nil, "Tank|Healer")
-	local warnFear				= mod:NewCastAnnounce(22686, 2)
-	local specwarnShadowCommand	= mod:NewSpecialWarningTarget(22667, nil, nil, 2, 1, 2, nil, nil, "findmc")
-	local specwarnVeilShadow	= mod:NewSpecialWarningDispel(22687, "RemoveCurse", nil, nil, 1, 2, nil, nil, "dispelnow")
-	local specwarnClassCall		= mod:NewSpecialWarning("specwarnClassCall", nil, nil, nil, 1, 2, nil, nil, nil, nil, "targetyou")
+	--Regular Warnings
+	local WarnAddsLeft			= mod:Warning({type = "text", text = "WarnAddsLeft", color = 1, icon = "134154"})
+	local warnClassCall			= mod:Warning({type = "text", text = "WarnClassCall", color = 2, icon = "136116"})
+	local warnPhase 			= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnPhase2Soon		= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
+	local warnPhase3Soon		= mod:Warning({type = "prestage", spellId = 3, color = 1, legacyOption = "announce3prestage"})
+	local warnShadowFlame		= mod:Warning({type = "cast", spellId = 22539, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce22539cast"})
+	local warnFear				= mod:Warning({type = "cast", spellId = 22686, color = 1, legacyOption = "announce22686cast"})
+	--Special Warnings
+	local warnShadowCommand		= mod:Warning({type = "target", spellId = 22667, color = 1, special = true, optionVersion = 2, voiceVersion = 2, voice = "findmc", legacyOption = "SpecWarn22667target2"})
+	local warnVeilShadow		= mod:Warning({type = "dispel", spellId = 22687, color = 1, special = true, optionDefault = "RemoveCurse", voiceVersion = 2, voice = "dispelnow", legacyOption = "SpecWarn22687dispel"})
+	local warnClassCallSpecial	= mod:Warning({type = "text", text = "specwarnClassCall", color = 1, special = true, voiceVersion = 2, voice = "targetyou"})
 	local timerPhase2			= mod:NewStageCountTimer("v14.2-17.7")
 	local timerClassCall 		= mod:NewTimer(30, "TimerClassCall", nil, nil, nil, 5)
 	local timerFearCD			= mod:NewVarTimer("v27-90.1", 22686, nil, nil, nil, 2)
@@ -108,12 +110,12 @@ else
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(22687) then
 			if self:CheckDispelFilter("curse") then
-				specwarnVeilShadow:Show(args.destName)
-				specwarnVeilShadow:Play("dispelnow")
+				warnVeilShadow:Show(args.destName)
+				warnVeilShadow:Play("dispelnow")
 			end
 		elseif args:IsSpell(22667) then
-			specwarnShadowCommand:Show(args.destName)
-			specwarnShadowCommand:Play("findmc")
+			warnShadowCommand:Show(args.destName)
+			warnShadowCommand:Play("findmc")
 			timerShadowCommand:Start(args.destName)
 		end
 	end
@@ -229,13 +231,13 @@ else
 					classNameColored = "|c" .. classColor.colorStr .. className .. "|r"
 				end
 				if arg == "SHAMAN" then
-					specwarnClassCall:Play("attacktotem")
+					warnClassCallSpecial:Play("attacktotem")
 				end
 				if playerClass == className then
-					specwarnClassCall:UpdateIcon(classIcons[arg])
-					specwarnClassCall:Show()
+					warnClassCallSpecial:UpdateIcon(classIcons[arg])
+					warnClassCallSpecial:Show()
 					if arg ~= "SHAMAN" then
-						specwarnClassCall:Play("targetyou")
+						warnClassCallSpecial:Play("targetyou")
 					end
 				else
 					warnClassCall:UpdateIcon(classIcons[arg])

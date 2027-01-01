@@ -40,35 +40,39 @@ else
 		"CHAT_MSG_MONSTER_EMOTE"
 	)
 	--(ability.id = 23309 or ability.id = 23313 or ability.id = 23189 or ability.id = 23315 or ability.id = 23312 or ability.id = 23314) and type = "begincast"
-	local warnBreath		= mod:NewAnnounce("WarnBreath", 2, 23316)
-	local warnRed			= mod:NewSpellAnnounce(23155, 2, nil, "RemoveDisease")
-	local warnGreen			= mod:NewSpellAnnounce(23169, 2, nil, "RemovePoison")
-	local warnBlue			= mod:NewSpellAnnounce(23153, 2, nil, "RemoveMagic")
-	local warnBlack			= mod:NewSpellAnnounce(23154, 2, nil, "RemoveCurse")
-	local warnFrenzy		= mod:NewSpellAnnounce(23128, 3, nil, "Tank|RemoveEnrage|Healer")
-	local warnEnrage 		= mod:NewSpellAnnounce(23537, 4)
-	local warnEnrageSoon	= mod:NewSoonAnnounce(23537, 2)
-	local warnMutation		= mod:NewCountAnnounce(23174, 4) ---@type Announce -- string as count in :Show() is unusual but valid
-	local warnVuln			= mod:NewAnnounce("WarnVulnerable", 1, nil, "SpellCaster", "WarnVulnerableNew")
-	local specWarnBronze		= mod:NewSpecialWarningYou(23170, nil, nil, nil, 1, 8, nil, nil, "useitem")
-	local specWarnFrenzy		= mod:NewSpecialWarningDispel(23128, "RemoveEnrage", nil, nil, 1, 6, nil, nil, "enrage")
-	local specWarnBreathSoon	= mod:NewSpecialWarningSoon(17087, nil, nil, nil, 3, 2, nil, nil, "breathsoon")
-	local timerBreath		= mod:NewTimer(2, "TimerBreath", 23316, nil, nil, 2)
-	local timerBreathCD		= mod:NewTimer(61.5, "TimerBreathCD", 23316, nil, nil, 2)
-	local timerFrenzy		= mod:NewBuffActiveTimer(8, 23128, nil, "Tank|RemoveEnrage|Healer", 3, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
-	local timerFrenzyCD		= mod:NewVarTimer("v16.1-17.8", 23128, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
-	local timerVuln			= mod:NewTimer("v16.2-25.9", "TimerVulnCD", nil, "SpellCaster", nil, nil, nil, true)
+	--Regular Warnings
+	local warnBreath			= mod:Warning({type = "text", text = "WarnBreath", color = 1, icon = 23316})
+	local warnRed				= mod:Warning({type = "spell", spellId = 23155, color = 1, optionDefault = "RemoveDisease", legacyOption = "announce23155spell"})
+	local warnGreen				= mod:Warning({type = "spell", spellId = 23169, color = 1, optionDefault = "RemovePoison", legacyOption = "announce23169spell"})
+	local warnBlue				= mod:Warning({type = "spell", spellId = 23153, color = 1, optionDefault = "RemoveMagic", legacyOption = "announce23153spell"})
+	local warnBlack				= mod:Warning({type = "spell", spellId = 23154, color = 1, optionDefault = "RemoveCurse", legacyOption = "announce23154spell"})
+	local warnFrenzy			= mod:Warning({type = "spell", spellId = 23128, color = 2, optionDefault = "Tank|RemoveEnrage|Healer", legacyOption = "announce23128spell"})
+	local warnEnrage 			= mod:Warning({type = "spell", spellId = 23537, color = 3, legacyOption = "announce23537spell"})
+	local warnEnrageSoon		= mod:Warning({type = "soon", spellId = 23537, color = 1, legacyOption = "announce23537soon"})
+	local warnMutation			= mod:Warning({type = "count", spellId = 23174, color = 3, legacyOption = "announce23174count"}) ---@type DBMWarningCount -- string as count in :Show() is unusual but valid
+	local warnVuln				= mod:Warning({type = "text", text = "WarnVulnerable", color = 0, optionDefault = "SpellCaster", optionName = "WarnVulnerableNew"})
+
+	--Special Warnings
+	local warnBronze		= mod:Warning({type = "you", spellId = 23170, color = 1, special = true, voiceVersion = 8, voice = "useitem", legacyOption = "SpecWarn23170you"})
+	local warnFrenzyDispel		= mod:Warning({type = "dispel", spellId = 23128, color = 1, special = true, optionDefault = "RemoveEnrage", voiceVersion = 6, voice = "enrage", legacyOption = "SpecWarn23128dispel"})
+	local warnBreathSoon	= mod:Warning({type = "soon", spellId = 17087, color = 3, special = true, voiceVersion = 2, voice = "breathsoon", legacyOption = "SpecWarn17087soon"})
+	local timerBreath			= mod:NewTimer(2, "TimerBreath", 23316, nil, nil, 2)
+	local timerBreathCD			= mod:NewTimer(61.5, "TimerBreathCD", 23316, nil, nil, 2)
+	local timerFrenzy			= mod:NewBuffActiveTimer(8, 23128, nil, "Tank|RemoveEnrage|Healer", 3, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
+	local timerFrenzyCD			= mod:NewVarTimer("v16.1-17.8", 23128, nil, "RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON)
+	local timerVuln				= mod:NewTimer("v16.2-25.9", "TimerVulnCD", nil, "SpellCaster", nil, nil, nil, true)
 	local warnRollOverSoon, warnRollOver, warnFetch, timerFetch, timerRollOver, timerAllBreaths
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		warnRollOverSoon	= mod:NewSoonAnnounce(468199)
-		warnRollOver		= mod:NewSpellAnnounce(468199)
-		warnFetch			= mod:NewSpellAnnounce(467884)
-		timerFetch			= mod:NewCDTimer(40, 467884)
-		timerRollOver		= mod:NewBuffActiveTimer(16, 468199)
-		timerAllBreaths		= mod:NewTimer(80, "TimerAllBreaths", 23316, nil, nil, 3)
+		warnRollOverSoon		= mod:Warning({type = "soon", spellId = 468199, color = 1, legacyOption = "announce468199soon"})
+		warnRollOver			= mod:Warning({type = "spell", spellId = 468199, color = 1, legacyOption = "announce468199spell"})
+		warnFetch				= mod:Warning({type = "spell", spellId = 467884, color = 1, legacyOption = "announce467884spell"})
+		timerFetch				= mod:NewCDTimer(40, 467884)
+		timerRollOver			= mod:NewBuffActiveTimer(16, 468199)
+		timerAllBreaths			= mod:NewTimer(80, "TimerAllBreaths", 23316, nil, nil, 3)
 	end
 	mod:AddNamePlateOption("NPAuraOnVulnerable", 22277)
 	mod:AddInfoFrameOption(22277, false)
+
 	mod.vb.warnEnrageSoon = false
 	mod.vb.breathCount = 0
 	local mydebuffs = 0
@@ -171,10 +175,10 @@ else
 		timerBreathCD:Start(string.format("v%s-%s", 27, 37.2), L.Breath1)
 		timerBreathCD:Start(string.format("v%s-%s", 57.3, 68.1), L.Breath2)
 		timerFrenzyCD:Start("v12.5-22.5")
-		specWarnBreathSoon:Schedule(27) -- +2 sec casting time == you got 5 seconds to run
-		specWarnBreathSoon:ScheduleVoiceOverLap(27, "breathsoon")
-		specWarnBreathSoon:Schedule(57)
-		specWarnBreathSoon:ScheduleVoiceOverLap(57, "breathsoon")
+		warnBreathSoon:Schedule(27) -- +2 sec casting time == you got 5 seconds to run
+		warnBreathSoon:ScheduleVoiceOverLap(27, "breathsoon")
+		warnBreathSoon:Schedule(57)
+		warnBreathSoon:ScheduleVoiceOverLap(57, "breathsoon")
 		mydebuffs = 0
 		if self.Options.NPAuraOnVulnerable then
 			DBM:FireEvent("BossMod_EnableHostileNameplates")
@@ -184,8 +188,8 @@ else
 		if self:IsBwlBlackEssenceEnabled() then
 			timerFetch:Start(20.9)
 			timerAllBreaths:Start(40)
-			specWarnBreathSoon:Schedule(37)
-			specWarnBreathSoon:ScheduleVoiceOverLap(37, "breathsoon")
+			warnBreathSoon:Schedule(37)
+			warnBreathSoon:ScheduleVoiceOverLap(37, "breathsoon")
 		end
 		if DBM:IsSeasonal("SeasonOfDiscovery") then
 			self:RegisterShortTermEvents(
@@ -230,8 +234,8 @@ else
 				timerBreathCD:Start(61.5, args.spellName)
 				timerBreathCD:UpdateIcon(args.spellId, args.spellName)
 				nextBreath = GetTime() + 30
-				specWarnBreathSoon:Schedule(57)
-				specWarnBreathSoon:ScheduleVoiceOverLap(57, "breathsoon")
+				warnBreathSoon:Schedule(57)
+				warnBreathSoon:ScheduleVoiceOverLap(57, "breathsoon")
 			else -- part of a volley
 				if volleyCount == 0 then
 					nextVolley = GetTime() + 80
@@ -291,16 +295,16 @@ else
 			end
 		elseif args:IsSpell(23170) and args:IsPlayer() then
 			bossGuid = args.sourceGUID
-			specWarnBronze:Show()
-			specWarnBronze:Play("useitem")
+			warnBronze:Show()
+			warnBronze:Play("useitem")
 			mydebuffs = mydebuffs + 1
 			if mydebuffs >= 3 then
 				warnMutation:Show(mydebuffs.."/5")
 			end
 		elseif args:IsSpell(23128) and args:IsDestTypeHostile() then
-			if self.Options.SpecWarn23128dispel then
-				specWarnFrenzy:Show(args.destName)
-				specWarnFrenzy:Play("enrage")
+			if (warnFrenzyDispel.option and self.Options[warnFrenzyDispel.option]) then
+				warnFrenzyDispel:Show(args.destName)
+				warnFrenzyDispel:Play("enrage")
 			else
 				warnFrenzy:Show()
 			end

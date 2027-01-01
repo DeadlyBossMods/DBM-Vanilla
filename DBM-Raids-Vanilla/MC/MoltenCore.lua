@@ -44,17 +44,19 @@ else
 	-- "Conjure Flame-462619-npc:227939-000044DE3B = pull:30.5, 25.9, 35.6", (wipe)
 	-- "Conjure Flame-462619-npc:227939-000044EDFC = pull:27.9, 35.2, 35.6", (kill)
 
-	local warnMeltArmor		= mod:NewStackAnnounce(460890, 2)
-	local warnAdds			= mod:NewSpellAnnounce(462619, 2)
-	local warnMeteor		= mod:NewSpellAnnounce(460883, 3, 364844) -- Actual Meteor Spells don't have a real icon, this is some fire ball icon
-	local warnBossPower		= mod:NewAnnounce("WarnBossPower", 2, 29166)
+	local warnMeltArmor		= mod:Warning({type = "stack", spellId = 460890, color = 1, legacyOption = "announce460890stack"})
+	local warnAdds			= mod:Warning({type = "spell", spellId = 462619, color = 1, legacyOption = "announce462619spell"})
+	local warnMeteor		= mod:Warning({type = "spell", spellId = 460883, color = 2, icon = 364844, legacyOption = "announce460883spell"}) -- Actual Meteor Spells don't have a real icon, this is some fire ball icon
+	local warnBossPower		= mod:Warning({type = "text", text = "WarnBossPower", color = 1, icon = 29166})
 
 	-- "<278.47 23:00:13> [CLEU] SPELL_AURA_APPLIED#Player-5826-026A3C71#Zred#Player-5826-026A3C71#Zred#460898#Heart of Ash#DEBUFF#nil#nil#nil#nil#nil",
 	-- "<278.47 23:00:13> [CLEU] SPELL_AURA_APPLIED#Player-5826-01FA1F88#Glassy#Player-5826-01FA1F88#Glassy#460895#Heart of Cinder#DEBUFF#nil#nil#nil#nil#nil",
 	-- only have limited data, but might be on a 35 second cooldown and happen first at about 20 second after pull
 	local timerHearts		= mod:NewCDTimer(35, 460898)
-	local warnHearts		= mod:NewTargetNoFilterAnnounce(460898, 4)
-	local specWarnHeart		= mod:NewSpecialWarningMoveTo(460898, nil, nil, nil, 3, 2, nil, nil, "bombyou")
+	--Regular Warnings
+	local warnHearts		= mod:Warning({type = "target", spellId = 460898, color = 3, noFilter = true, legacyOption = "announce460898target"})
+	--Special Warnings
+	local warnHeart		= mod:Warning({type = "moveto", spellId = 460898, color = 3, special = true, voiceVersion = 2, voice = "bombyou", legacyOption = "SpecWarn460898moveto"})
 	local yellHeart			= mod:NewIconTargetYell(460898, nil, nil, nil, "YELL")
 	local yellHeartCleared	= mod:NewYell(460898, DBM_COMMON_L.CLEAR, true, "YellHeartCleared", "YELL")
 
@@ -71,9 +73,9 @@ else
 
 	function mod:FoundBothHeartTargets()
 		if ashTarget == UnitName("player") then
-			specWarnHeart:Show(cinderTarget) -- TODO: include icon here explicitly (icon will likely be set by someone else and not yet available)
+			warnHeart:Show(cinderTarget) -- TODO: include icon here explicitly (icon will likely be set by someone else and not yet available)
 		elseif cinderTarget == UnitName("player") then
-			specWarnHeart:Show(ashTarget)
+			warnHeart:Show(ashTarget)
 		end
 		ashTarget = nil
 		cinderTarget = nil
@@ -92,7 +94,7 @@ else
 				for i = 0, 10, 2 do
 					yellHeart:Schedule(i, 1)
 				end
-				specWarnHeart:Play("bombyou")
+				warnHeart:Play("bombyou")
 			end
 			if args:IsSpell(460898) then
 				timerHearts:Start()

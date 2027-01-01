@@ -50,21 +50,23 @@ else
 	)
 
 	local isWarlock 			= select(2, UnitClass("player")) == "WARLOCK"
-	local warnSporeNow			= mod:NewCountAnnounce(29234, 1, "134530", "Dps")
-	local warnSporeSoon			= mod:NewSoonAnnounce(29234, 1, "134530", "Dps")
-	local warnDoomNow			= mod:NewCountAnnounce(29204, 3)
-	local warnRemoveCurse		= mod:NewSpellAnnounce(30281, 3, nil, isWarlock)
+	local warnSporeNow			= mod:Warning({type = "count", spellId = 29234, color = 0, icon = "134530", optionDefault = "Dps", legacyOption = "announce29234count"})
+	local warnSporeSoon			= mod:Warning({type = "soon", spellId = 29234, color = 0, icon = "134530", optionDefault = "Dps", legacyOption = "announce29234soon"})
+	local warnDoomNow			= mod:Warning({type = "count", spellId = 29204, color = 2, legacyOption = "announce29204count"})
+	local warnRemoveCurse		= mod:Warning({type = "spell", spellId = 30281, color = 2, optionDefault = isWarlock, legacyOption = "announce30281spell"})
 	-- SoD
 	-- TODO: remove alerts from non-SoD clients to fix UI, but I real want to handle that better in Core rather than special-casing it in all the mods
 	local warnHealSoon, warnHealNow, timerAura, timerNextAura
 	if DBM:IsSeasonal("SeasonOfDiscovery") then
-		warnHealSoon			= mod:NewAnnounce("WarningHealSoon", 4, 1225419, nil, nil, nil, 1225419)
-		warnHealNow				= mod:NewSpecialWarning("WarningHealNow", "Healer", nil, nil, 2, 8, nil, 1225419, 1225419, nil, "healall") -- keep name like a warning, not special warning to use same logic/locales as era above
+		--Regular Warnings
+		warnHealSoon			= mod:Warning({type = "text", text = "WarningHealSoon", color = 3, spellId = 1225419, icon = 1225419})
+		--Special Warnings
+		warnHealNow				= mod:Warning({type = "text", text = "WarningHealNow", color = 2, special = true, optionDefault = "Healer", voiceVersion = 8, spellId = 1225419, icon = 1225419, voice = "healall"}) -- keep name like a warning, not special warning to use same logic/locales as era above
 		timerAura				= mod:NewBuffActiveTimer(17, 1225419, nil, nil, nil, 5, nil, DBM_COMMON_L.HEALER_ICON)
 		timerNextAura			= mod:NewVarTimer("v20.1-21.5", 1225419)
 	else
-		warnHealSoon			= mod:NewAnnounce("WarningHealSoon", 4, 29184, "Healer")
-		warnHealNow				= mod:NewAnnounce("WarningHealNow", 1, 29184, false)
+		warnHealSoon			= mod:Warning({type = "text", text = "WarningHealSoon", color = 3, icon = 29184, optionDefault = "Healer"})
+		warnHealNow				= mod:Warning({type = "text", text = "WarningHealNow", color = 0, icon = 29184, optionDefault = false})
 	end
 
 	local timerSpore			= mod:NewNextCountTimer(12.9, 29234, nil, "Dps", nil, 5, "134530", DBM_COMMON_L.DAMAGE_ICON)

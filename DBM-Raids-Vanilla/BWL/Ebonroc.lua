@@ -33,12 +33,14 @@ else
 	)
 
 	--(ability.id = 23339 or ability.id = 22539) and type = "begincast"
-	local warnWingBuffet	= mod:NewCastAnnounce(23339, 2, nil, nil, "Tank")
-	local warnShadowFlame	= mod:NewCastAnnounce(22539, 2, nil, nil, "Tank|Healer")
-	local warnShadow		= mod:NewTargetNoFilterAnnounce(23340, 4, nil, "Tank|Healer")
+	--Regular Warnings
+	local warnWingBuffet	= mod:Warning({type = "cast", spellId = 23339, color = 1, optionDefault = "Tank", legacyOption = "announce23339cast"})
+	local warnShadowFlame	= mod:Warning({type = "cast", spellId = 22539, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce22539cast"})
+	local warnShadow		= mod:Warning({type = "target", spellId = 23340, color = 3, optionDefault = "Tank|Healer", noFilter = true, legacyOption = "announce23340target"})
 
-	local specWarnShadowYou	= mod:NewSpecialWarningYou(23340, "Tank", nil, nil, 1, 2, nil, nil, "targetyou")
-	local specWarnShadow	= mod:NewSpecialWarningTaunt(23340, "Tank", nil, nil, 3, 2, nil, nil, "tauntboss")
+	--Special Warnings
+	local warnShadowYou		= mod:Warning({type = "you", spellId = 23340, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn23340you"})
+	local warnShadowTaunt	= mod:Warning({type = "taunt", spellId = 23340, color = 3, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn23340taunt"})
 
 	local timerWingBuffetCD	= mod:NewVarTimer("v31.1-36", 23339, nil, "Tank", nil, 2)
 	local timerShadowFlameCD= mod:NewVarTimer("v12.9-23.4", 22539, nil, false)
@@ -62,12 +64,12 @@ else
 	function mod:SPELL_AURA_APPLIED(args)
 		if args:IsSpell(23340) then
 			if args:IsPlayer() then
-				specWarnShadowYou:Show()
-				specWarnShadowYou:Play("targetyou")
+				warnShadowYou:Show()
+				warnShadowYou:Play("targetyou")
 			else
-				if self.Options.SpecWarn23340taunt and (self:IsTank() or not DBM.Options.FilterTankSpec) then
-					specWarnShadow:Show(args.destName)
-					specWarnShadow:Play("tauntboss")
+				if warnShadowTaunt.option and self.Options[warnShadowTaunt.option] and (self:IsTank() or not DBM.Options.FilterTankSpec) then
+					warnShadowTaunt:Show(args.destName)
+					warnShadowTaunt:Play("tauntboss")
 				else
 					warnShadow:Show(args.destName)
 				end

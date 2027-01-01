@@ -34,14 +34,16 @@ else
 		"SPELL_SUMMON 24309 24262"
 	)
 
-	local warnDelusion			= mod:NewTargetNoFilterAnnounce(24306, 2, nil, "RemoveCurse")
-	local warnHex				= mod:NewTargetNoFilterAnnounce(17172, 2, nil, "RemoveMagic")
-	local warnBrainWash			= mod:NewTargetNoFilterAnnounce(24261, 4)
-	local warnBanish			= mod:NewTargetNoFilterAnnounce(24466, 2)
+	--Regular Warnings
+	local warnDelusion			= mod:Warning({type = "target", spellId = 24306, color = 1, optionDefault = "RemoveCurse", noFilter = true, legacyOption = "announce24306target"})
+	local warnHex				= mod:Warning({type = "target", spellId = 17172, color = 1, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce17172target"})
+	local warnBrainWash			= mod:Warning({type = "target", spellId = 24261, color = 3, noFilter = true, legacyOption = "announce24261target"})
+	local warnBanish			= mod:Warning({type = "target", spellId = 24466, color = 1, noFilter = true, legacyOption = "announce24466target"})
 
-	local specWarnHealingWard	= mod:NewSpecialWarningSwitch(24309, "Dps", nil, nil, 1, 2, nil, nil, "attacktotem")
-	local specWarnBrainTotem	= mod:NewSpecialWarningSwitch(24262, "Dps", nil, nil, 1, 2, nil, nil, "attacktotem")
-	local specWarnDelusion		= mod:NewSpecialWarningTargetChange(24306, nil, nil, nil, 1, 2, nil, nil, "targetchange")
+	--Special Warnings
+	local warnHealingWard	= mod:Warning({type = "switch", spellId = 24309, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn24309switch"})
+	local warnBrainTotem	= mod:Warning({type = "switch", spellId = 24262, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn24262switch"})
+	local warnDelusionTargetChange		= mod:Warning({type = "targetchange", spellId = 24306, color = 1, special = true, voiceVersion = 2, voice = "targetchange", legacyOption = "SpecWarn24306targetchange"})
 
 	local timerHex				= mod:NewTargetTimer(5, 17172, nil, "RemoveMagic", nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerDelusion			= mod:NewTargetTimer(20, 24306, nil, "RemoveCurse", nil, 3, nil, DBM_COMMON_L.CURSE_ICON)
@@ -55,8 +57,8 @@ else
 		if args:IsSpell(24306) then
 			timerDelusion:Start(args.destName)
 			if args:IsPlayer() then
-				specWarnDelusion:Show(L.Ghosts)
-				specWarnDelusion:Play("targetchange")
+				warnDelusionTargetChange:Show(L.Ghosts)
+				warnDelusionTargetChange:Play("targetchange")
 			else
 				warnDelusion:Show(args.destName)
 			end
@@ -84,11 +86,11 @@ else
 
 	function mod:SPELL_SUMMON(args)
 		if args:IsSpell(24309) and args:IsDestTypeHostile() then
-			specWarnHealingWard:Show()
-			specWarnHealingWard:Play("attacktotem")
+			warnHealingWard:Show()
+			warnHealingWard:Play("attacktotem")
 		elseif args:IsSpell(24262) then
-			specWarnBrainTotem:Show()
-			specWarnBrainTotem:Play("attacktotem")
+			warnBrainTotem:Show()
+			warnBrainTotem:Play("attacktotem")
 			timerBrainTotemCD:Start()
 		end
 	end

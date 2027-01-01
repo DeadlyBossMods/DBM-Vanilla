@@ -12,7 +12,7 @@ mod:RegisterCombat("combat")
 --Its cast start isn't a reliable trigger (a Horror's cast looks the same to addons), so it runs on time from the pull: 30.3, then 43.1-43.7 apart (3 pulls; 43.7 in all 8 of the kill).
 --Gruesome Wail (raid damage) and Mournful Blow (tank) are instant and invisible to addons. Blow is regular (35.2, then 35.1-36.3 apart) and runs on time;
 --Wail is 15.8-36.4 apart, only the first is timed.
-local specWarnBeseechTheMists	= mod:NewSpecialWarningPreWarn(1315307, nil, 3, nil, nil, 1, 2, nil, nil, "mobsoon")--at the cast start, the Horror spawns 3.0 s later
+local warnBeseechTheMists		= mod:Warning({type = "prewarn", spellId = 1315307, color = 1, special = true, preWarnTime = 3, voiceVersion = 2, voice = "mobsoon", legacyOption = "SpecWarn1315307prewarn"})--at the cast start, the Horror spawns 3.0 s later
 
 local timerBeseechTheMistsCD	= mod:NewCDCountTimer(43.7, 1315307, nil, nil, nil, 1)--ends when the Horror spawns, 3 s after the cast start
 local timerMournfulBlowCD		= mod:NewCDCountTimer(35.2, 1306438, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
@@ -30,8 +30,8 @@ end
 ---@param self DBMMod
 local function beseechTheMists(self)
 	self.vb.beseechCount = self.vb.beseechCount + 1
-	specWarnBeseechTheMists:Show()
-	specWarnBeseechTheMists:Play("mobsoon")
+	warnBeseechTheMists:Show()
+	warnBeseechTheMists:Play("mobsoon")
 	self:Schedule(3, beseechTheMistsTimer, self)
 	self:Schedule(43.7, beseechTheMists, self)
 end

@@ -30,14 +30,16 @@ else
 		"UNIT_SPELLCAST_SUCCEEDED"
 	)
 
-	local warnEntangle			= mod:NewTargetNoFilterAnnounce(720, 2)
-	local warnWound				= mod:NewStackAnnounce(25646, 3, nil, "Tank", 2)
-	local warnWorm				= mod:NewSpellAnnounce(25831, 3, "133973") -- Using the icon added in TBC for this spell since Era icon is default Samwise
-	local warnSpawns			= mod:NewSpellAnnounce(26631, 3, "132195")
+	--Regular Warnings
+	local warnEntangle			= mod:Warning({type = "target", spellId = 720, color = 1, noFilter = true, legacyOption = "announce720target"})
+	local warnWound				= mod:Warning({type = "stack", spellId = 25646, color = 2, optionDefault = "Tank", optionVersion = 2, legacyOption = "announce25646stack2"})
+	local warnWorm				= mod:Warning({type = "spell", spellId = 25831, color = 2, icon = "133973", legacyOption = "announce25831spell"}) -- Using the icon added in TBC for this spell since Era icon is default Samwise
+	local warnSpawns			= mod:Warning({type = "spell", spellId = 26631, color = 2, icon = "132195", legacyOption = "announce26631spell"})
 
-	local specWarnWound			= mod:NewSpecialWarningStack(25646, "Tank", 5, nil, nil, 1, 6, nil, nil, "stackhigh")
-	local specWarnWoundTaunt	= mod:NewSpecialWarningTaunt(25646, "Tank", nil, nil, 1, 2, nil, nil, "tauntboss")
-	local specWarnSpawns		= mod:NewSpecialWarningAdds(26631, "Dps", nil, nil, 2, 2, nil, "132195", "killmob")
+	--Special Warnings
+	local warnWoundStack			= mod:Warning({type = "stackyou", spellId = 25646, color = 1, special = true, optionDefault = "Tank", stacks = 5, voiceVersion = 6, voice = "stackhigh", legacyOption = "SpecWarn25646stack"})
+	local warnWoundTaunt	= mod:Warning({type = "taunt", spellId = 25646, color = 1, special = true, optionDefault = "Tank", voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn25646taunt"})
+	local warnSpawnsAdds		= mod:Warning({type = "adds", spellId = 26631, color = 2, special = true, optionDefault = "Dps", voiceVersion = 2, iconOverride = "132195", voice = "killmob", legacyOption = "SpecWarn26631adds"})
 
 	local timerWound			= mod:NewTargetTimer(20, 25646, nil, "Tank", 2, 5, nil, DBM_COMMON_L.TANK_ICON)
 	local timerEntangle			= mod:NewTargetTimer(8, 720, nil, nil, nil, 3)
@@ -65,11 +67,11 @@ else
 			timerWound:Show(args.destName)
 			if amount >= 5 then
 				if args:IsPlayer() then
-					specWarnWound:Show(amount)
-					specWarnWound:Play("stackhigh")
+					warnWoundStack:Show(amount)
+					warnWoundStack:Play("stackhigh")
 				elseif not DBM:UnitDebuff("player", args.spellName) and not UnitIsDeadOrGhost("player") then
-					specWarnWoundTaunt:Show(args.destName)
-					specWarnWoundTaunt:Play("tauntboss")
+					warnWoundTaunt:Show(args.destName)
+					warnWoundTaunt:Play("tauntboss")
 				else
 					warnWound:Show(args.destName, amount)
 				end
@@ -103,9 +105,9 @@ else
 	function mod:OnSync(msg)
 		if not self:IsInCombat() then return end
 		if msg == "Spawns" then
-			if self.Options.SpecWarn26631adds then
-				specWarnSpawns:Show()
-				specWarnSpawns:Play("killmob")
+			if (warnSpawnsAdds.option and self.Options[warnSpawnsAdds.option]) then
+				warnSpawnsAdds:Show()
+				warnSpawnsAdds:Play("killmob")
 			else
 				warnSpawns:Show()
 			end

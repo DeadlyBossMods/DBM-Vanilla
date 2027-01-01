@@ -29,9 +29,9 @@ else
 		"SPELL_AURA_APPLIED 25725",
 		"SPELL_AURA_REMOVED 25725"
 	)
-	local warnPhase 		= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnParalyze		= mod:NewTargetAnnounce(25725, 3)
-	local warnPhase2Soon	= mod:NewPrePhaseAnnounce(2)
+	local warnPhase 		= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnParalyze		= mod:Warning({type = "target", spellId = 25725, color = 2, legacyOption = "announce25725target"})
+	local warnPhase2Soon	= mod:Warning({type = "prestage", spellId = 2, color = 1, legacyOption = "announce2prestage"})
 
 	local timerParalyze		= mod:NewTargetTimer(10, 25725, nil, nil, nil, 3)
 

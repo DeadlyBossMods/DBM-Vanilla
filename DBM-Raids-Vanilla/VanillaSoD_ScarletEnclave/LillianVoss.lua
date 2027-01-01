@@ -25,20 +25,20 @@ else
 		"SPELL_CAST_SUCCESS 1234540"
 	)
 
-	local specWarnMove		= mod:NewSpecialWarningYou(1233883, nil, nil, nil, 2, 2, nil, nil, "keepmove")
+	local warnMove		= mod:Warning({type = "you", spellId = 1233883, color = 2, special = true, voiceVersion = 2, voice = "keepmove", legacyOption = "SpecWarn1233883you"})
 
 	-- Ignite goes on everyone and does a ton of damage, TODO: timer/trigger is unclear, sometimes happens after 15 sec, sometimes only after minutes
-	local specWarnIgnite = mod:NewSpecialWarningSpell(1234540, nil, nil, nil, 1, 2, nil, nil, "scatter")
+	local warnIgnite = mod:Warning({type = "spell", spellId = 1234540, color = 1, special = true, voiceVersion = 2, voice = "scatter", legacyOption = "SpecWarn1234540spell"})
 
 	-- Scarlet Grasp seems to be on a consistent timer
 	-- Long cast time of 4 sec, so using a timer that indicates actual cast instead of start (similar to Harbinger in Karazhan)
 	local timerScarletGrasp = mod:NewNextTimer(30.75, 1233847)
-	local warnScarletGrasp = mod:NewSpecialWarningSoon(1233847)
+	local warnScarletGrasp = mod:Warning({type = "soon", spellId = 1233847, color = 1, special = true, legacyOption = "SpecWarn1233847soon"})
 
 	-- Debilitate has multiple casts and IDs, but 1232192 is the debuff that stacks
-	local warnDebilitate		= mod:NewTargetNoFilterAnnounce(1232192)
+	local warnDebilitate		= mod:Warning({type = "target", spellId = 1232192, color = 2, noFilter = true, legacyOption = "announce1232192target"})
 	local yellDebilitate		= mod:NewYell(1232192)
-	local specWarnDebilitate	= mod:NewSpecialWarningTaunt(1232192, nil, nil, nil, 1, 2, nil, nil, "tauntboss")
+	local warnDebilitateTaunt	= mod:Warning({type = "taunt", spellId = 1232192, color = 1, special = true, voiceVersion = 2, voice = "tauntboss", legacyOption = "SpecWarn1232192taunt"})
 
 	local timerDebilitate = mod:NewVarTimer("v17-21", 1232192)
 
@@ -46,8 +46,10 @@ else
 
 	-- Poison, like Grobbulus, unfortunately the timer seems to be quite random with times between 40 and 80 seconds :/
 	local timerPoisonFades	= mod:NewBuffFadesTimer(8, 1233901)
-	local warnPoison		= mod:NewTargetNoFilterAnnounce(1233901)
-	local specWarnPoison	= mod:NewSpecialWarningYou(1233901, nil, nil, nil, 1, 2, nil, nil, "safenow")
+	--Regular Warnings
+	local warnPoison		= mod:Warning({type = "target", spellId = 1233901, color = 2, noFilter = true, legacyOption = "announce1233901target"})
+	--Special Warnings
+	local warnPoisonYou	= mod:Warning({type = "you", spellId = 1233901, color = 1, special = true, voiceVersion = 2, voice = "safenow", legacyOption = "SpecWarn1233901you"})
 	local yellPoison		= mod:NewIconTargetYell(1233901)
 	local yellPoisonFades	= mod:NewIconFadesYell(1233901)
 
@@ -55,8 +57,10 @@ else
 	-- Unstable Concoction, 7 sec bomb
 	local timerconcoction		= mod:NewNextTimer(30.5, 1233849)
 	local timerconcoctionFades	= mod:NewBuffFadesTimer(7, 1233849)
-	local warnconcoction		= mod:NewTargetNoFilterAnnounce(1233849)
-	local specWarnconcoction	= mod:NewSpecialWarningYou(1233849, nil, nil, nil, 1, 2, nil, nil, "safenow")
+	--Regular Warnings
+	local warnconcoction		= mod:Warning({type = "target", spellId = 1233849, color = 2, noFilter = true, legacyOption = "announce1233849target"})
+	--Special Warnings
+	local warnconcoctionYou	= mod:Warning({type = "you", spellId = 1233849, color = 1, special = true, voiceVersion = 2, voice = "safenow", legacyOption = "SpecWarn1233849you"})
 	local yellconcoction		= mod:NewIconTargetYell(1233849)
 	local yellconcoctionFades	= mod:NewIconFadesYell(1233849)
 
@@ -88,11 +92,11 @@ else
 
 	function mod:KeepMovingYou(amount)
 		if self:AntiSpam(amount >= 4 and 1 or amount >= 2 and 2 or 3, "KeepmovingHigh") then
-			specWarnMove:Show()
+			warnMove:Show()
 			if amount >= 3 then
-				specWarnMove:Play("stackhigh")
+				warnMove:Play("stackhigh")
 			else
-				specWarnMove:Play("keepmove")
+				warnMove:Play("keepmove")
 			end
 		end
 	end
@@ -109,14 +113,14 @@ else
 				if args:IsPlayer() then
 					yellDebilitate:Show()
 				elseif self:IsTank() or not DBM.Options.FilterTankSpec then
-					specWarnDebilitate:Show(args.sourceName)
-					specWarnDebilitate:Play("tauntboss")
+					warnDebilitateTaunt:Show(args.sourceName)
+					warnDebilitateTaunt:Play("tauntboss")
 				end
 			end
 		elseif args:IsSpell(1233901) then
 			if args:IsPlayer() then
-				specWarnPoison:Show()
-				specWarnPoison:Play("runout")
+				warnPoisonYou:Show()
+				warnPoisonYou:Play("runout")
 				yellPoison:Show(4) -- Green triangle to distinguish from the other bomb
 				yellPoisonFades:Countdown(8, 4, 4)
 			end
@@ -129,8 +133,8 @@ else
 			end
 		elseif args:IsSpell(1233849) then
 			if args:IsPlayer() then
-				specWarnconcoction:Show()
-				specWarnconcoction:Play("runout")
+				warnconcoctionYou:Show()
+				warnconcoctionYou:Play("runout")
 				yellconcoction:Show(8)
 				yellconcoctionFades:Countdown(7, 4, 8)
 			end
@@ -148,14 +152,14 @@ else
 
 	function mod:SPELL_AURA_REMOVED(args)
 		if args:IsSpell(1233883) and args:IsPlayer() then
-			--specWarnMove:Play("safenow") -- TODO: does this get re-applied during some time? better not warn for now
+			--warnMove:Play("safenow") -- TODO: does this get re-applied during some time? better not warn for now
 		elseif args:IsSpell(1233901) and args:IsPlayer() then
 			if not UnitIsDeadOrGhost("player") then
-				specWarnPoison:Play("safenow")
+				warnPoisonYou:Play("safenow")
 			end
 			yellPoison:Cancel()
 		elseif args:IsSpell(1233849) and args:IsPlayer() and not UnitIsDeadOrGhost("player") then
-			specWarnconcoction:Play("safenow")
+			warnconcoctionYou:Play("safenow")
 		end
 	end
 
@@ -168,8 +172,8 @@ else
 
 	function mod:SPELL_CAST_SUCCESS(args)
 		if args:IsSpell(1234540) then
-			specWarnIgnite:Show()
-			specWarnIgnite:Play("scatter")
+			warnIgnite:Show()
+			warnIgnite:Play("scatter")
 		end
 	end
 end

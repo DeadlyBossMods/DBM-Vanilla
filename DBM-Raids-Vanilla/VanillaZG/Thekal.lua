@@ -39,13 +39,15 @@ else
 
 	mod:AddInfoFrameOption()
 
-	local warnSimulKill		= mod:NewAnnounce("WarnSimulKill", 1, 24173)
-	local warnBlind			= mod:NewTargetAnnounce(21060, 2)
-	local warnGouge			= mod:NewTargetAnnounce(12540, 2)
-	local warnPhase 		= mod:NewPhaseChangeAnnounce(2, nil, nil, nil, nil, nil, 2)
-	local warnAdds			= mod:NewSpellAnnounce(24183, 3)
+	--Regular Warnings
+	local warnSimulKill		= mod:Warning({type = "text", text = "WarnSimulKill", color = 0, icon = 24173})
+	local warnBlind			= mod:Warning({type = "target", spellId = 21060, color = 1, legacyOption = "announce21060target"})
+	local warnGouge			= mod:Warning({type = "target", spellId = 12540, color = 1, legacyOption = "announce12540target"})
+	local warnPhase 		= mod:Warning({type = "stagechange", spellId = 0, color = 1, voiceVersion = 2, legacyOption = "announce0stagechange"})
+	local warnAdds			= mod:Warning({type = "spell", spellId = 24183, color = 2, legacyOption = "announce24183spell"})
 
-	local specWarnHeal		= mod:NewSpecialWarningInterrupt(24208, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnHeal		= mod:Warning({type = "interrupt", spellId = 24208, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn24208interrupt"})
 
 	local timerSimulKill	= mod:NewTimer(15, "TimerSimulKill", 24173, nil, nil, 6)
 	local timerBlind		= mod:NewTargetTimer(10, 21060, nil, nil, nil, 3)
@@ -68,8 +70,8 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(24208) and args:IsSrcTypeHostile() then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHeal:Show(args.sourceName)
-				specWarnHeal:Play("kickcast")
+				warnHeal:Show(args.sourceName)
+				warnHeal:Play("kickcast")
 			end
 		end
 	end

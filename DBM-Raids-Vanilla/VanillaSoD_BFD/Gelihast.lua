@@ -27,10 +27,10 @@ else
 	--[[
 	(ability.id = 412456  or ability.id = 411973 or ability.id = 412072 or ability.id = 411990 or ability.id = 412248 or ability.id = 412528 or ability.id = 412079 or ability.id = 412080 or ability.id = 412296 or ability.id = 412421 or ability.id = 412443) and type = "cast"
 	--]]
-	local warnShadowStrike			= mod:NewStackAnnounce(412072, 2, nil, "Tank|Healer")
-	local warnCurseofBlackfathom	= mod:NewTargetNoFilterAnnounce(411956, 2, nil, "RemoveCurse")
-	local warnMarchofMurlocs		= mod:NewSpellAnnounce(412456, 2, 24939)
-	local warnGroundRupture			= mod:NewSpellAnnounce(412528, 2)
+	local warnShadowStrike			= mod:Warning({type = "stack", spellId = 412072, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce412072stack"})
+	local warnCurseofBlackfathom	= mod:Warning({type = "target", spellId = 411956, color = 1, optionDefault = "RemoveCurse", noFilter = true, legacyOption = "announce411956target"})
+	local warnMarchofMurlocs		= mod:Warning({type = "spell", spellId = 412456, color = 1, icon = 24939, legacyOption = "announce412456spell"})
+	local warnGroundRupture			= mod:Warning({type = "spell", spellId = 412528, color = 1, legacyOption = "announce412528spell"})
 
 	local timerShadowStrikeCD		= mod:NewCDTimer(11.3, 412072, nil, "Tank|Healer", 2, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 	local timerCurseofBlackfathomCD	= mod:NewCDTimer(11.3, 411973, nil, "RemoveCurse", 2, 5, nil, DBM_COMMON_L.CURSE_ICON)

@@ -34,61 +34,69 @@ else
 	--TODO, possibly cull less important abilities (or disable by default) if it feels spammy
 	--TODO, initial timers from activatd bosses, if they have clean USCS event or emote or something (I don't really want to check all damage events from players to detect this if it can be helped)
 	--General
-	local warnPhase = mod:NewPhaseChangeAnnounce(2, 2, nil, nil, nil, nil, nil, 2)
+	local warnPhase = mod:Warning({type = "stagechange", spellId = 0, color = 1, noFilter = true, legacyOption = "announce0stagechange"})
 	mod:AddSetIconOption("SetIconsOnGhosts", nil, true, 5, {1, 2, 3, 4, 5, 6})
 
 	--Zul'Lor
 	--NOTE, if charge is prevented with a fiegn or the like, the corrupted slam doesn't happen
-	local warnFrailty					= mod:NewSpellAnnounce(446364, 2)
-	local warnCharge					= mod:NewSpellAnnounce(446369, 2)--Charge target is in out of game combat log but very much doubt it's IN GAME combat log since success levels have target stripped in 1.15.x and later
+	--Regular Warnings
+	local warnFrailty					= mod:Warning({type = "spell", spellId = 446364, color = 1, legacyOption = "announce446364spell"})
+	local warnCharge					= mod:Warning({type = "spell", spellId = 446369, color = 1, legacyOption = "announce446369spell"})--Charge target is in out of game combat log but very much doubt it's IN GAME combat log since success levels have target stripped in 1.15.x and later
 
-	local specWarnCorruptedSlam			= mod:NewSpecialWarningDodge(446372, nil, nil, nil, 2, 2, nil, nil, "watchstep")--Corrupted Slam follows Charge
-	--local specWarnTheClaw				= mod:NewSpecialWarningYou(432062, nil, nil, nil, 1, 2)
+	--Special Warnings
+	local warnCorruptedSlam			= mod:Warning({type = "dodge", spellId = 446372, color = 2, special = true, voiceVersion = 2, voice = "watchstep", legacyOption = "SpecWarn446372dodge"})--Corrupted Slam follows Charge
+	--local warnTheClaw					= mod:Warning({type = "you", spellId = 432062, color = 1, special = true, voiceVersion = 2, legacyOption = "SpecWarn432062you"})
 	--local yellTheClaw					= mod:NewYell(432062)
 
 	--local timerFrailtyCD				= mod:NewAITimer(9.7, 446364, nil, nil, nil, 3, nil, DBM_COMMON_L.MAGIC_ICON)--9.7-30, so disabled for now
 	--local timerChargeCD				= mod:NewAITimer(8, 446369, nil, nil, nil, 3)--8-17.8 so disabled for now
 
 	--Mijan
-	local warnThorns					= mod:NewTargetNoFilterAnnounce(438294, 2)
-	local warnHealingWard				= mod:NewSpellAnnounce(438335, 3)
+	--Regular Warnings
+	local warnThorns					= mod:Warning({type = "target", spellId = 438294, color = 1, noFilter = true, legacyOption = "announce438294target"})
+	local warnHealingWard				= mod:Warning({type = "spell", spellId = 438335, color = 2, legacyOption = "announce438335spell"})
 
-	local specWarnAtalaiSerpentTotem	= mod:NewSpecialWarningSwitch(445912, "Dps", nil, nil, nil, 2)
-	local specWarnThornsPurge			= mod:NewSpecialWarningDispel(438294, "MagicDispeller", nil, nil, 1, 2, nil, nil, "dispelboss")
-	local specWarnThornsStopDps			= mod:NewSpecialWarningReflect(438294, "Melee", nil, nil, 1, 2, nil, nil, "stopattack")
+	--Special Warnings
+	local warnAtalaiSerpentTotem	= mod:Warning({type = "switch", spellId = 445912, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, legacyOption = "SpecWarn445912switch"})
+	local warnThornsPurge			= mod:Warning({type = "dispel", spellId = 438294, color = 1, special = true, optionDefault = "MagicDispeller", voiceVersion = 2, voice = "dispelboss", legacyOption = "SpecWarn438294dispel"})
+	local warnThornsStopDps			= mod:Warning({type = "reflect", spellId = 438294, color = 1, special = true, optionDefault = "Melee", voiceVersion = 2, voice = "stopattack", legacyOption = "SpecWarn438294reflect"})
 
 	local timerThorns					= mod:NewBuffActiveTimer(60, 438294)
 
 	--Zolo
-	local warnUnstableCask				= mod:NewSpellAnnounce(445940, 3, nil, "Healer")--Stun on the tank i believe
+	--Regular Warnings
+	local warnUnstableCask				= mod:Warning({type = "spell", spellId = 445940, color = 2, optionDefault = "Healer", legacyOption = "announce445940spell"})--Stun on the tank i believe
 
-	local specWarnChainLightning		= mod:NewSpecialWarningInterrupt(446338, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnRenew					= mod:NewSpecialWarningInterrupt(438341, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnHealingWave			= mod:NewSpecialWarningInterrupt(438339, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnAtalaiSkeletonTotem	= mod:NewSpecialWarningSwitch(446339, "Dps", nil, nil, nil, 2, nil, nil, "attacktotem")
+	--Special Warnings
+	local warnChainLightning		= mod:Warning({type = "interrupt", spellId = 446338, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn446338interrupt"})
+	local warnRenew					= mod:Warning({type = "interrupt", spellId = 438341, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn438341interrupt"})
+	local warnHealingWave			= mod:Warning({type = "interrupt", spellId = 438339, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn438339interrupt"})
+	local warnAtalaiSkeletonTotem	= mod:Warning({type = "switch", spellId = 446339, color = 1, special = true, optionDefault = "Dps", voiceVersion = 2, voice = "attacktotem", legacyOption = "SpecWarn446339switch"})
 
 
 	--local timerAtalaiSkeletonTotemCD	= mod:NewAITimer(8, 446339, nil, nil, nil, 3)--9-17 so disabled for now
 	--Gasher
-	local warnSpinningAxes				= mod:NewSpellAnnounce(445289, 2, nil, "Melee")
-	local warnFervor					= mod:NewStackAnnounce(445284, 2, nil, "Tank|Healer")
-	local warnFervorFaded				= mod:NewFadesAnnounce(445284, 1, nil, "Tank|Healer")
+	local warnSpinningAxes				= mod:Warning({type = "spell", spellId = 445289, color = 1, optionDefault = "Melee", legacyOption = "announce445289spell"})
+	local warnFervor					= mod:Warning({type = "stack", spellId = 445284, color = 1, optionDefault = "Tank|Healer", legacyOption = "announce445284stack"})
+	local warnFervorFaded				= mod:Warning({type = "fades", spellId = 445284, color = 0, optionDefault = "Tank|Healer", legacyOption = "announce445284fades"})
 	--Loro
-	local warnDemoShout					= mod:NewCastAnnounce(23511, 2)
-	local warnShieldSlam				= mod:NewTargetNoFilterAnnounce(446354, 2, nil, false)--Cast pretty often, so off by default
+	local warnDemoShout					= mod:Warning({type = "cast", spellId = 23511, color = 1, legacyOption = "announce23511cast"})
+	local warnShieldSlam				= mod:Warning({type = "target", spellId = 446354, color = 1, optionDefault = false, noFilter = true, legacyOption = "announce446354target"})--Cast pretty often, so off by default
 
 	local timerDemoShoutCD				= mod:NewCDTimer(22.8, 23511, nil, nil, nil, 2)
 	--Hukku
-	local warnKukkusGuardians			= mod:NewSpellAnnounce(446360, 2)
+	--Regular Warnings
+	local warnKukkusGuardians			= mod:Warning({type = "spell", spellId = 446360, color = 1, legacyOption = "announce446360spell"})
 
-	local specWarnShadowBolt			= mod:NewSpecialWarningInterrupt(446361, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
+	--Special Warnings
+	local warnShadowBolt			= mod:Warning({type = "interrupt", spellId = 446361, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn446361interrupt"})
 
 	--[[
 	function mod:ClawTarget(targetname, uId)
 		if not targetname then return end
 		if targetname == UnitName("player") then
-			specWarnTheClaw:Show()
-			specWarnTheClaw:Play("runout")
+			warnTheClaw:Show()
+			warnTheClaw:Play("runout")
 			yellTheClaw:Yell()
 		else
 			warnTheClaw:Show(targetname)
@@ -109,33 +117,33 @@ else
 
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(446372) then
-			specWarnCorruptedSlam:Show()
-			specWarnCorruptedSlam:Play("watchstep")
+			warnCorruptedSlam:Show()
+			warnCorruptedSlam:Play("watchstep")
 		elseif args:IsSpell(438294) and args:GetSrcCreatureID() == 218868  then -- ignore the ghost
 			warnThorns:Show(args.sourceName)--Paladin aura of a druid ability, nani?
-			specWarnThornsStopDps:Show(args.sourceName)
-			specWarnThornsStopDps:Play("stopattack")
+			warnThornsStopDps:Show(args.sourceName)
+			warnThornsStopDps:Play("stopattack")
 		elseif args:IsSpell(438335) then
 			warnHealingWard:Show()
 		elseif args:IsSpell(446338) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnChainLightning:Show(args.sourceName)
-				specWarnChainLightning:Play("kickcast")
+				warnChainLightning:Show(args.sourceName)
+				warnChainLightning:Play("kickcast")
 			end
 		elseif args:IsSpell(438341) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnRenew:Show(args.sourceName)
-				specWarnRenew:Play("kickcast")
+				warnRenew:Show(args.sourceName)
+				warnRenew:Play("kickcast")
 			end
 		elseif args:IsSpell(438339) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnHealingWave:Show(args.sourceName)
-				specWarnHealingWave:Play("kickcast")
+				warnHealingWave:Show(args.sourceName)
+				warnHealingWave:Play("kickcast")
 			end
 		elseif args:IsSpell(446361) then
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnShadowBolt:Show(args.sourceName)
-				specWarnShadowBolt:Play("kickcast")
+				warnShadowBolt:Show(args.sourceName)
+				warnShadowBolt:Play("kickcast")
 			end
 		elseif args:IsSpell(23511) and args:IsSrcTypeHostile() then--Casts shared version of spell, so scoped for good measure
 			warnDemoShout:Show()
@@ -161,12 +169,12 @@ else
 				timerDemoShoutCD:Start(14.6)
 			end
 		elseif args:IsSpell(445912) then
-			specWarnAtalaiSerpentTotem:Show()
+			warnAtalaiSerpentTotem:Show()
 		elseif args:IsSpell(445940) then
 			warnUnstableCask:Show()
 		elseif args:IsSpell(446339) then
-			specWarnAtalaiSkeletonTotem:Show()
-			specWarnAtalaiSkeletonTotem:Play("attacktotem")
+			warnAtalaiSkeletonTotem:Show()
+			warnAtalaiSkeletonTotem:Play("attacktotem")
 		elseif args:IsSpell(445289) then
 			warnSpinningAxes:Show()
 		elseif args:IsSpell(446360) then
@@ -185,8 +193,8 @@ else
 			end
 		elseif args:IsSpell(438294) and args:GetDestCreatureID() == 218868 then
 			timerThorns:Start()
-			specWarnThornsPurge:Show(args.destName)
-			specWarnThornsPurge:Play("dispelboss")
+			warnThornsPurge:Show(args.destName)
+			warnThornsPurge:Play("dispelboss")
 		end
 	end
 	mod.SPELL_AURA_APPLIED_DOSE = mod.SPELL_AURA_APPLIED

@@ -21,10 +21,12 @@ else
 		"SPELL_AURA_APPLIED 21056"
 	)
 
-	local warningMark				= mod:NewTargetNoFilterAnnounce(21056, 4)
-	local warningShadowBoltVolley	= mod:NewSpellAnnounce(21341, 2)
+	--Regular Warnings
+	local warningMark				= mod:Warning({type = "target", spellId = 21056, color = 3, noFilter = true, legacyOption = "announce21056target"})
+	local warningShadowBoltVolley	= mod:Warning({type = "spell", spellId = 21341, color = 1, legacyOption = "announce21341spell"})
 
-	local specWarnMark				= mod:NewSpecialWarningYou(21056, nil, nil, nil, 1, 2, nil, nil, "targetyou")--No Yell on purpose, outdoor chat restrictions and all
+	--Special Warnings
+	local warnMark				= mod:Warning({type = "you", spellId = 21056, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn21056you"})--No Yell on purpose, outdoor chat restrictions and all
 
 	local enrageTimer				= mod:NewBerserkTimer(180)
 
@@ -56,8 +58,8 @@ else
 			self:SendSync("Mark", args.destName)
 			if self:AntiSpam(5, 1) then
 				if args:IsPlayer() then
-					specWarnMark:Show()
-					specWarnMark:Play("targetyou")
+					warnMark:Show()
+					warnMark:Play("targetyou")
 				else
 					warningMark:Show(args.destName)
 				end
@@ -72,8 +74,8 @@ else
 			if not self:IsInCombat() then return end
 			if msg == "Mark" and sender and self:AntiSpam(5, 1) then
 				if targetName == playerName then
-					specWarnMark:Show()
-					specWarnMark:Play("targetyou")
+					warnMark:Show()
+					warnMark:Play("targetyou")
 				else
 					warningMark:Show(targetName)
 				end

@@ -42,21 +42,25 @@ else
 	--]]
 	--Stage 1/2
 	local startTimer				= mod:NewCombatTimer(53)
-	local warnEnrage				= mod:NewTargetNoFilterAnnounce(3019, 3, nil, "RemoveMagic")
-	local warnIrradiatedCloud		= mod:NewSpellAnnounce(434168, 3)--Spawn
-	local warnIrradiatedCloudTarget	= mod:NewTargetAnnounce(434168, 3)
-	local specWarnIrradiatedCloud	= mod:NewSpecialWarningYou(434168, nil, nil, nil, 1, 2, nil, nil, "targetyou")--Clouds fixate on players
+	--Regular Warnings
+	local warnEnrage				= mod:Warning({type = "target", spellId = 3019, color = 2, optionDefault = "RemoveMagic", noFilter = true, legacyOption = "announce3019target"})
+	local warnIrradiatedCloud		= mod:Warning({type = "spell", spellId = 434168, color = 2, legacyOption = "announce434168spell"})--Spawn
+	local warnIrradiatedCloudTarget	= mod:Warning({type = "target", spellId = 434168, color = 2, legacyOption = "announce434168target"})
+	--Special Warnings
+	local warnIrradiatedCloudYou	= mod:Warning({type = "you", spellId = 434168, color = 1, special = true, voiceVersion = 2, voice = "targetyou", legacyOption = "SpecWarn434168you"})--Clouds fixate on players
 	local yellrradiatedCloud		= mod:NewYell(434168)
-	--local specWarnGTFO				= mod:NewSpecialWarningGTFO(438732, nil, nil, nil, 1, 8)
+	--local warnGTFO					= mod:Warning({type = "gtfo", spellId = 438732, color = 1, special = true, voiceVersion = 8, legacyOption = "SpecWarn438732gtfo"})
 	--Stage 3
-	local warnToxicVigor			= mod:NewTargetNoFilterAnnounce(434941, 3)
-	local warnToxicVigorOver		= mod:NewFadesAnnounce(434941, 1)
-	local warnTroggRage				= mod:NewTargetNoFilterAnnounce(436074, 4)
-	local warnTroggRageOver			= mod:NewFadesAnnounce(436074, 1)
-	local specWarnGrubbisMad		= mod:NewSpecialWarningCount(436027, nil, nil, nil, 2, 2, nil, nil, "aesoon")
-	local specWarnRadiation			= mod:NewSpecialWarningDodge(436059, nil, nil, nil, 2, 2, nil, nil, "shockwave")
-	local specWarnPetrify			= mod:NewSpecialWarningInterrupt(436100, "HasInterrupt", nil, nil, 1, 2, nil, nil, "kickcast")
-	local specWarnAdds				= mod:NewSpecialWarningAdds(435832, "-Healer", nil, nil, 1, 2, nil, nil, "killmob")
+	--Regular Warnings
+	local warnToxicVigor			= mod:Warning({type = "target", spellId = 434941, color = 2, noFilter = true, legacyOption = "announce434941target"})
+	local warnToxicVigorOver		= mod:Warning({type = "fades", spellId = 434941, color = 0, legacyOption = "announce434941fades"})
+	local warnTroggRage				= mod:Warning({type = "target", spellId = 436074, color = 3, noFilter = true, legacyOption = "announce436074target"})
+	local warnTroggRageOver			= mod:Warning({type = "fades", spellId = 436074, color = 0, legacyOption = "announce436074fades"})
+	--Special Warnings
+	local warnGrubbisMad		= mod:Warning({type = "count", spellId = 436027, color = 2, special = true, voiceVersion = 2, voice = "aesoon", legacyOption = "SpecWarn436027count"})
+	local warnRadiation			= mod:Warning({type = "dodge", spellId = 436059, color = 2, special = true, voiceVersion = 2, voice = "shockwave", legacyOption = "SpecWarn436059dodge"})
+	local warnPetrify			= mod:Warning({type = "interrupt", spellId = 436100, color = 1, special = true, optionDefault = "HasInterrupt", voiceVersion = 2, voice = "kickcast", legacyOption = "SpecWarn436100interrupt"})
+	local warnAdds				= mod:Warning({type = "adds", spellId = 435832, color = 1, special = true, optionDefault = "-Healer", voiceVersion = 2, voice = "killmob", legacyOption = "SpecWarn435832adds"})
 	--local timerAdds				= mod:NewAddsCustomTimer(30, 435832)--next wave based on previous wave defeat, so maybe mob death counting then starting timer for next wave on all dead?
 	local timerGrubbisMad			= mod:NewBuffActiveTimer(5, 436027, nil, nil, nil, 5, nil, DBM_COMMON_L.HEALER_ICON)--also no CD timer, far too variable. i think it does have a CD, but it also has many conditions that disable it?
 	local timerPetrifyCD			= mod:NewCDTimer(22.6, 434941, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
@@ -99,17 +103,17 @@ else
 	function mod:SPELL_CAST_START(args)
 		if args:IsSpell(436027) then
 			self.vb.madCount = self.vb.madCount + 1
-			specWarnGrubbisMad:Show(self.vb.madCount)
-			specWarnGrubbisMad:Play("aesoon")
+			warnGrubbisMad:Show(self.vb.madCount)
+			warnGrubbisMad:Play("aesoon")
 		elseif args:IsSpell(436100) then
 			timerPetrifyCD:Start()
 			if self:CheckInterruptFilter(args.sourceGUID, false, true) then
-				specWarnPetrify:Show(args.sourceName)
-				specWarnPetrify:Play("kickcast")
+				warnPetrify:Show(args.sourceName)
+				warnPetrify:Play("kickcast")
 			end
 		elseif args:IsSpell(436059) then
-			specWarnRadiation:Show()
-			specWarnRadiation:Play("shockwave")
+			warnRadiation:Show()
+			warnRadiation:Play("shockwave")
 		end
 	end
 	function mod:SPELL_CAST_SUCCESS(args)
@@ -126,8 +130,8 @@ else
 				timerPetrifyCD:Start(6.8)--6.8-8 (small sample)
 			end
 		elseif args:IsSpell(435361, 435362, 435363) and self:AntiSpam(3, 2) then
-			specWarnAdds:Show()
-			specWarnAdds:Play("killmob")
+			warnAdds:Show()
+			warnAdds:Play("killmob")
 		end
 	end
 	--[[
@@ -157,8 +161,8 @@ else
 			timerGrubbisMad:Start()
 		elseif args:IsSpell(434165) and self:AntiSpam(3, args.destName) then
 			if args:IsPlayer() then
-				specWarnIrradiatedCloud:Show()
-				specWarnIrradiatedCloud:Play("targetyou")
+				warnIrradiatedCloudYou:Show()
+				warnIrradiatedCloudYou:Play("targetyou")
 				yellrradiatedCloud:Yell()
 			else
 				warnIrradiatedCloudTarget:Show(args.destName)
@@ -180,8 +184,8 @@ else
 	--[[
 	function mod:SPELL_PERIODIC_DAMAGE(_, _, _, _, destGUID, _, _, _, spellId, spellName)
 		if spellId == 438732 and destGUID == UnitGUID("player") and self:AntiSpam(3, 4) then--Toxic Ventilation (assumed since it's the boss with vent mechanic)
-			specWarnGTFO:Show(spellName)
-			specWarnGTFO:Play("watchfeet")
+			warnGTFO:Show(spellName)
+			warnGTFO:Play("watchfeet")
 		end
 	end
 	mod.SPELL_PERIODIC_MISSED = mod.SPELL_PERIODIC_DAMAGE
