@@ -23,5 +23,5 @@
 </ul>
 <h2 id="w-notes"><strong>Important</strong></h2>
 <ul>
-<li>Please make sure you have the latest version of <a href="https://www.curseforge.com/wow/addons/deadly-boss-mods">Deadly Boss Mods</a> when updating the old content mods. This is a required dependancy</li>
+<li>Please make sure you have the latest version of <a href="https://www.curseforge.com/wow/addons/deadly-boss-mods">Deadly Boss Mods</a> when updating the old content mods. This is a required dependency</li>
 </ul>
