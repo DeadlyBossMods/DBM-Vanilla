@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("ElderTangleclaw", "DBM-Raids-Forever", 1)
 
 mod:SetRevision("@file-date-integer@")
---mod.logsNeeded = true
+mod.logsNeeded = true
 mod:SetEncounterID(3486)
 mod:SetCreatureID(259904)
 mod:SetZone(3052)
